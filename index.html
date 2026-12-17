@@ -21,27 +21,31 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sec);color:var(--text);font-size:15px;line-height:1.45}
 .wrap{max-width:560px;margin:0 auto;padding:14px 12px 110px}
-.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
+.wrap.wide{max-width:760px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
 .top h1{font-size:19px;font-weight:600;margin:0}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:transparent;color:var(--hint);padding:5px 11px;font-size:13px;font-weight:600}
+.top .who{font-size:12.5px;color:var(--hint)}
+.top .who button{border:0;background:none;color:var(--btn);font-weight:600;font-size:12.5px;padding:0;margin-left:6px;cursor:pointer}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:var(--hint);padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
 .lang button.on{background:var(--btn);color:var(--btn-text)}
 .card{background:var(--bg);border-radius:14px;padding:13px 14px;margin-bottom:12px}
 .banner{display:flex;flex-direction:column;gap:3px}
 .banner .state{font-weight:600}
 .state.open{color:var(--ok)} .state.closed{color:var(--bad)} .state.before{color:var(--warn)}
 .muted{color:var(--hint);font-size:13px}
+.small{font-size:12px}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1;border:0;border-radius:10px;padding:9px;background:var(--bg);color:var(--hint);font-weight:600;font-size:14px}
+.tabs button{flex:1;border:0;border-radius:10px;padding:9px;background:var(--bg);color:var(--hint);font-weight:600;font-size:14px;cursor:pointer}
 .tabs button.on{background:var(--btn);color:var(--btn-text)}
-.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .mhead h2{font-size:16px;margin:0;font-weight:600}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
 .iname{font-weight:500}
 .price{color:var(--hint);font-size:13px}
 .step{display:flex;align-items:center;gap:10px}
-.step button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--sec);color:var(--text);font-size:18px;line-height:1;padding:0}
+.step button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--sec);color:var(--text);font-size:18px;line-height:1;padding:0;cursor:pointer}
 .step button.add{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
 .step button:disabled{opacity:.35}
 .step span{min-width:16px;text-align:center;font-weight:600}
@@ -51,29 +55,46 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .tag.warn{background:var(--warn-bg);color:var(--warn)}
 .tag.gray{background:var(--sec);color:var(--hint)}
 .cartbar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--sec) 70%,transparent)}
-.cartbar button,.primary{width:100%;max-width:536px;display:flex;justify-content:space-between;align-items:center;margin:0 auto;border:0;border-radius:12px;padding:14px 16px;background:var(--btn);color:var(--btn-text);font-size:15px;font-weight:600}
+.cartbar button,.primary{width:100%;max-width:536px;display:flex;justify-content:space-between;align-items:center;margin:0 auto;border:0;border-radius:12px;padding:14px 16px;background:var(--btn);color:var(--btn-text);font-size:15px;font-weight:600;cursor:pointer}
 .primary{justify-content:center}
 .primary:disabled{opacity:.6}
-.secondary{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--text);font-size:15px;font-weight:600;margin-top:8px}
+.secondary{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--text);font-size:15px;font-weight:600;margin-top:8px;cursor:pointer}
 label.f{display:block;font-size:13px;color:var(--hint);margin:12px 0 5px}
-input[type=text],input[type=tel],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:var(--bg);color:var(--text);font-family:inherit}
+input[type=text],input[type=tel],input[type=password],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:var(--bg);color:var(--text);font-family:inherit}
 textarea{resize:none;height:64px}
 .err{color:var(--bad);font-size:13px;margin-top:5px}
-.sumrow{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}
+.sumrow{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}
 .sumrow.total{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;font-weight:600;font-size:16px}
 .pay{display:flex;gap:12px;align-items:flex-start}
 .pay img{width:120px;height:120px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line)}
 .acc{font-size:18px;font-weight:600;letter-spacing:.5px}
-.copy{border:1px solid var(--line);background:var(--sec);color:var(--text);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;margin-left:6px}
+.copy{border:1px solid var(--line);background:var(--sec);color:var(--text);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;margin-left:6px;cursor:pointer}
 .upload{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line);border-radius:12px;padding:14px;color:var(--hint);font-weight:600;cursor:pointer}
-.preview{width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin-top:8px;background:var(--sec)}
+.preview{width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin-top:8px;background:var(--sec)}
 .check{display:flex;gap:10px;align-items:center;font-weight:500}
 .check input{width:20px;height:20px}
 .order h3{margin:0;font-size:15px}
 .order .lines{margin:6px 0;font-size:14px}
 .center{text-align:center;padding:30px 16px}
 .center h2{margin:8px 0 6px;font-size:19px}
-.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--btn);border-radius:50%;animation:s 0.8s linear infinite;margin:40px auto 10px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:11px;font-size:15px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.metric{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center}
+.metric b{display:block;font-size:22px;line-height:1.1}
+.metric span{font-size:11.5px;color:var(--hint)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.chips button.on{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{flex:1;min-width:120px;border:1px solid var(--line);background:var(--sec);color:var(--text);border-radius:10px;padding:10px;font-size:14px;font-weight:600;cursor:pointer}
+.btn.go{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+.btn.no{color:var(--bad)}
+.btn:disabled{opacity:.5}
+.kv{font-size:14px;margin-top:3px}
+.boardhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--btn);border-radius:50%;animation:s .8s linear infinite;margin:40px auto 10px}
 @keyframes s{to{transform:rotate(360deg)}}
 </style>
 </head>
@@ -85,11 +106,12 @@ textarea{resize:none;height:64px}
 const API_URL = 'https://script.google.com/macros/s/AKfycbwqKTtaLx2ii4-EDzS0sejeoFSTiMrvOzZgHQBJXn2awdINtPCekGGlY1BpCr0T0iYI/exec';
 
 const tg = window.Telegram ? window.Telegram.WebApp : null;
-if (tg) { tg.ready(); tg.expand(); }
+const inTg = !!(tg && tg.initData);
+if (inTg) { tg.ready(); tg.expand(); }
 
 const I18N = {
   en: {
-    title: 'Lunch pre-order', tabMenu: 'Menu', tabOrders: 'My orders',
+    title: 'Lunch pre-order', boardApp: 'Lunch board', tabMenu: 'Menu', tabOrders: 'My orders', tabBoard: 'Board', tabWa: 'WhatsApp order',
     openUntil: 'Open now until {close}', opensAt: 'Opens today at {open}', closedToday: 'Closed for today. Opens tomorrow at {open}',
     left: '{left} of {max} portions left today', full: 'All portions for today are taken',
     delivery: 'Delivery around {eta}', test: 'Test mode: ordering is open all day',
@@ -104,7 +126,7 @@ const I18N = {
     manualNote: 'Manual orders are saved as paid right away.',
     errName: 'Enter a name', errLocation: 'Enter the delivery location', errProof: 'Upload the transfer screenshot', errPhone: 'Enter the WhatsApp number',
     doneTitle: 'Order sent', doneText: 'Order {id} is waiting for the call center to check your payment. You will get a message in the bot once it is confirmed.',
-    doneManual: 'Order {id} is saved as paid.', seeOrders: 'See my orders', closeApp: 'Close', orderMore: 'Back to menu',
+    doneManual: 'Order {id} is saved as paid.', seeOrders: 'See my orders', closeApp: 'Close', orderMore: 'Back to menu', toBoard: 'Back to board', newOrder: 'New order',
     noOrders: 'No orders yet', cancel: 'Cancel order', cancelAsk: 'Cancel order {id}?',
     refund: 'Need a refund or help? Contact the call center: {c}',
     st_Pending: 'Waiting payment check', st_Paid: 'Paid', 'st_Picked Up': 'On the way', st_Delivered: 'Delivered', st_Rejected: 'Rejected', st_Cancelled: 'Cancelled',
@@ -113,10 +135,27 @@ const I18N = {
     e_generic: 'Something went wrong: {e}', e_empty: 'Your cart is empty.',
     notReg: 'You are not registered yet', notRegText: 'Open the bot chat, press Start and complete the registration. The call center will approve it.',
     pendingTitle: 'Waiting for approval', pendingText: 'Your registration is waiting for call center approval.',
-    openTg: 'Please open this page from the Telegram bot.', retry: 'Try again', loading: 'Loading…'
+    retry: 'Try again', loading: 'Loading…',
+    loginTitle: 'Lunch board sign in', loginSub: 'For call center and Last Mile drivers.', roleCC: 'Call center', roleDriver: 'Driver',
+    password: 'Password', next: 'Next', yourName: 'Your name', chooseName: 'Choose your name', otherName: 'My name is not in the list',
+    typeName: 'Type your name', signIn: 'Sign in', signOut: 'Sign out', wrongPass: 'Wrong password.', locked: 'Too many wrong tries. Wait 10 minutes and try again.',
+    signedAgain: 'Please sign in again.', errRole: 'Choose call center or driver', errPass: 'Enter the password', errName2: 'Choose or type your name',
+    boardTitle: 'Today\'s lunch orders', refresh: 'Refresh', updated: 'Updated {t}',
+    m_confirm: 'To confirm', m_pickup: 'To pick up', m_way: 'On the way', m_done: 'Delivered',
+    portionsUsed: '{used} of {max} portions ordered', merchants: 'Merchants', noMerchants: 'No paid orders yet',
+    portions: '{n} portions', merchantPaid: 'Merchant paid', merchantUnpaid: 'Merchant not paid yet', markPaid: 'Mark merchant paid',
+    pickedBy: 'Picked up by {n} at {t}', notPicked: 'Not picked up yet', pickUp: 'Picked up', pickAsk: 'Mark {m} as picked up?',
+    paidAsk: 'Mark {m} as paid?',
+    f_all: 'All', f_confirm: 'To confirm', f_deliver: 'To deliver', f_done: 'Delivered', f_cancel: 'Cancelled',
+    noBoard: 'No orders here', phone: 'Phone', deliverTo: 'Deliver to', noteL: 'Note',
+    confirmedBy: 'Confirmed by {n} at {t}', deliveredBy: 'Delivered by {n} at {t}', driverL: 'Driver: {n}',
+    viewProof: 'View transfer', viewPod: 'View delivery photo', hide: 'Hide photo',
+    payOk: 'Payment received', payNo: 'Reject', payOkAsk: 'Confirm payment for {id}?', payNoAsk: 'Reject {id}? The staff will be told to contact the call center.',
+    markDelivered: 'Mark delivered', podPhoto: 'Delivery photo', takePhoto: 'Take or upload photo', confirmDelivered: 'Confirm delivered', cancelBtn: 'Cancel',
+    errPod: 'Add a delivery photo first', e_status: 'This order is already {s}.', e_already: 'Already done by someone else.'
   },
   id: {
-    title: 'Pre-order makan siang', tabMenu: 'Menu', tabOrders: 'Pesanan saya',
+    title: 'Pre-order makan siang', boardApp: 'Board makan siang', tabMenu: 'Menu', tabOrders: 'Pesanan saya', tabBoard: 'Board', tabWa: 'Pesanan WhatsApp',
     openUntil: 'Buka sampai pukul {close}', opensAt: 'Buka hari ini pukul {open}', closedToday: 'Sudah tutup hari ini. Buka besok pukul {open}',
     left: 'Sisa {left} dari {max} porsi hari ini', full: 'Porsi hari ini sudah habis',
     delivery: 'Diantar sekitar pukul {eta}', test: 'Mode uji: pemesanan dibuka sepanjang hari',
@@ -131,7 +170,7 @@ const I18N = {
     manualNote: 'Pesanan manual langsung disimpan sebagai sudah dibayar.',
     errName: 'Isi nama', errLocation: 'Isi lokasi pengantaran', errProof: 'Unggah tangkapan layar transfer', errPhone: 'Isi nomor WhatsApp',
     doneTitle: 'Pesanan terkirim', doneText: 'Pesanan {id} menunggu call center mengecek pembayaran Anda. Anda akan dapat pesan di bot setelah dikonfirmasi.',
-    doneManual: 'Pesanan {id} disimpan sebagai sudah dibayar.', seeOrders: 'Lihat pesanan saya', closeApp: 'Tutup', orderMore: 'Kembali ke menu',
+    doneManual: 'Pesanan {id} disimpan sebagai sudah dibayar.', seeOrders: 'Lihat pesanan saya', closeApp: 'Tutup', orderMore: 'Kembali ke menu', toBoard: 'Kembali ke board', newOrder: 'Pesanan baru',
     noOrders: 'Belum ada pesanan', cancel: 'Batalkan pesanan', cancelAsk: 'Batalkan pesanan {id}?',
     refund: 'Perlu refund atau bantuan? Hubungi call center: {c}',
     st_Pending: 'Menunggu cek bayar', st_Paid: 'Sudah dibayar', 'st_Picked Up': 'Dalam perjalanan', st_Delivered: 'Sudah diantar', st_Rejected: 'Ditolak', st_Cancelled: 'Dibatalkan',
@@ -140,45 +179,105 @@ const I18N = {
     e_generic: 'Terjadi kesalahan: {e}', e_empty: 'Keranjang masih kosong.',
     notReg: 'Anda belum terdaftar', notRegText: 'Buka chat bot, tekan Start dan selesaikan pendaftaran. Call center akan menyetujuinya.',
     pendingTitle: 'Menunggu persetujuan', pendingText: 'Pendaftaran Anda menunggu persetujuan call center.',
-    openTg: 'Silakan buka halaman ini dari bot Telegram.', retry: 'Coba lagi', loading: 'Memuat…'
+    retry: 'Coba lagi', loading: 'Memuat…',
+    loginTitle: 'Masuk board makan siang', loginSub: 'Untuk call center dan driver Last Mile.', roleCC: 'Call center', roleDriver: 'Driver',
+    password: 'Kata sandi', next: 'Lanjut', yourName: 'Nama Anda', chooseName: 'Pilih nama Anda', otherName: 'Nama saya tidak ada di daftar',
+    typeName: 'Ketik nama Anda', signIn: 'Masuk', signOut: 'Keluar', wrongPass: 'Kata sandi salah.', locked: 'Terlalu banyak salah. Tunggu 10 menit lalu coba lagi.',
+    signedAgain: 'Silakan masuk lagi.', errRole: 'Pilih call center atau driver', errPass: 'Isi kata sandi', errName2: 'Pilih atau ketik nama Anda',
+    boardTitle: 'Pesanan makan siang hari ini', refresh: 'Muat ulang', updated: 'Diperbarui {t}',
+    m_confirm: 'Perlu dicek', m_pickup: 'Perlu diambil', m_way: 'Diantar', m_done: 'Terkirim',
+    portionsUsed: '{used} dari {max} porsi dipesan', merchants: 'Merchant', noMerchants: 'Belum ada pesanan yang dibayar',
+    portions: '{n} porsi', merchantPaid: 'Merchant sudah dibayar', merchantUnpaid: 'Merchant belum dibayar', markPaid: 'Tandai merchant dibayar',
+    pickedBy: 'Diambil oleh {n} pukul {t}', notPicked: 'Belum diambil', pickUp: 'Sudah diambil', pickAsk: 'Tandai {m} sudah diambil?',
+    paidAsk: 'Tandai {m} sudah dibayar?',
+    f_all: 'Semua', f_confirm: 'Perlu dicek', f_deliver: 'Perlu diantar', f_done: 'Terkirim', f_cancel: 'Batal',
+    noBoard: 'Tidak ada pesanan', phone: 'HP', deliverTo: 'Antar ke', noteL: 'Catatan',
+    confirmedBy: 'Dikonfirmasi {n} pukul {t}', deliveredBy: 'Diantar {n} pukul {t}', driverL: 'Driver: {n}',
+    viewProof: 'Lihat bukti transfer', viewPod: 'Lihat foto antar', hide: 'Tutup foto',
+    payOk: 'Pembayaran diterima', payNo: 'Tolak', payOkAsk: 'Konfirmasi pembayaran {id}?', payNoAsk: 'Tolak {id}? Staf akan diminta menghubungi call center.',
+    markDelivered: 'Tandai terkirim', podPhoto: 'Foto pengantaran', takePhoto: 'Ambil atau unggah foto', confirmDelivered: 'Konfirmasi terkirim', cancelBtn: 'Batal',
+    errPod: 'Tambahkan foto pengantaran dulu', e_status: 'Pesanan ini sudah {s}.', e_already: 'Sudah dilakukan oleh orang lain.'
   }
 };
 
-let lang = 'en';
-try { lang = localStorage.getItem('lunch_lang') || ''; } catch (e) { lang = ''; }
+/* ===================== STATE ===================== */
+
+let lang = '';
+try { lang = localStorage.getItem('lunch_lang') || ''; } catch (e) {}
+if (!lang && inTg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code === 'id') lang = 'id';
+
+let AUTH = null;
+if (!inTg) { try { AUTH = JSON.parse(localStorage.getItem('lunch_web_auth') || 'null'); } catch (e) { AUTH = null; } }
+
 let DATA = null;
 let view = 'menu';
 let cart = {};
 let proofB64 = '';
 let proofPreview = '';
-let manual = false;
+let manual = !inTg;
 let busy = false;
 let lastOrderId = '';
 let lastManual = false;
+let firstLoad = true;
 const form = { name: '', location: '', note: '', custName: '', custPhone: '' };
 const errors = {};
+
+let BOARD = null;
+let boardFilter = 'all';
+let boardBusy = false;
+let boardUpdated = '';
+let openDeliver = '';
+let podB64 = '';
+let podPreview = '';
+let podErr = '';
+const images = {};
+
+const login = { step: 1, role: '', pass: '', names: [], name: '', other: false, otherName: '', err: '', busy: false };
+
+/* ===================== HELPERS ===================== */
 
 function T(k, v) {
   let s = (I18N[lang] || I18N.en)[k];
   if (s === undefined) s = I18N.en[k] !== undefined ? I18N.en[k] : k;
   return s.replace(/\{(\w+)\}/g, (m, x) => (v && v[x] !== undefined ? v[x] : m));
 }
-function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 function rp(n) { return 'Rp ' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 function $(id) { return document.getElementById(id); }
+function isTeam() { return DATA && (DATA.profile.role === 'CallCenter' || DATA.profile.role === 'Driver'); }
+function isCC() { return DATA && DATA.profile.role === 'CallCenter'; }
+
+function note(text) { if (inTg && tg.showAlert) tg.showAlert(text); else alert(text); }
+function ask(text, fn) {
+  if (inTg && tg.showConfirm) tg.showConfirm(text, ok => { if (ok) fn(); });
+  else if (confirm(text)) fn();
+}
+function haptic(kind) {
+  if (!inTg || !tg.HapticFeedback) return;
+  if (kind === 'select') tg.HapticFeedback.selectionChanged(); else tg.HapticFeedback.notificationOccurred(kind);
+}
+function backButton(show) {
+  if (!inTg || !tg.BackButton) return;
+  if (show) tg.BackButton.show(); else tg.BackButton.hide();
+}
 
 async function api(action, extra) {
-  const body = Object.assign({ action: action, initData: tg ? tg.initData : '' }, extra || {});
+  const body = Object.assign({ action: action }, extra || {});
+  if (inTg) body.initData = tg.initData;
+  else { body.web = true; body.auth = Object.assign({}, AUTH || {}, extra && extra.auth ? extra.auth : {}); }
   const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
   return r.json();
 }
 
+/* ===================== LOAD ===================== */
+
 async function load(keepView) {
-  if (!tg || !tg.initData) { renderMessage(T('openTg'), ''); return; }
+  if (!inTg && !AUTH) { renderLogin(); return; }
   if (!keepView) $('app').innerHTML = '<div class="spin"></div><p class="muted" style="text-align:center">' + T('loading') + '</p>';
   try {
     const r = await api('init');
     if (!r.ok) {
+      if (!inTg && (r.error === 'auth' || r.error === 'locked')) { signOut(r.error === 'locked' ? T('locked') : T('signedAgain')); return; }
       if (r.error === 'not_registered' && r.status === 'Pending') { renderMessage(T('pendingTitle'), T('pendingText')); return; }
       if (r.error === 'not_registered' || r.error === 'auth') { renderMessage(T('notReg'), T('notRegText')); return; }
       renderMessage(T('e_generic', { e: r.error }), '', true);
@@ -188,6 +287,10 @@ async function load(keepView) {
     if (!lang) lang = r.profile.lang || 'en';
     if (!form.name) form.name = r.profile.name || '';
     Object.keys(cart).forEach(id => { if (!findItem(id)) delete cart[id]; });
+    if (firstLoad) {
+      firstLoad = false;
+      if (!inTg || r.profile.role === 'Driver') { view = 'board'; renderBoard(); loadBoard(); return; }
+    }
     render();
   } catch (e) {
     renderMessage(T('e_network'), '', true);
@@ -197,8 +300,75 @@ async function load(keepView) {
 function setLang(l) {
   lang = l;
   try { localStorage.setItem('lunch_lang', l); } catch (e) {}
-  render();
+  if (!inTg && !AUTH) renderLogin(); else render();
 }
+
+/* ===================== BROWSER LOGIN ===================== */
+
+function renderLogin() {
+  $('cartbar').style.display = 'none';
+  $('app').className = 'wrap';
+  let h = '<div class="top"><h1>' + T('boardApp') + '</h1>' + langToggle() + '</div><div class="card">' +
+    '<div style="font-weight:600;font-size:17px">' + T('loginTitle') + '</div><p class="muted" style="margin:4px 0 6px">' + T('loginSub') + '</p>';
+  if (login.step === 1) {
+    h += '<div class="seg" style="margin-top:10px">' +
+      '<button class="' + (login.role === 'CallCenter' ? 'on' : '') + '" onclick="login.role=\'CallCenter\';login.err=\'\';renderLogin()">' + T('roleCC') + '</button>' +
+      '<button class="' + (login.role === 'Driver' ? 'on' : '') + '" onclick="login.role=\'Driver\';login.err=\'\';renderLogin()">' + T('roleDriver') + '</button></div>' +
+      '<label class="f" for="pw">' + T('password') + '</label>' +
+      '<input type="password" id="pw" inputmode="numeric" autocomplete="current-password" value="' + esc(login.pass) + '" oninput="login.pass=this.value" onkeydown="if(event.key===\'Enter\')loginNext()">' +
+      (login.err ? '<div class="err">' + esc(login.err) + '</div>' : '') +
+      '<button class="primary" style="margin-top:14px" onclick="loginNext()" ' + (login.busy ? 'disabled' : '') + '>' + (login.busy ? '…' : T('next')) + '</button>';
+  } else {
+    h += '<label class="f" for="nm">' + T('yourName') + '</label>';
+    if (login.names.length) {
+      h += '<select id="nm" onchange="login.name=this.value;login.err=\'\'"><option value="">' + T('chooseName') + '</option>' +
+        login.names.map(n => '<option ' + (login.name === n ? 'selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>' +
+        '<label class="check" style="margin-top:10px;font-size:14px"><input type="checkbox" ' + (login.other ? 'checked' : '') + ' onchange="login.other=this.checked;renderLogin()"> ' + T('otherName') + '</label>';
+    }
+    if (login.other || !login.names.length) {
+      h += '<input type="text" id="nm2" style="margin-top:8px" placeholder="' + esc(T('typeName')) + '" value="' + esc(login.otherName) + '" oninput="login.otherName=this.value;login.err=\'\'">';
+    }
+    h += (login.err ? '<div class="err">' + esc(login.err) + '</div>' : '') +
+      '<button class="primary" style="margin-top:14px" onclick="loginFinish()">' + T('signIn') + '</button>' +
+      '<button class="secondary" onclick="login.step=1;login.err=\'\';renderLogin()">' + T('back') + '</button>';
+  }
+  $('app').innerHTML = h + '</div>';
+}
+
+async function loginNext() {
+  if (login.busy) return;
+  if (!login.role) { login.err = T('errRole'); renderLogin(); return; }
+  if (!login.pass.trim()) { login.err = T('errPass'); renderLogin(); return; }
+  login.busy = true; login.err = ''; renderLogin();
+  try {
+    const r = await api('webLogin', { auth: { role: login.role, pass: login.pass.trim() } });
+    login.busy = false;
+    if (!r.ok) { login.err = r.error === 'locked' ? T('locked') : T('wrongPass'); renderLogin(); return; }
+    login.names = r.names || [];
+    login.step = 2;
+    renderLogin();
+  } catch (e) {
+    login.busy = false; login.err = T('e_network'); renderLogin();
+  }
+}
+
+function loginFinish() {
+  const name = (login.other || !login.names.length ? login.otherName : login.name).trim();
+  if (!name) { login.err = T('errName2'); renderLogin(); return; }
+  AUTH = { role: login.role, pass: login.pass.trim(), name: name };
+  try { localStorage.setItem('lunch_web_auth', JSON.stringify(AUTH)); } catch (e) {}
+  firstLoad = true; DATA = null; BOARD = null;
+  load();
+}
+
+function signOut(msg) {
+  try { localStorage.removeItem('lunch_web_auth'); } catch (e) {}
+  AUTH = null; DATA = null; BOARD = null; cart = {}; openDeliver = ''; view = 'menu'; firstLoad = true;
+  login.step = 1; login.pass = ''; login.name = ''; login.otherName = ''; login.other = false; login.err = msg || '';
+  renderLogin();
+}
+
+/* ===================== COMMON UI ===================== */
 
 function findItem(id) {
   if (!DATA) return null;
@@ -210,34 +380,85 @@ function cartCount() { return Object.values(cart).reduce((a, b) => a + b, 0); }
 function cartTotal() { return Object.keys(cart).reduce((s, id) => { const f = findItem(id); return s + (f ? f.item.price * cart[id] : 0); }, 0); }
 function canOrder() { return DATA && DATA.window.state === 'open'; }
 
+function langToggle() {
+  return '<div class="lang"><button class="' + (lang !== 'id' ? 'on' : '') + '" onclick="setLang(\'en\')">EN</button>' +
+    '<button class="' + (lang === 'id' ? 'on' : '') + '" onclick="setLang(\'id\')">ID</button></div>';
+}
+
 function topBar() {
-  return '<div class="top"><h1>' + T('title') + '</h1><div class="lang">' +
-    '<button class="' + (lang === 'en' ? 'on' : '') + '" onclick="setLang(\'en\')">EN</button>' +
-    '<button class="' + (lang === 'id' ? 'on' : '') + '" onclick="setLang(\'id\')">ID</button></div></div>';
+  const who = !inTg && AUTH ? '<div class="who">' + esc(AUTH.name) + ' · ' + (AUTH.role === 'CallCenter' ? T('roleCC') : T('roleDriver')) +
+    '<button onclick="signOut()">' + T('signOut') + '</button></div>' : '';
+  return '<div class="top"><div><h1>' + (inTg ? T('title') : T('boardApp')) + '</h1>' + who + '</div>' + langToggle() + '</div>';
+}
+
+function tabs() {
+  const list = [];
+  if (inTg) {
+    list.push(['menu', T('tabMenu')], ['orders', T('tabOrders')]);
+    if (isTeam()) list.push(['board', T('tabBoard')]);
+  } else {
+    list.push(['board', T('tabBoard')]);
+    if (isCC()) list.push(['menu', T('tabWa')]);
+  }
+  if (list.length < 2) return '';
+  return '<div class="tabs">' + list.map(x => '<button class="' + (view === x[0] ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
 }
 
 function render() {
   if (!DATA) return;
-  if (tg && tg.BackButton) { if (view === 'checkout') tg.BackButton.show(); else tg.BackButton.hide(); }
+  $('app').className = 'wrap' + (view === 'board' && !inTg ? ' wide' : '');
+  backButton(view === 'checkout');
   if (view === 'checkout') return renderCheckout();
   if (view === 'done') return renderDone();
   if (view === 'orders') return renderOrders();
+  if (view === 'board') return renderBoard();
   return renderMenu();
 }
 
-function tabs() {
-  return '<div class="tabs"><button class="' + (view === 'menu' ? 'on' : '') + '" onclick="go(\'menu\')">' + T('tabMenu') + '</button>' +
-    '<button class="' + (view === 'orders' ? 'on' : '') + '" onclick="go(\'orders\')">' + T('tabOrders') + '</button></div>';
+function go(v) {
+  view = v; window.scrollTo(0, 0);
+  if (v === 'board') { render(); loadBoard(); return; }
+  if (v === 'menu' || v === 'orders') load(true);
+  render();
 }
 
-function go(v) { view = v; window.scrollTo(0, 0); render(); }
+function statusTag(s) {
+  const cls = { Pending: 'warn', Paid: 'ok', 'Picked Up': 'ok', Delivered: 'ok', Rejected: 'bad', Cancelled: 'gray' }[s] || 'gray';
+  return '<span class="tag ' + cls + '">' + esc(T('st_' + s)) + '</span>';
+}
+
+function renderMessage(title, text, retry) {
+  $('cartbar').style.display = 'none';
+  $('app').innerHTML = '<div class="card center"><h2>' + esc(title) + '</h2>' + (text ? '<p class="muted">' + esc(text) + '</p>' : '') +
+    (retry ? '<button class="primary" onclick="load()">' + T('retry') + '</button>' : '') +
+    (inTg ? '<button class="secondary" onclick="tg.close()">' + T('closeApp') + '</button>' : '') + '</div>';
+}
+
+function compressImage(file, cb) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1280;
+      let w = img.width, h = img.height;
+      if (w > max || h > max) { const s = max / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(c.toDataURL('image/jpeg', 0.75));
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ===================== MENU AND CHECKOUT ===================== */
 
 function renderMenu() {
   const w = DATA.window, q = DATA.quota;
-  let stateTxt = w.state === 'open' ? T('openUntil', w) : (w.state === 'before' ? T('opensAt', w) : T('closedToday', w));
-  let h = topBar() + '<div class="card banner"><span class="state ' + w.state + '">' + stateTxt + '</span>' +
+  const stateTxt = w.state === 'open' ? T('openUntil', w) : (w.state === 'before' ? T('opensAt', w) : T('closedToday', w));
+  let h = topBar() + tabs() + '<div class="card banner"><span class="state ' + w.state + '">' + stateTxt + '</span>' +
     '<span class="muted">' + (q.left > 0 ? T('left', q) : T('full')) + ' · ' + T('delivery', w) + '</span>' +
-    (w.test ? '<span class="tag warn" style="align-self:flex-start;margin-top:4px">' + T('test') + '</span>' : '') + '</div>' + tabs();
+    (w.test ? '<span class="tag warn" style="align-self:flex-start;margin-top:4px">' + T('test') + '</span>' : '') + '</div>';
 
   const left = q.left - cartCount();
   DATA.merchants.forEach(m => {
@@ -248,14 +469,13 @@ function renderMenu() {
       const blocked = !m.open || !i.available;
       h += '<div class="row"><div><div class="iname">' + esc(itemName(i)) + '</div><div class="price">' + rp(i.price) + '</div></div>';
       if (blocked) h += '<span class="tag gray">' + T('soldOut') + '</span>';
-      else if (!canOrder()) h += '';
-      else h += '<div class="step">' + (qty > 0 ? '<button onclick="chg(\'' + i.id + '\',-1)" aria-label="minus">−</button><span>' + qty + '</span>' : '') +
+      else if (canOrder()) h += '<div class="step">' + (qty > 0 ? '<button onclick="chg(\'' + i.id + '\',-1)" aria-label="minus">−</button><span>' + qty + '</span>' : '') +
         '<button class="add" onclick="chg(\'' + i.id + '\',1)" ' + (left <= 0 ? 'disabled' : '') + ' aria-label="plus">+</button></div>';
       h += '</div>';
     });
     h += '</div>';
   });
-  if (DATA.contact) h += '<p class="muted" style="text-align:center">' + esc(T('refund', { c: DATA.contact })) + '</p>';
+  if (DATA.contact && inTg) h += '<p class="muted" style="text-align:center">' + esc(T('refund', { c: DATA.contact })) + '</p>';
   $('app').innerHTML = h;
   renderCartBar();
 }
@@ -273,7 +493,7 @@ function chg(id, d) {
   if (d > 0 && left <= 0) return;
   cart[id] = Math.max(0, (cart[id] || 0) + d);
   if (!cart[id]) delete cart[id];
-  if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+  haptic('select');
   renderMenu();
 }
 
@@ -281,19 +501,15 @@ function renderCheckout() {
   $('cartbar').style.display = 'none';
   if (!cartCount()) { view = 'menu'; return renderMenu(); }
   const p = DATA.payment;
-  const isCC = DATA.profile.role === 'CallCenter';
+  if (!inTg) manual = true;
   let h = topBar() + '<button class="secondary" style="margin:0 0 12px;width:auto;padding:8px 14px" onclick="go(\'menu\')">← ' + T('back') + '</button>';
 
   h += '<div class="card">';
-  if (isCC) h += '<label class="check"><input type="checkbox" id="manual" ' + (manual ? 'checked' : '') + ' onchange="toggleManual(this.checked)"> ' + T('manual') + '</label>' +
-    (manual ? '<p class="muted" style="margin:6px 0 0">' + T('manualNote') + '</p>' : '');
-  if (manual) {
-    h += field('custName', T('custName'), 'text', '', form.custName, 'errName') +
-      field('custPhone', T('custPhone'), 'tel', '0812…', form.custPhone, 'errPhone');
-  } else {
-    h += field('name', T('name'), 'text', '', form.name, 'errName');
-  }
-  h += field('location', T('location'), 'text', T('locationPh'), form.location, 'errLocation');
+  if (inTg && isCC()) h += '<label class="check"><input type="checkbox" ' + (manual ? 'checked' : '') + ' onchange="toggleManual(this.checked)"> ' + T('manual') + '</label>';
+  if (manual) h += '<p class="muted" style="margin:6px 0 0">' + T('manualNote') + '</p>' +
+    field('custName', T('custName'), 'text', '', form.custName) + field('custPhone', T('custPhone'), 'tel', '0812…', form.custPhone);
+  else h += field('name', T('name'), 'text', '', form.name);
+  h += field('location', T('location'), 'text', T('locationPh'), form.location);
   h += '<label class="f" for="note">' + T('note') + '</label><textarea id="note" placeholder="' + esc(T('notePh')) + '" oninput="form.note=this.value">' + esc(form.note) + '</textarea>';
   h += '</div>';
 
@@ -306,12 +522,15 @@ function renderCheckout() {
   });
   h += '<div class="sumrow total"><span>' + T('total') + '</span><span>' + rp(cartTotal()) + '</span></div></div>';
 
-  h += '<div class="card"><div style="font-weight:600;margin-bottom:4px">' + T('pay') + '</div><p class="muted" style="margin:0 0 10px">' + T('payInfo') + '</p><div class="pay">';
-  if (p.qris) h += '<img src="' + esc(p.qris) + '" alt="QRIS">';
-  h += '<div><div class="muted">' + T('bank') + '</div><div style="font-weight:600">' + esc(p.bank || '-') + '</div>' +
-    '<div class="muted" style="margin-top:6px">' + T('account') + '</div><div><span class="acc">' + esc(p.account || '-') + '</span>' +
-    (p.account ? '<button class="copy" id="copyBtn" onclick="copyAcc()">' + T('copy') + '</button>' : '') + '</div>' +
-    '<div class="muted" style="margin-top:6px">' + T('holder') + '</div><div style="font-weight:600">' + esc(p.holder || '-') + '</div></div></div>';
+  h += '<div class="card"><div style="font-weight:600;margin-bottom:4px">' + T('pay') + '</div>';
+  if (!manual) {
+    h += '<p class="muted" style="margin:0 0 10px">' + T('payInfo') + '</p><div class="pay">';
+    if (p.qris) h += '<img src="' + esc(p.qris) + '" alt="QRIS">';
+    h += '<div><div class="muted">' + T('bank') + '</div><div style="font-weight:600">' + esc(p.bank || '-') + '</div>' +
+      '<div class="muted" style="margin-top:6px">' + T('account') + '</div><div><span class="acc">' + esc(p.account || '-') + '</span>' +
+      (p.account ? '<button class="copy" id="copyBtn" onclick="copyAcc()">' + T('copy') + '</button>' : '') + '</div>' +
+      '<div class="muted" style="margin-top:6px">' + T('holder') + '</div><div style="font-weight:600">' + esc(p.holder || '-') + '</div></div></div>';
+  }
   h += '<label class="f">' + (manual ? T('proofOptional') : T('proof')) + '</label>' +
     '<label class="upload" for="proofFile">' + (proofB64 ? T('change') : T('upload')) + '</label>' +
     '<input type="file" id="proofFile" accept="image/*" style="display:none" onchange="pickProof(this)">' +
@@ -319,16 +538,16 @@ function renderCheckout() {
     (errors.proof ? '<div class="err">' + errors.proof + '</div>' : '') + '</div>';
 
   h += (errors.general ? '<div class="card err" style="margin-bottom:10px">' + esc(errors.general) + '</div>' : '') +
-    '<button class="primary" id="placeBtn" onclick="placeOrder()" ' + (busy ? 'disabled' : '') + '>' + (busy ? T('placing') : T('place') + ' · ' + rp(cartTotal())) + '</button>';
+    '<button class="primary" onclick="placeOrder()" ' + (busy ? 'disabled' : '') + '>' + (busy ? T('placing') : T('place') + ' · ' + rp(cartTotal())) + '</button>';
   $('app').innerHTML = h;
 }
 
-function field(id, label, type, ph, val, errKey) {
+function field(id, label, type, ph, val) {
   return '<label class="f" for="' + id + '">' + label + '</label><input type="' + type + '" id="' + id + '" placeholder="' + esc(ph) + '" value="' + esc(val) + '" ' +
     'oninput="form.' + id + '=this.value;clearErr(\'' + id + '\')">' + '<div class="err" id="err_' + id + '">' + (errors[id] || '') + '</div>';
 }
 function clearErr(id) { errors[id] = ''; const el = $('err_' + id); if (el) el.textContent = ''; }
-function toggleManual(v) { manual = v; Object.keys(errors).forEach(k => errors[k] = ''); renderCheckout(); }
+function toggleManual(v) { manual = v; Object.keys(errors).forEach(k => { errors[k] = ''; }); renderCheckout(); }
 
 function copyAcc() {
   const v = DATA.payment.account;
@@ -345,23 +564,7 @@ function fallbackCopy(v, cb) {
 function pickProof(input) {
   const f = input.files && input.files[0];
   if (!f) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const img = new Image();
-    img.onload = () => {
-      const max = 1280;
-      let w = img.width, h = img.height;
-      if (w > max || h > max) { const s = max / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h);
-      proofPreview = c.toDataURL('image/jpeg', 0.75);
-      proofB64 = proofPreview.split(',')[1];
-      errors.proof = '';
-      renderCheckout();
-    };
-    img.src = reader.result;
-  };
-  reader.readAsDataURL(f);
+  compressImage(f, data => { proofPreview = data; proofB64 = data.split(',')[1]; errors.proof = ''; renderCheckout(); });
 }
 
 async function placeOrder() {
@@ -388,14 +591,15 @@ async function placeOrder() {
     });
     busy = false;
     if (!r.ok) {
+      if (!inTg && r.error === 'auth') { signOut(T('signedAgain')); return; }
       const map = { closed: 'e_closed', quota: 'e_quota', soldout: 'e_soldout', busy: 'e_busy', empty: 'e_empty', name: 'errName', location: 'errLocation', proof: 'errProof', phone: 'errPhone' };
       errors.general = map[r.error] ? T(map[r.error], { left: r.left, item: r.item }) : T('e_generic', { e: r.error });
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+      haptic('error');
       if (r.error === 'quota' || r.error === 'soldout' || r.error === 'closed') { await load(true); view = 'checkout'; }
       renderCheckout();
       return;
     }
-    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    haptic('success');
     lastOrderId = r.orderId; lastManual = manual;
     cart = {}; proofB64 = ''; proofPreview = ''; form.note = ''; form.custName = ''; form.custPhone = '';
     if (manual) form.location = '';
@@ -410,16 +614,17 @@ async function placeOrder() {
 
 function renderDone() {
   $('cartbar').style.display = 'none';
+  let btns;
+  if (inTg) {
+    btns = '<button class="primary" onclick="go(\'orders\')">' + T('seeOrders') + '</button>' +
+      '<button class="secondary" onclick="go(\'menu\')">' + T('orderMore') + '</button>' +
+      '<button class="secondary" onclick="tg.close()">' + T('closeApp') + '</button>';
+  } else {
+    btns = '<button class="primary" onclick="go(\'board\')">' + T('toBoard') + '</button>' +
+      '<button class="secondary" onclick="go(\'menu\')">' + T('newOrder') + '</button>';
+  }
   $('app').innerHTML = topBar() + '<div class="card center"><h2>' + T('doneTitle') + '</h2><p>' +
-    esc(lastManual ? T('doneManual', { id: lastOrderId }) : T('doneText', { id: lastOrderId })) + '</p>' +
-    '<button class="primary" onclick="go(\'orders\')">' + T('seeOrders') + '</button>' +
-    '<button class="secondary" onclick="go(\'menu\')">' + T('orderMore') + '</button>' +
-    (tg ? '<button class="secondary" onclick="tg.close()">' + T('closeApp') + '</button>' : '') + '</div>';
-}
-
-function statusTag(s) {
-  const cls = { Pending: 'warn', Paid: 'ok', 'Picked Up': 'ok', Delivered: 'ok', Rejected: 'bad', Cancelled: 'gray' }[s] || 'gray';
-  return '<span class="tag ' + cls + '">' + esc(T('st_' + s)) + '</span>';
+    esc(lastManual ? T('doneManual', { id: lastOrderId }) : T('doneText', { id: lastOrderId })) + '</p>' + btns + '</div>';
 }
 
 function renderOrders() {
@@ -438,27 +643,208 @@ function renderOrders() {
 }
 
 function cancelOrder(id) {
-  const run = async ok => {
-    if (!ok) return;
+  ask(T('cancelAsk', { id: id }), async () => {
     try {
       const r = await api('cancelOrder', { orderId: id });
-      if (!r.ok) alert(T('e_generic', { e: r.error }));
+      if (!r.ok) note(T('e_generic', { e: r.error }));
       await load(true);
-    } catch (e) { alert(T('e_network')); }
-  };
-  if (tg && tg.showConfirm) tg.showConfirm(T('cancelAsk', { id: id }), run);
-  else run(confirm(T('cancelAsk', { id: id })));
+    } catch (e) { note(T('e_network')); }
+  });
 }
 
-function renderMessage(title, text, retry) {
+/* ===================== BOARD ===================== */
+
+async function loadBoard() {
+  if (boardBusy) return;
+  boardBusy = true;
+  try {
+    const r = await api('board');
+    if (r.ok) {
+      BOARD = r;
+      const d = new Date();
+      boardUpdated = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    } else if (!inTg && (r.error === 'auth' || r.error === 'locked')) {
+      boardBusy = false; signOut(r.error === 'locked' ? T('locked') : T('signedAgain')); return;
+    } else note(T('e_generic', { e: r.error }));
+  } catch (e) {
+    note(T('e_network'));
+  }
+  boardBusy = false;
+  if (view === 'board') renderBoard();
+}
+
+function boardMatch(o) {
+  if (boardFilter === 'confirm') return o.status === 'Pending';
+  if (boardFilter === 'deliver') return o.status === 'Paid' || o.status === 'Picked Up';
+  if (boardFilter === 'done') return o.status === 'Delivered';
+  if (boardFilter === 'cancel') return o.status === 'Cancelled' || o.status === 'Rejected';
+  return true;
+}
+
+function setFilter(f) { boardFilter = f; renderBoard(); }
+
+function renderBoard() {
   $('cartbar').style.display = 'none';
-  $('app').innerHTML = '<div class="card center"><h2>' + esc(title) + '</h2>' + (text ? '<p class="muted">' + esc(text) + '</p>' : '') +
-    (retry ? '<button class="primary" onclick="load()">' + T('retry') + '</button>' : '') +
-    (tg && tg.initData ? '<button class="secondary" onclick="tg.close()">' + T('closeApp') + '</button>' : '') + '</div>';
+  let h = topBar() + tabs();
+  if (!BOARD) { $('app').innerHTML = h + '<div class="spin"></div>'; return; }
+  const os = BOARD.orders;
+  const count = s => os.filter(o => s.indexOf(o.status) >= 0).length;
+
+  h += '<div class="boardhead"><div><div style="font-weight:600">' + T('boardTitle') + '</div><div class="muted small">' +
+    T('portionsUsed', BOARD.quota) + (boardUpdated ? ' · ' + T('updated', { t: boardUpdated }) : '') + '</div></div>' +
+    '<button class="copy" onclick="loadBoard()" ' + (boardBusy ? 'disabled' : '') + '>' + (boardBusy ? '…' : T('refresh')) + '</button></div>';
+
+  h += '<div class="metrics">' +
+    '<div class="metric"><b>' + count(['Pending']) + '</b><span>' + T('m_confirm') + '</span></div>' +
+    '<div class="metric"><b>' + count(['Paid']) + '</b><span>' + T('m_pickup') + '</span></div>' +
+    '<div class="metric"><b>' + count(['Picked Up']) + '</b><span>' + T('m_way') + '</span></div>' +
+    '<div class="metric"><b>' + count(['Delivered']) + '</b><span>' + T('m_done') + '</span></div></div>';
+
+  h += '<div class="card"><div style="font-weight:600;margin-bottom:4px">' + T('merchants') + '</div>';
+  if (!BOARD.merchants.length) h += '<div class="muted">' + T('noMerchants') + '</div>';
+  BOARD.merchants.forEach((m, idx) => {
+    h += '<div class="row" style="display:block">' +
+      '<div class="mhead"><span class="iname">' + esc(m.name) + '</span><span class="muted">' + T('portions', { n: m.portions }) +
+      (m.amount !== null ? ' · ' + rp(m.amount) : '') + '</span></div>' +
+      '<div class="small" style="margin:2px 0 6px">' + Object.keys(m.totals).map(k => esc(k) + ' ×' + m.totals[k]).join(' · ') + '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+      (isCC() ? '<span class="tag ' + (m.paymentStatus === 'Paid' ? 'ok' : 'warn') + '">' + (m.paymentStatus === 'Paid' ? T('merchantPaid') : T('merchantUnpaid')) + '</span>' : '') +
+      '<span class="tag ' + (m.pickedUpBy ? 'ok' : 'gray') + '">' + (m.pickedUpBy ? esc(T('pickedBy', { n: m.pickedUpBy, t: m.pickedUpAt })) : T('notPicked')) + '</span></div>';
+    const btns = [];
+    if (isCC() && m.paymentStatus !== 'Paid') btns.push('<button class="btn" onclick="merchAct(\'merchantPaid\',' + idx + ')">' + T('markPaid') + '</button>');
+    if (!m.pickedUpBy) btns.push('<button class="btn go" onclick="merchAct(\'pick\',' + idx + ')">' + T('pickUp') + '</button>');
+    if (btns.length) h += '<div class="btnrow">' + btns.join('') + '</div>';
+    h += '</div>';
+  });
+  h += '</div>';
+
+  const filters = [['all', 'f_all'], ['confirm', 'f_confirm'], ['deliver', 'f_deliver'], ['done', 'f_done'], ['cancel', 'f_cancel']];
+  h += '<div class="chips">' + filters.map(f => '<button class="' + (boardFilter === f[0] ? 'on' : '') + '" onclick="setFilter(\'' + f[0] + '\')">' + T(f[1]) + '</button>').join('') + '</div>';
+
+  const list = os.filter(boardMatch);
+  if (!list.length) h += '<div class="card center"><p class="muted">' + T('noBoard') + '</p></div>';
+  list.forEach(o => { h += boardCard(o); });
+  $('app').innerHTML = h;
 }
 
-if (tg && tg.BackButton) tg.BackButton.onClick(() => go('menu'));
-if (!lang) { const tl = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.language_code : ''; lang = tl === 'id' ? 'id' : ''; }
+function boardCard(o) {
+  const groups = {};
+  o.items.forEach(i => { (groups[i.merchant] = groups[i.merchant] || []).push(i); });
+  let h = '<div class="card order"><div class="mhead"><h3>' + esc(o.id) + (o.channel === 'WhatsApp' ? ' · WhatsApp' : '') + '</h3>' + statusTag(o.status) + '</div>' +
+    '<div class="muted small">' + esc(o.time) + ' · ' + T('portions', { n: o.portions }) + (o.total !== null ? ' · ' + rp(o.total) : '') + '</div>' +
+    '<div class="kv" style="font-weight:600;margin-top:6px">' + esc(o.name) + '</div>' +
+    '<div class="kv"><span class="muted">' + T('deliverTo') + ': </span>' + esc(o.location) + '</div>' +
+    (o.phone ? '<div class="kv"><span class="muted">' + T('phone') + ': </span>' + esc(o.phone) + '</div>' : '') +
+    (o.note ? '<div class="kv"><span class="muted">' + T('noteL') + ': </span>' + esc(o.note) + '</div>' : '') +
+    '<div class="lines">' + Object.keys(groups).map(m => '<span class="muted small">' + esc(m) + '</span><br>' +
+      groups[m].map(i => { const f = findItem(i.itemId); return i.qty + '× ' + esc(f ? itemName(f.item) : i.name); }).join('<br>')).join('<br>') + '</div>';
+
+  if ((o.status === 'Paid' || o.status === 'Picked Up') && o.confirmedBy) h += '<div class="muted small">' + esc(T('confirmedBy', { n: o.confirmedBy, t: o.confirmedAt })) + '</div>';
+  if (o.status === 'Picked Up' && o.driver) h += '<div class="muted small">' + esc(T('driverL', { n: o.driver })) + '</div>';
+  if (o.status === 'Delivered') h += '<div class="muted small">' + esc(T('deliveredBy', { n: o.driver, t: o.deliveredAt })) + '</div>';
+  if (o.status === 'Cancelled' || o.status === 'Rejected') h += '<div class="muted small">' + esc(o.confirmedBy) + '</div>';
+
+  const btns = [];
+  if (o.hasProof) btns.push(imgBtn(o.id, 'proof', T('viewProof')));
+  if (o.hasPod) btns.push(imgBtn(o.id, 'pod', T('viewPod')));
+  if (isCC() && o.status === 'Pending') {
+    btns.push('<button class="btn no" onclick="payAct(\'' + esc(o.id) + '\',\'no\')">' + T('payNo') + '</button>');
+    btns.push('<button class="btn go" onclick="payAct(\'' + esc(o.id) + '\',\'ok\')">' + T('payOk') + '</button>');
+  }
+  if ((o.status === 'Paid' || o.status === 'Picked Up') && openDeliver !== o.id) {
+    btns.push('<button class="btn go" onclick="startDeliver(\'' + esc(o.id) + '\')">' + T('markDelivered') + '</button>');
+  }
+  if (btns.length) h += '<div class="btnrow">' + btns.join('') + '</div>';
+
+  ['proof', 'pod'].forEach(k => { if (images[o.id + k]) h += '<img class="preview" src="' + images[o.id + k] + '" alt="">'; });
+
+  if (openDeliver === o.id) {
+    h += '<label class="f">' + T('podPhoto') + '</label>' +
+      '<label class="upload" for="podFile">' + (podB64 ? T('change') : T('takePhoto')) + '</label>' +
+      '<input type="file" id="podFile" accept="image/*" capture="environment" style="display:none" onchange="pickPod(this)">' +
+      (podPreview ? '<img class="preview" src="' + podPreview + '" alt="">' : '') +
+      (podErr ? '<div class="err">' + esc(podErr) + '</div>' : '') +
+      '<div class="btnrow"><button class="btn" onclick="stopDeliver()">' + T('cancelBtn') + '</button>' +
+      '<button class="btn go" onclick="confirmDeliver(\'' + esc(o.id) + '\')" ' + (boardBusy ? 'disabled' : '') + '>' + T('confirmDelivered') + '</button></div>';
+  }
+  return h + '</div>';
+}
+
+function imgBtn(id, kind, label) {
+  const shown = !!images[id + kind];
+  return '<button class="btn" onclick="toggleImg(\'' + esc(id) + '\',\'' + kind + '\')">' + (shown ? T('hide') : label) + '</button>';
+}
+
+async function toggleImg(id, kind) {
+  if (images[id + kind]) { delete images[id + kind]; renderBoard(); return; }
+  try {
+    const r = await api('image', { orderId: id, kind: kind });
+    if (r.ok) { images[id + kind] = r.data; renderBoard(); }
+    else note(T('e_generic', { e: r.error }));
+  } catch (e) { note(T('e_network')); }
+}
+
+function boardError(r) {
+  if (r.error === 'status') return T('e_status', { s: T('st_' + r.status) });
+  if (r.error === 'already') return T('e_already');
+  if (r.error === 'busy') return T('e_busy');
+  return T('e_generic', { e: r.error });
+}
+
+async function boardCall(action, extra) {
+  boardBusy = true; renderBoard();
+  try {
+    const r = await api(action, extra);
+    boardBusy = false;
+    if (!r.ok) {
+      if (!inTg && r.error === 'auth') { signOut(T('signedAgain')); return r; }
+      note(boardError(r));
+    } else haptic('success');
+    return r;
+  } catch (e) {
+    boardBusy = false;
+    note(T('e_network'));
+    return { ok: false };
+  }
+}
+
+function payAct(id, act) {
+  ask(T(act === 'ok' ? 'payOkAsk' : 'payNoAsk', { id: id }), async () => {
+    const r = await boardCall('pay', { orderId: id, act: act });
+    if (AUTH || inTg) loadBoard();
+    return r;
+  });
+}
+
+function merchAct(action, idx) {
+  const m = BOARD.merchants[idx];
+  ask(T(action === 'pick' ? 'pickAsk' : 'paidAsk', { m: m.name }), async () => {
+    await boardCall(action, { merchantId: m.id });
+    if (AUTH || inTg) loadBoard();
+  });
+}
+
+function startDeliver(id) { openDeliver = id; podB64 = ''; podPreview = ''; podErr = ''; renderBoard(); }
+function stopDeliver() { openDeliver = ''; podB64 = ''; podPreview = ''; podErr = ''; renderBoard(); }
+
+function pickPod(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  compressImage(f, data => { podPreview = data; podB64 = data.split(',')[1]; podErr = ''; renderBoard(); });
+}
+
+async function confirmDeliver(id) {
+  if (!podB64) { podErr = T('errPod'); renderBoard(); return; }
+  const r = await boardCall('deliver', { orderId: id, photo: podB64 });
+  if (r.ok) { openDeliver = ''; podB64 = ''; podPreview = ''; }
+  if (AUTH || inTg) loadBoard();
+}
+
+setInterval(() => {
+  if (view === 'board' && DATA && !openDeliver && !boardBusy && document.visibilityState !== 'hidden') loadBoard();
+}, 30000);
+
+if (inTg && tg.BackButton) tg.BackButton.onClick(() => go('menu'));
 load();
 </script>
 </body>
