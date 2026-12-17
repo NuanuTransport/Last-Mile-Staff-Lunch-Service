@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Nuanu Lunch Pre-order</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#ffffff);
+  --text:var(--tg-theme-text-color,#1b1b1b);
+  --hint:var(--tg-theme-hint-color,#8a8a8a);
+  --btn:var(--tg-theme-button-color,#1f6f5c);
+  --btn-text:var(--tg-theme-button-text-color,#ffffff);
+  --sec:var(--tg-theme-secondary-bg-color,#f2f2ef);
+  --line:rgba(127,127,127,.22);
+  --ok:#2e7d4f; --ok-bg:rgba(46,125,79,.12);
+  --warn:#a36200; --warn-bg:rgba(214,140,20,.14);
+  --bad:#c0392b; --bad-bg:rgba(192,57,43,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sec);color:var(--text);font-size:15px;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px 110px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
+.top h1{font-size:19px;font-weight:600;margin:0}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--hint);padding:5px 11px;font-size:13px;font-weight:600}
+.lang button.on{background:var(--btn);color:var(--btn-text)}
+.card{background:var(--bg);border-radius:14px;padding:13px 14px;margin-bottom:12px}
+.banner{display:flex;flex-direction:column;gap:3px}
+.banner .state{font-weight:600}
+.state.open{color:var(--ok)} .state.closed{color:var(--bad)} .state.before{color:var(--warn)}
+.muted{color:var(--hint);font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;border:0;border-radius:10px;padding:9px;background:var(--bg);color:var(--hint);font-weight:600;font-size:14px}
+.tabs button.on{background:var(--btn);color:var(--btn-text)}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.mhead h2{font-size:16px;margin:0;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.iname{font-weight:500}
+.price{color:var(--hint);font-size:13px}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--sec);color:var(--text);font-size:18px;line-height:1;padding:0}
+.step button.add{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+.step button:disabled{opacity:.35}
+.step span{min-width:16px;text-align:center;font-weight:600}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.gray{background:var(--sec);color:var(--hint)}
+.cartbar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--sec) 70%,transparent)}
+.cartbar button,.primary{width:100%;max-width:536px;display:flex;justify-content:space-between;align-items:center;margin:0 auto;border:0;border-radius:12px;padding:14px 16px;background:var(--btn);color:var(--btn-text);font-size:15px;font-weight:600}
+.primary{justify-content:center}
+.primary:disabled{opacity:.6}
+.secondary{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--text);font-size:15px;font-weight:600;margin-top:8px}
+label.f{display:block;font-size:13px;color:var(--hint);margin:12px 0 5px}
+input[type=text],input[type=tel],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:var(--bg);color:var(--text);font-family:inherit}
+textarea{resize:none;height:64px}
+.err{color:var(--bad);font-size:13px;margin-top:5px}
+.sumrow{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}
+.sumrow.total{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;font-weight:600;font-size:16px}
+.pay{display:flex;gap:12px;align-items:flex-start}
+.pay img{width:120px;height:120px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.acc{font-size:18px;font-weight:600;letter-spacing:.5px}
+.copy{border:1px solid var(--line);background:var(--sec);color:var(--text);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;margin-left:6px}
+.upload{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line);border-radius:12px;padding:14px;color:var(--hint);font-weight:600;cursor:pointer}
+.preview{width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin-top:8px;background:var(--sec)}
+.check{display:flex;gap:10px;align-items:center;font-weight:500}
+.check input{width:20px;height:20px}
+.order h3{margin:0;font-size:15px}
+.order .lines{margin:6px 0;font-size:14px}
+.center{text-align:center;padding:30px 16px}
+.center h2{margin:8px 0 6px;font-size:19px}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--btn);border-radius:50%;animation:s 0.8s linear infinite;margin:40px auto 10px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="spin"></div></div>
+<div class="cartbar" id="cartbar" style="display:none"></div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbwqKTtaLx2ii4-EDzS0sejeoFSTiMrvOzZgHQBJXn2awdINtPCekGGlY1BpCr0T0iYI/exec';
+
+const tg = window.Telegram ? window.Telegram.WebApp : null;
+if (tg) { tg.ready(); tg.expand(); }
+
+const I18N = {
+  en: {
+    title: 'Lunch pre-order', tabMenu: 'Menu', tabOrders: 'My orders',
+    openUntil: 'Open now until {close}', opensAt: 'Opens today at {open}', closedToday: 'Closed for today. Opens tomorrow at {open}',
+    left: '{left} of {max} portions left today', full: 'All portions for today are taken',
+    delivery: 'Delivery around {eta}', test: 'Test mode: ordering is open all day',
+    closed: 'Closed', soldOut: 'Sold out', items: '{n} item(s)', checkout: 'Checkout', back: 'Back',
+    name: 'Your name', location: 'Delivery location', locationPh: 'Example: P3 staff parking, admin room',
+    note: 'Note (optional)', notePh: 'Example: no chili', yourOrder: 'Your order', total: 'Total',
+    pay: 'Payment', payInfo: 'Transfer the exact total or scan the QRIS, then upload the screenshot.',
+    bank: 'Bank', account: 'Account number', holder: 'Account name', copy: 'Copy', copied: 'Copied',
+    proof: 'Transfer proof', proofOptional: 'Transfer proof (optional)', upload: 'Upload screenshot', change: 'Change photo',
+    place: 'Place order', placing: 'Sending…',
+    manual: 'Manual order for a WhatsApp customer', custName: 'Customer name', custPhone: 'Customer WhatsApp number',
+    manualNote: 'Manual orders are saved as paid right away.',
+    errName: 'Enter a name', errLocation: 'Enter the delivery location', errProof: 'Upload the transfer screenshot', errPhone: 'Enter the WhatsApp number',
+    doneTitle: 'Order sent', doneText: 'Order {id} is waiting for the call center to check your payment. You will get a message in the bot once it is confirmed.',
+    doneManual: 'Order {id} is saved as paid.', seeOrders: 'See my orders', closeApp: 'Close', orderMore: 'Back to menu',
+    noOrders: 'No orders yet', cancel: 'Cancel order', cancelAsk: 'Cancel order {id}?',
+    refund: 'Need a refund or help? Contact the call center: {c}',
+    st_Pending: 'Waiting payment check', st_Paid: 'Paid', 'st_Picked Up': 'On the way', st_Delivered: 'Delivered', st_Rejected: 'Rejected', st_Cancelled: 'Cancelled',
+    e_closed: 'Pre-order is closed.', e_quota: 'Only {left} portions are left today.', e_soldout: '{item} is sold out. Please change your order.',
+    e_busy: 'The server is busy. Try again.', e_network: 'Could not connect. Check your internet and try again.',
+    e_generic: 'Something went wrong: {e}', e_empty: 'Your cart is empty.',
+    notReg: 'You are not registered yet', notRegText: 'Open the bot chat, press Start and complete the registration. The call center will approve it.',
+    pendingTitle: 'Waiting for approval', pendingText: 'Your registration is waiting for call center approval.',
+    openTg: 'Please open this page from the Telegram bot.', retry: 'Try again', loading: 'Loading…'
+  },
+  id: {
+    title: 'Pre-order makan siang', tabMenu: 'Menu', tabOrders: 'Pesanan saya',
+    openUntil: 'Buka sampai pukul {close}', opensAt: 'Buka hari ini pukul {open}', closedToday: 'Sudah tutup hari ini. Buka besok pukul {open}',
+    left: 'Sisa {left} dari {max} porsi hari ini', full: 'Porsi hari ini sudah habis',
+    delivery: 'Diantar sekitar pukul {eta}', test: 'Mode uji: pemesanan dibuka sepanjang hari',
+    closed: 'Tutup', soldOut: 'Habis', items: '{n} item', checkout: 'Lanjut bayar', back: 'Kembali',
+    name: 'Nama Anda', location: 'Lokasi pengantaran', locationPh: 'Contoh: parkir staf P3, ruang admin',
+    note: 'Catatan (opsional)', notePh: 'Contoh: tanpa sambal', yourOrder: 'Pesanan Anda', total: 'Total',
+    pay: 'Pembayaran', payInfo: 'Transfer sesuai total atau scan QRIS, lalu unggah tangkapan layarnya.',
+    bank: 'Bank', account: 'Nomor rekening', holder: 'Atas nama', copy: 'Salin', copied: 'Tersalin',
+    proof: 'Bukti transfer', proofOptional: 'Bukti transfer (opsional)', upload: 'Unggah tangkapan layar', change: 'Ganti foto',
+    place: 'Kirim pesanan', placing: 'Mengirim…',
+    manual: 'Pesanan manual untuk pelanggan WhatsApp', custName: 'Nama pelanggan', custPhone: 'Nomor WhatsApp pelanggan',
+    manualNote: 'Pesanan manual langsung disimpan sebagai sudah dibayar.',
+    errName: 'Isi nama', errLocation: 'Isi lokasi pengantaran', errProof: 'Unggah tangkapan layar transfer', errPhone: 'Isi nomor WhatsApp',
+    doneTitle: 'Pesanan terkirim', doneText: 'Pesanan {id} menunggu call center mengecek pembayaran Anda. Anda akan dapat pesan di bot setelah dikonfirmasi.',
+    doneManual: 'Pesanan {id} disimpan sebagai sudah dibayar.', seeOrders: 'Lihat pesanan saya', closeApp: 'Tutup', orderMore: 'Kembali ke menu',
+    noOrders: 'Belum ada pesanan', cancel: 'Batalkan pesanan', cancelAsk: 'Batalkan pesanan {id}?',
+    refund: 'Perlu refund atau bantuan? Hubungi call center: {c}',
+    st_Pending: 'Menunggu cek bayar', st_Paid: 'Sudah dibayar', 'st_Picked Up': 'Dalam perjalanan', st_Delivered: 'Sudah diantar', st_Rejected: 'Ditolak', st_Cancelled: 'Dibatalkan',
+    e_closed: 'Pre-order sudah tutup.', e_quota: 'Sisa porsi hari ini tinggal {left}.', e_soldout: '{item} sudah habis. Silakan ubah pesanan.',
+    e_busy: 'Server sedang sibuk. Coba lagi.', e_network: 'Tidak bisa terhubung. Cek internet lalu coba lagi.',
+    e_generic: 'Terjadi kesalahan: {e}', e_empty: 'Keranjang masih kosong.',
+    notReg: 'Anda belum terdaftar', notRegText: 'Buka chat bot, tekan Start dan selesaikan pendaftaran. Call center akan menyetujuinya.',
+    pendingTitle: 'Menunggu persetujuan', pendingText: 'Pendaftaran Anda menunggu persetujuan call center.',
+    openTg: 'Silakan buka halaman ini dari bot Telegram.', retry: 'Coba lagi', loading: 'Memuat…'
+  }
+};
+
+let lang = 'en';
+try { lang = localStorage.getItem('lunch_lang') || ''; } catch (e) { lang = ''; }
+let DATA = null;
+let view = 'menu';
+let cart = {};
+let proofB64 = '';
+let proofPreview = '';
+let manual = false;
+let busy = false;
+let lastOrderId = '';
+let lastManual = false;
+const form = { name: '', location: '', note: '', custName: '', custPhone: '' };
+const errors = {};
+
+function T(k, v) {
+  let s = (I18N[lang] || I18N.en)[k];
+  if (s === undefined) s = I18N.en[k] !== undefined ? I18N.en[k] : k;
+  return s.replace(/\{(\w+)\}/g, (m, x) => (v && v[x] !== undefined ? v[x] : m));
+}
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function rp(n) { return 'Rp ' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function $(id) { return document.getElementById(id); }
+
+async function api(action, extra) {
+  const body = Object.assign({ action: action, initData: tg ? tg.initData : '' }, extra || {});
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  return r.json();
+}
+
+async function load(keepView) {
+  if (!tg || !tg.initData) { renderMessage(T('openTg'), ''); return; }
+  if (!keepView) $('app').innerHTML = '<div class="spin"></div><p class="muted" style="text-align:center">' + T('loading') + '</p>';
+  try {
+    const r = await api('init');
+    if (!r.ok) {
+      if (r.error === 'not_registered' && r.status === 'Pending') { renderMessage(T('pendingTitle'), T('pendingText')); return; }
+      if (r.error === 'not_registered' || r.error === 'auth') { renderMessage(T('notReg'), T('notRegText')); return; }
+      renderMessage(T('e_generic', { e: r.error }), '', true);
+      return;
+    }
+    DATA = r;
+    if (!lang) lang = r.profile.lang || 'en';
+    if (!form.name) form.name = r.profile.name || '';
+    Object.keys(cart).forEach(id => { if (!findItem(id)) delete cart[id]; });
+    render();
+  } catch (e) {
+    renderMessage(T('e_network'), '', true);
+  }
+}
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem('lunch_lang', l); } catch (e) {}
+  render();
+}
+
+function findItem(id) {
+  if (!DATA) return null;
+  for (const m of DATA.merchants) for (const i of m.items) if (i.id === id) return { item: i, merchant: m };
+  return null;
+}
+function itemName(i) { return lang === 'id' ? i.nameID : i.nameEN; }
+function cartCount() { return Object.values(cart).reduce((a, b) => a + b, 0); }
+function cartTotal() { return Object.keys(cart).reduce((s, id) => { const f = findItem(id); return s + (f ? f.item.price * cart[id] : 0); }, 0); }
+function canOrder() { return DATA && DATA.window.state === 'open'; }
+
+function topBar() {
+  return '<div class="top"><h1>' + T('title') + '</h1><div class="lang">' +
+    '<button class="' + (lang === 'en' ? 'on' : '') + '" onclick="setLang(\'en\')">EN</button>' +
+    '<button class="' + (lang === 'id' ? 'on' : '') + '" onclick="setLang(\'id\')">ID</button></div></div>';
+}
+
+function render() {
+  if (!DATA) return;
+  if (tg && tg.BackButton) { if (view === 'checkout') tg.BackButton.show(); else tg.BackButton.hide(); }
+  if (view === 'checkout') return renderCheckout();
+  if (view === 'done') return renderDone();
+  if (view === 'orders') return renderOrders();
+  return renderMenu();
+}
+
+function tabs() {
+  return '<div class="tabs"><button class="' + (view === 'menu' ? 'on' : '') + '" onclick="go(\'menu\')">' + T('tabMenu') + '</button>' +
+    '<button class="' + (view === 'orders' ? 'on' : '') + '" onclick="go(\'orders\')">' + T('tabOrders') + '</button></div>';
+}
+
+function go(v) { view = v; window.scrollTo(0, 0); render(); }
+
+function renderMenu() {
+  const w = DATA.window, q = DATA.quota;
+  let stateTxt = w.state === 'open' ? T('openUntil', w) : (w.state === 'before' ? T('opensAt', w) : T('closedToday', w));
+  let h = topBar() + '<div class="card banner"><span class="state ' + w.state + '">' + stateTxt + '</span>' +
+    '<span class="muted">' + (q.left > 0 ? T('left', q) : T('full')) + ' · ' + T('delivery', w) + '</span>' +
+    (w.test ? '<span class="tag warn" style="align-self:flex-start;margin-top:4px">' + T('test') + '</span>' : '') + '</div>' + tabs();
+
+  const left = q.left - cartCount();
+  DATA.merchants.forEach(m => {
+    if (!m.items.length) return;
+    h += '<div class="card"><div class="mhead"><h2>' + esc(m.name) + '</h2>' + (m.open ? '' : '<span class="tag bad">' + T('closed') + '</span>') + '</div>';
+    m.items.forEach(i => {
+      const qty = cart[i.id] || 0;
+      const blocked = !m.open || !i.available;
+      h += '<div class="row"><div><div class="iname">' + esc(itemName(i)) + '</div><div class="price">' + rp(i.price) + '</div></div>';
+      if (blocked) h += '<span class="tag gray">' + T('soldOut') + '</span>';
+      else if (!canOrder()) h += '';
+      else h += '<div class="step">' + (qty > 0 ? '<button onclick="chg(\'' + i.id + '\',-1)" aria-label="minus">−</button><span>' + qty + '</span>' : '') +
+        '<button class="add" onclick="chg(\'' + i.id + '\',1)" ' + (left <= 0 ? 'disabled' : '') + ' aria-label="plus">+</button></div>';
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  if (DATA.contact) h += '<p class="muted" style="text-align:center">' + esc(T('refund', { c: DATA.contact })) + '</p>';
+  $('app').innerHTML = h;
+  renderCartBar();
+}
+
+function renderCartBar() {
+  const bar = $('cartbar');
+  const n = cartCount();
+  if (view !== 'menu' || n === 0 || !canOrder()) { bar.style.display = 'none'; return; }
+  bar.style.display = 'block';
+  bar.innerHTML = '<button onclick="go(\'checkout\')"><span>' + T('items', { n: n }) + ' · ' + rp(cartTotal()) + '</span><span>' + T('checkout') + ' →</span></button>';
+}
+
+function chg(id, d) {
+  const left = DATA.quota.left - cartCount();
+  if (d > 0 && left <= 0) return;
+  cart[id] = Math.max(0, (cart[id] || 0) + d);
+  if (!cart[id]) delete cart[id];
+  if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+  renderMenu();
+}
+
+function renderCheckout() {
+  $('cartbar').style.display = 'none';
+  if (!cartCount()) { view = 'menu'; return renderMenu(); }
+  const p = DATA.payment;
+  const isCC = DATA.profile.role === 'CallCenter';
+  let h = topBar() + '<button class="secondary" style="margin:0 0 12px;width:auto;padding:8px 14px" onclick="go(\'menu\')">← ' + T('back') + '</button>';
+
+  h += '<div class="card">';
+  if (isCC) h += '<label class="check"><input type="checkbox" id="manual" ' + (manual ? 'checked' : '') + ' onchange="toggleManual(this.checked)"> ' + T('manual') + '</label>' +
+    (manual ? '<p class="muted" style="margin:6px 0 0">' + T('manualNote') + '</p>' : '');
+  if (manual) {
+    h += field('custName', T('custName'), 'text', '', form.custName, 'errName') +
+      field('custPhone', T('custPhone'), 'tel', '0812…', form.custPhone, 'errPhone');
+  } else {
+    h += field('name', T('name'), 'text', '', form.name, 'errName');
+  }
+  h += field('location', T('location'), 'text', T('locationPh'), form.location, 'errLocation');
+  h += '<label class="f" for="note">' + T('note') + '</label><textarea id="note" placeholder="' + esc(T('notePh')) + '" oninput="form.note=this.value">' + esc(form.note) + '</textarea>';
+  h += '</div>';
+
+  h += '<div class="card"><div style="font-weight:600;margin-bottom:6px">' + T('yourOrder') + '</div>';
+  DATA.merchants.forEach(m => {
+    const lines = m.items.filter(i => cart[i.id]);
+    if (!lines.length) return;
+    h += '<div class="muted" style="margin-top:6px">' + esc(m.name) + '</div>';
+    lines.forEach(i => { h += '<div class="sumrow"><span>' + cart[i.id] + '× ' + esc(itemName(i)) + '</span><span>' + rp(i.price * cart[i.id]) + '</span></div>'; });
+  });
+  h += '<div class="sumrow total"><span>' + T('total') + '</span><span>' + rp(cartTotal()) + '</span></div></div>';
+
+  h += '<div class="card"><div style="font-weight:600;margin-bottom:4px">' + T('pay') + '</div><p class="muted" style="margin:0 0 10px">' + T('payInfo') + '</p><div class="pay">';
+  if (p.qris) h += '<img src="' + esc(p.qris) + '" alt="QRIS">';
+  h += '<div><div class="muted">' + T('bank') + '</div><div style="font-weight:600">' + esc(p.bank || '-') + '</div>' +
+    '<div class="muted" style="margin-top:6px">' + T('account') + '</div><div><span class="acc">' + esc(p.account || '-') + '</span>' +
+    (p.account ? '<button class="copy" id="copyBtn" onclick="copyAcc()">' + T('copy') + '</button>' : '') + '</div>' +
+    '<div class="muted" style="margin-top:6px">' + T('holder') + '</div><div style="font-weight:600">' + esc(p.holder || '-') + '</div></div></div>';
+  h += '<label class="f">' + (manual ? T('proofOptional') : T('proof')) + '</label>' +
+    '<label class="upload" for="proofFile">' + (proofB64 ? T('change') : T('upload')) + '</label>' +
+    '<input type="file" id="proofFile" accept="image/*" style="display:none" onchange="pickProof(this)">' +
+    (proofPreview ? '<img class="preview" src="' + proofPreview + '" alt="">' : '') +
+    (errors.proof ? '<div class="err">' + errors.proof + '</div>' : '') + '</div>';
+
+  h += (errors.general ? '<div class="card err" style="margin-bottom:10px">' + esc(errors.general) + '</div>' : '') +
+    '<button class="primary" id="placeBtn" onclick="placeOrder()" ' + (busy ? 'disabled' : '') + '>' + (busy ? T('placing') : T('place') + ' · ' + rp(cartTotal())) + '</button>';
+  $('app').innerHTML = h;
+}
+
+function field(id, label, type, ph, val, errKey) {
+  return '<label class="f" for="' + id + '">' + label + '</label><input type="' + type + '" id="' + id + '" placeholder="' + esc(ph) + '" value="' + esc(val) + '" ' +
+    'oninput="form.' + id + '=this.value;clearErr(\'' + id + '\')">' + '<div class="err" id="err_' + id + '">' + (errors[id] || '') + '</div>';
+}
+function clearErr(id) { errors[id] = ''; const el = $('err_' + id); if (el) el.textContent = ''; }
+function toggleManual(v) { manual = v; Object.keys(errors).forEach(k => errors[k] = ''); renderCheckout(); }
+
+function copyAcc() {
+  const v = DATA.payment.account;
+  const done = () => { const b = $('copyBtn'); if (b) b.textContent = T('copied'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done).catch(() => fallbackCopy(v, done));
+  else fallbackCopy(v, done);
+}
+function fallbackCopy(v, cb) {
+  const ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); cb(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function pickProof(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1280;
+      let w = img.width, h = img.height;
+      if (w > max || h > max) { const s = max / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      proofPreview = c.toDataURL('image/jpeg', 0.75);
+      proofB64 = proofPreview.split(',')[1];
+      errors.proof = '';
+      renderCheckout();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+}
+
+async function placeOrder() {
+  if (busy) return;
+  errors.general = '';
+  let bad = false;
+  if (manual) {
+    if (!form.custName.trim()) { errors.custName = T('errName'); bad = true; }
+    if (!form.custPhone.trim()) { errors.custPhone = T('errPhone'); bad = true; }
+  } else {
+    if (!form.name.trim()) { errors.name = T('errName'); bad = true; }
+    if (!proofB64) { errors.proof = T('errProof'); bad = true; }
+  }
+  if (!form.location.trim()) { errors.location = T('errLocation'); bad = true; }
+  if (bad) { renderCheckout(); return; }
+
+  busy = true; renderCheckout();
+  try {
+    const r = await api('placeOrder', {
+      items: Object.keys(cart).map(id => ({ id: id, qty: cart[id] })),
+      name: form.name.trim(), location: form.location.trim(), note: form.note.trim(),
+      manual: manual, customerName: form.custName.trim(), customerPhone: form.custPhone.trim(),
+      proof: proofB64
+    });
+    busy = false;
+    if (!r.ok) {
+      const map = { closed: 'e_closed', quota: 'e_quota', soldout: 'e_soldout', busy: 'e_busy', empty: 'e_empty', name: 'errName', location: 'errLocation', proof: 'errProof', phone: 'errPhone' };
+      errors.general = map[r.error] ? T(map[r.error], { left: r.left, item: r.item }) : T('e_generic', { e: r.error });
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+      if (r.error === 'quota' || r.error === 'soldout' || r.error === 'closed') { await load(true); view = 'checkout'; }
+      renderCheckout();
+      return;
+    }
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    lastOrderId = r.orderId; lastManual = manual;
+    cart = {}; proofB64 = ''; proofPreview = ''; form.note = ''; form.custName = ''; form.custPhone = '';
+    if (manual) form.location = '';
+    view = 'done';
+    await load(true);
+  } catch (e) {
+    busy = false;
+    errors.general = T('e_network');
+    renderCheckout();
+  }
+}
+
+function renderDone() {
+  $('cartbar').style.display = 'none';
+  $('app').innerHTML = topBar() + '<div class="card center"><h2>' + T('doneTitle') + '</h2><p>' +
+    esc(lastManual ? T('doneManual', { id: lastOrderId }) : T('doneText', { id: lastOrderId })) + '</p>' +
+    '<button class="primary" onclick="go(\'orders\')">' + T('seeOrders') + '</button>' +
+    '<button class="secondary" onclick="go(\'menu\')">' + T('orderMore') + '</button>' +
+    (tg ? '<button class="secondary" onclick="tg.close()">' + T('closeApp') + '</button>' : '') + '</div>';
+}
+
+function statusTag(s) {
+  const cls = { Pending: 'warn', Paid: 'ok', 'Picked Up': 'ok', Delivered: 'ok', Rejected: 'bad', Cancelled: 'gray' }[s] || 'gray';
+  return '<span class="tag ' + cls + '">' + esc(T('st_' + s)) + '</span>';
+}
+
+function renderOrders() {
+  $('cartbar').style.display = 'none';
+  let h = topBar() + tabs();
+  if (!DATA.orders.length) h += '<div class="card center"><p class="muted">' + T('noOrders') + '</p></div>';
+  DATA.orders.forEach(o => {
+    h += '<div class="card order"><div class="mhead"><h3>' + esc(o.id) + (o.channel === 'WhatsApp' ? ' · WhatsApp' : '') + '</h3>' + statusTag(o.status) + '</div>' +
+      '<div class="muted">' + esc(o.createdAt.slice(0, 16)) + (o.channel === 'WhatsApp' ? ' · ' + esc(o.name) : '') + '</div><div class="lines">' +
+      o.items.map(i => { const f = findItem(i.itemId); return i.qty + '× ' + esc(f ? itemName(f.item) : i.name); }).join('<br>') + '</div>' +
+      '<div class="sumrow"><span class="muted">' + esc(o.location) + '</span><span style="font-weight:600">' + rp(o.total) + '</span></div>' +
+      (o.canCancel ? '<button class="secondary" onclick="cancelOrder(\'' + esc(o.id) + '\')">' + T('cancel') + '</button>' : '') + '</div>';
+  });
+  if (DATA.contact) h += '<p class="muted" style="text-align:center">' + esc(T('refund', { c: DATA.contact })) + '</p>';
+  $('app').innerHTML = h;
+}
+
+function cancelOrder(id) {
+  const run = async ok => {
+    if (!ok) return;
+    try {
+      const r = await api('cancelOrder', { orderId: id });
+      if (!r.ok) alert(T('e_generic', { e: r.error }));
+      await load(true);
+    } catch (e) { alert(T('e_network')); }
+  };
+  if (tg && tg.showConfirm) tg.showConfirm(T('cancelAsk', { id: id }), run);
+  else run(confirm(T('cancelAsk', { id: id })));
+}
+
+function renderMessage(title, text, retry) {
+  $('cartbar').style.display = 'none';
+  $('app').innerHTML = '<div class="card center"><h2>' + esc(title) + '</h2>' + (text ? '<p class="muted">' + esc(text) + '</p>' : '') +
+    (retry ? '<button class="primary" onclick="load()">' + T('retry') + '</button>' : '') +
+    (tg && tg.initData ? '<button class="secondary" onclick="tg.close()">' + T('closeApp') + '</button>' : '') + '</div>';
+}
+
+if (tg && tg.BackButton) tg.BackButton.onClick(() => go('menu'));
+if (!lang) { const tl = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.language_code : ''; lang = tl === 'id' ? 'id' : ''; }
+load();
+</script>
+</body>
+</html>
