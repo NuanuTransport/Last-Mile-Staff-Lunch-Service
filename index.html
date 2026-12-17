@@ -152,7 +152,12 @@ const I18N = {
     viewProof: 'View transfer', viewPod: 'View delivery photo', hide: 'Hide photo',
     payOk: 'Payment received', payNo: 'Reject', payOkAsk: 'Confirm payment for {id}?', payNoAsk: 'Reject {id}? The staff will be told to contact the call center.',
     markDelivered: 'Mark delivered', podPhoto: 'Delivery photo', takePhoto: 'Take or upload photo', confirmDelivered: 'Confirm delivered', cancelBtn: 'Cancel',
-    errPod: 'Add a delivery photo first', e_status: 'This order is already {s}.', e_already: 'Already done by someone else.'
+    errPod: 'Add a delivery photo first', e_status: 'This order is already {s}.', e_already: 'Already done by someone else.',
+    regTitle: 'Register', regSub: 'Fill in your details once. The call center will check that you are Nuanu staff.',
+    fullName: 'Full name', department: 'Department', departmentPh: 'Example: Finance', phoneNo: 'Phone number',
+    register: 'Register', registering: 'Sending…', errDept: 'Enter your department', errPhoneNo: 'Enter a valid phone number',
+    regDoneTitle: 'Registration sent', regDoneText: 'The call center will check your details. You will get a message in the bot once you are approved.',
+    rejectedTitle: 'Registration not approved', rejectedText: 'Please contact the call center: {c}'
   },
   id: {
     title: 'Pre-order makan siang', boardApp: 'Board makan siang', tabMenu: 'Menu', tabOrders: 'Pesanan saya', tabBoard: 'Board', tabWa: 'Pesanan WhatsApp',
@@ -196,7 +201,12 @@ const I18N = {
     viewProof: 'Lihat bukti transfer', viewPod: 'Lihat foto antar', hide: 'Tutup foto',
     payOk: 'Pembayaran diterima', payNo: 'Tolak', payOkAsk: 'Konfirmasi pembayaran {id}?', payNoAsk: 'Tolak {id}? Staf akan diminta menghubungi call center.',
     markDelivered: 'Tandai terkirim', podPhoto: 'Foto pengantaran', takePhoto: 'Ambil atau unggah foto', confirmDelivered: 'Konfirmasi terkirim', cancelBtn: 'Batal',
-    errPod: 'Tambahkan foto pengantaran dulu', e_status: 'Pesanan ini sudah {s}.', e_already: 'Sudah dilakukan oleh orang lain.'
+    errPod: 'Tambahkan foto pengantaran dulu', e_status: 'Pesanan ini sudah {s}.', e_already: 'Sudah dilakukan oleh orang lain.',
+    regTitle: 'Daftar', regSub: 'Isi data Anda sekali saja. Call center akan mengecek bahwa Anda staf Nuanu.',
+    fullName: 'Nama lengkap', department: 'Departemen', departmentPh: 'Contoh: Finance', phoneNo: 'Nomor HP',
+    register: 'Daftar', registering: 'Mengirim…', errDept: 'Isi departemen Anda', errPhoneNo: 'Isi nomor HP yang benar',
+    regDoneTitle: 'Pendaftaran terkirim', regDoneText: 'Call center akan mengecek data Anda. Anda akan dapat pesan di bot setelah disetujui.',
+    rejectedTitle: 'Pendaftaran tidak disetujui', rejectedText: 'Silakan hubungi call center: {c}'
   }
 };
 
@@ -232,6 +242,7 @@ let podPreview = '';
 let podErr = '';
 const images = {};
 
+const reg = { name: '', department: '', phone: '', err: {}, busy: false, contact: '' };
 const login = { step: 1, role: '', pass: '', names: [], name: '', other: false, otherName: '', err: '', busy: false };
 
 /* ===================== HELPERS ===================== */
@@ -279,7 +290,17 @@ async function load(keepView) {
     if (!r.ok) {
       if (!inTg && (r.error === 'auth' || r.error === 'locked')) { signOut(r.error === 'locked' ? T('locked') : T('signedAgain')); return; }
       if (r.error === 'not_registered' && r.status === 'Pending') { renderMessage(T('pendingTitle'), T('pendingText')); return; }
-      if (r.error === 'not_registered' || r.error === 'auth') { renderMessage(T('notReg'), T('notRegText')); return; }
+      if (r.error === 'not_registered' && r.status === 'Rejected') { renderMessage(T('rejectedTitle'), T('rejectedText', { c: r.contact || '-' })); return; }
+      if (r.error === 'not_registered') {
+        const p = r.prefill || {};
+        if (!reg.name) reg.name = p.name || '';
+        if (!reg.department) reg.department = p.department || '';
+        if (!reg.phone) reg.phone = p.phone || '';
+        reg.contact = r.contact || '';
+        renderRegister();
+        return;
+      }
+      if (r.error === 'auth') { renderMessage(T('notReg'), T('notRegText')); return; }
       renderMessage(T('e_generic', { e: r.error }), '', true);
       return;
     }
@@ -300,7 +321,55 @@ async function load(keepView) {
 function setLang(l) {
   lang = l;
   try { localStorage.setItem('lunch_lang', l); } catch (e) {}
-  if (!inTg && !AUTH) renderLogin(); else render();
+  if (!inTg && !AUTH) renderLogin(); else if (!DATA && $('r_name')) renderRegister(); else render();
+}
+
+/* ===================== REGISTRATION (TELEGRAM) ===================== */
+
+function renderRegister() {
+  $('cartbar').style.display = 'none';
+  $('app').className = 'wrap';
+  backButton(false);
+  const fld = (id, label, type, ph) => '<label class="f" for="r_' + id + '">' + label + '</label>' +
+    '<input type="' + type + '" id="r_' + id + '" placeholder="' + esc(ph) + '" value="' + esc(reg[id]) + '" ' +
+    (type === 'tel' ? 'inputmode="tel" ' : '') + 'oninput="reg.' + id + '=this.value;reg.err.' + id + '=\'\';var e=document.getElementById(\'re_' + id + '\');if(e)e.textContent=\'\'">' +
+    '<div class="err" id="re_' + id + '">' + (reg.err[id] || '') + '</div>';
+  $('app').innerHTML = '<div class="top"><h1>' + T('title') + '</h1>' + langToggle() + '</div>' +
+    '<div class="card"><div style="font-weight:600;font-size:17px">' + T('regTitle') + '</div>' +
+    '<p class="muted" style="margin:4px 0 4px">' + T('regSub') + '</p>' +
+    fld('name', T('fullName'), 'text', '') +
+    fld('department', T('department'), 'text', T('departmentPh')) +
+    fld('phone', T('phoneNo'), 'tel', '0812…') +
+    (reg.err.general ? '<div class="err" style="margin-top:8px">' + esc(reg.err.general) + '</div>' : '') +
+    '<button class="primary" style="margin-top:16px" onclick="submitRegister()" ' + (reg.busy ? 'disabled' : '') + '>' + (reg.busy ? T('registering') : T('register')) + '</button></div>';
+}
+
+async function submitRegister() {
+  if (reg.busy) return;
+  reg.err = {};
+  const phone = reg.phone.replace(/[\s-]/g, '');
+  if (!reg.name.trim()) reg.err.name = T('errName');
+  if (!reg.department.trim()) reg.err.department = T('errDept');
+  if (!/^\+?\d{8,15}$/.test(phone)) reg.err.phone = T('errPhoneNo');
+  if (Object.keys(reg.err).length) { renderRegister(); return; }
+  reg.busy = true; renderRegister();
+  try {
+    const r = await api('register', { name: reg.name.trim(), department: reg.department.trim(), phone: phone, lang: lang || 'en' });
+    reg.busy = false;
+    if (r.ok) {
+      haptic('success');
+      if (r.status === 'Approved') { load(); return; }
+      renderMessage(T('regDoneTitle'), T('regDoneText'));
+      return;
+    }
+    if (r.error === 'rejected') { renderMessage(T('rejectedTitle'), T('rejectedText', { c: r.contact || reg.contact || '-' })); return; }
+    const map = { name: ['name', 'errName'], department: ['department', 'errDept'], phone: ['phone', 'errPhoneNo'] };
+    if (map[r.error]) reg.err[map[r.error][0]] = T(map[r.error][1]);
+    else reg.err.general = T('e_generic', { e: r.error });
+    renderRegister();
+  } catch (e) {
+    reg.busy = false; reg.err.general = T('e_network'); renderRegister();
+  }
 }
 
 /* ===================== BROWSER LOGIN ===================== */
