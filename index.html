@@ -229,7 +229,7 @@ let busy = false;
 let lastOrderId = '';
 let lastManual = false;
 let firstLoad = true;
-const form = { name: '', location: '', note: '', custName: '', custPhone: '' };
+const orderForm = { name: '', location: '', note: '', custName: '', custPhone: '' };
 const errors = {};
 
 let BOARD = null;
@@ -306,7 +306,7 @@ async function load(keepView) {
     }
     DATA = r;
     if (!lang) lang = r.profile.lang || 'en';
-    if (!form.name) form.name = r.profile.name || '';
+    if (!orderForm.name) orderForm.name = r.profile.name || '';
     Object.keys(cart).forEach(id => { if (!findItem(id)) delete cart[id]; });
     if (firstLoad) {
       firstLoad = false;
@@ -576,10 +576,10 @@ function renderCheckout() {
   h += '<div class="card">';
   if (inTg && isCC()) h += '<label class="check"><input type="checkbox" ' + (manual ? 'checked' : '') + ' onchange="toggleManual(this.checked)"> ' + T('manual') + '</label>';
   if (manual) h += '<p class="muted" style="margin:6px 0 0">' + T('manualNote') + '</p>' +
-    field('custName', T('custName'), 'text', '', form.custName) + field('custPhone', T('custPhone'), 'tel', '0812…', form.custPhone);
-  else h += field('name', T('name'), 'text', '', form.name);
-  h += field('location', T('location'), 'text', T('locationPh'), form.location);
-  h += '<label class="f" for="note">' + T('note') + '</label><textarea id="note" placeholder="' + esc(T('notePh')) + '" oninput="form.note=this.value">' + esc(form.note) + '</textarea>';
+    field('custName', T('custName'), 'text', '', orderForm.custName) + field('custPhone', T('custPhone'), 'tel', '0812…', orderForm.custPhone);
+  else h += field('name', T('name'), 'text', '', orderForm.name);
+  h += field('location', T('location'), 'text', T('locationPh'), orderForm.location);
+  h += '<label class="f" for="note">' + T('note') + '</label><textarea id="note" placeholder="' + esc(T('notePh')) + '" oninput="orderForm.note=this.value">' + esc(orderForm.note) + '</textarea>';
   h += '</div>';
 
   h += '<div class="card"><div style="font-weight:600;margin-bottom:6px">' + T('yourOrder') + '</div>';
@@ -613,7 +613,7 @@ function renderCheckout() {
 
 function field(id, label, type, ph, val) {
   return '<label class="f" for="' + id + '">' + label + '</label><input type="' + type + '" id="' + id + '" placeholder="' + esc(ph) + '" value="' + esc(val) + '" ' +
-    'oninput="form.' + id + '=this.value;clearErr(\'' + id + '\')">' + '<div class="err" id="err_' + id + '">' + (errors[id] || '') + '</div>';
+    'oninput="orderForm.' + id + '=this.value;clearErr(\'' + id + '\')">' + '<div class="err" id="err_' + id + '">' + (errors[id] || '') + '</div>';
 }
 function clearErr(id) { errors[id] = ''; const el = $('err_' + id); if (el) el.textContent = ''; }
 function toggleManual(v) { manual = v; Object.keys(errors).forEach(k => { errors[k] = ''; }); renderCheckout(); }
@@ -641,21 +641,21 @@ async function placeOrder() {
   errors.general = '';
   let bad = false;
   if (manual) {
-    if (!form.custName.trim()) { errors.custName = T('errName'); bad = true; }
-    if (!form.custPhone.trim()) { errors.custPhone = T('errPhone'); bad = true; }
+    if (!orderForm.custName.trim()) { errors.custName = T('errName'); bad = true; }
+    if (!orderForm.custPhone.trim()) { errors.custPhone = T('errPhone'); bad = true; }
   } else {
-    if (!form.name.trim()) { errors.name = T('errName'); bad = true; }
+    if (!orderForm.name.trim()) { errors.name = T('errName'); bad = true; }
     if (!proofB64) { errors.proof = T('errProof'); bad = true; }
   }
-  if (!form.location.trim()) { errors.location = T('errLocation'); bad = true; }
+  if (!orderForm.location.trim()) { errors.location = T('errLocation'); bad = true; }
   if (bad) { renderCheckout(); return; }
 
   busy = true; renderCheckout();
   try {
     const r = await api('placeOrder', {
       items: Object.keys(cart).map(id => ({ id: id, qty: cart[id] })),
-      name: form.name.trim(), location: form.location.trim(), note: form.note.trim(),
-      manual: manual, customerName: form.custName.trim(), customerPhone: form.custPhone.trim(),
+      name: orderForm.name.trim(), location: orderForm.location.trim(), note: orderForm.note.trim(),
+      manual: manual, customerName: orderForm.custName.trim(), customerPhone: orderForm.custPhone.trim(),
       proof: proofB64
     });
     busy = false;
@@ -670,8 +670,8 @@ async function placeOrder() {
     }
     haptic('success');
     lastOrderId = r.orderId; lastManual = manual;
-    cart = {}; proofB64 = ''; proofPreview = ''; form.note = ''; form.custName = ''; form.custPhone = '';
-    if (manual) form.location = '';
+    cart = {}; proofB64 = ''; proofPreview = ''; orderForm.note = ''; orderForm.custName = ''; orderForm.custPhone = '';
+    if (manual) orderForm.location = '';
     view = 'done';
     await load(true);
   } catch (e) {
