@@ -2,251 +2,398 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Nuanu Lunch Pre-order</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Nuanu Lunch</title>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --bg:var(--tg-theme-bg-color,#ffffff);
-  --text:var(--tg-theme-text-color,#1b1b1b);
-  --hint:var(--tg-theme-hint-color,#8a8a8a);
-  --btn:var(--tg-theme-button-color,#1f6f5c);
-  --btn-text:var(--tg-theme-button-text-color,#ffffff);
-  --sec:var(--tg-theme-secondary-bg-color,#f2f2ef);
-  --line:rgba(127,127,127,.22);
-  --ok:#2e7d4f; --ok-bg:rgba(46,125,79,.12);
-  --warn:#a36200; --warn-bg:rgba(214,140,20,.14);
-  --bad:#c0392b; --bad-bg:rgba(192,57,43,.12);
+  --page:#ECEDEB;--card:#F7F7F5;--field:#FFFFFF;--ink:#1A1C1A;--muted:#6B706B;--line:#D6D9D4;--outline:#CFD3CD;
+  --solid:#1A1C1A;--on-solid:#FFFFFF;--solid-muted:#A7ADA7;--solid-2:#2A2D2A;--solid-on:#33372F;
+  --plate-taken:#4A4F4B;--plate-free:#FFFFFF;
+  --accent:#E3A21A;--accent-ink:#1A1C1A;--accent-soft:#FBEBC4;--accent-soft-ink:#6B4A00;
+  --ok-soft:#DDEFE2;--ok-ink:#1F5E3B;--bad-soft:#F8E3DE;--bad-ink:#9C2F1E;--bad-line:#E2C7C1;--off-soft:#E4E6E2;--off-ink:#4A4F4A;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Helvetica,Arial,sans-serif;
+}
+[data-theme=dark]{
+  --page:#111311;--card:#1C1F1C;--field:#252925;--ink:#ECEEEB;--muted:#9BA29B;--line:#30352F;--outline:#3A3F39;
+  --solid:#ECEEEB;--on-solid:#141614;--solid-muted:#5E655E;--solid-2:#D9DCD7;--solid-on:#C9CDC7;
+  --plate-taken:#B9BEB8;--plate-free:#141614;
+  --accent:#F0B53E;--accent-ink:#141614;--accent-soft:#3A2F12;--accent-soft-ink:#F6D58E;
+  --ok-soft:#1E3327;--ok-ink:#7FD3A0;--bad-soft:#3A1F1A;--bad-ink:#F59A88;--bad-line:#5A2E26;--off-soft:#2A2E2A;--off-ink:#B5BBB4;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sec);color:var(--text);font-size:15px;line-height:1.45}
-.wrap{max-width:560px;margin:0 auto;padding:14px 12px 110px}
-.wrap.wide{max-width:760px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
-.top h1{font-size:19px;font-weight:600;margin:0}
-.top .who{font-size:12.5px;color:var(--hint)}
-.top .who button{border:0;background:none;color:var(--btn);font-weight:600;font-size:12.5px;padding:0;margin-left:6px;cursor:pointer}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
-.lang button{border:0;background:transparent;color:var(--hint);padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
-.lang button.on{background:var(--btn);color:var(--btn-text)}
-.card{background:var(--bg);border-radius:14px;padding:13px 14px;margin-bottom:12px}
-.banner{display:flex;flex-direction:column;gap:3px}
-.banner .state{font-weight:600}
-.state.open{color:var(--ok)} .state.closed{color:var(--bad)} .state.before{color:var(--warn)}
-.muted{color:var(--hint);font-size:13px}
-.small{font-size:12px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1;border:0;border-radius:10px;padding:9px;background:var(--bg);color:var(--hint);font-weight:600;font-size:14px;cursor:pointer}
-.tabs button.on{background:var(--btn);color:var(--btn-text)}
-.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
-.mhead h2{font-size:16px;margin:0;font-weight:600}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.row:first-of-type{border-top:0}
-.iname{font-weight:500}
-.price{color:var(--hint);font-size:13px}
-.step{display:flex;align-items:center;gap:10px}
-.step button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--sec);color:var(--text);font-size:18px;line-height:1;padding:0;cursor:pointer}
-.step button.add{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
-.step button:disabled{opacity:.35}
-.step span{min-width:16px;text-align:center;font-weight:600}
-.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.tag.bad{background:var(--bad-bg);color:var(--bad)}
-.tag.ok{background:var(--ok-bg);color:var(--ok)}
-.tag.warn{background:var(--warn-bg);color:var(--warn)}
-.tag.gray{background:var(--sec);color:var(--hint)}
-.cartbar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--sec) 70%,transparent)}
-.cartbar button,.primary{width:100%;max-width:536px;display:flex;justify-content:space-between;align-items:center;margin:0 auto;border:0;border-radius:12px;padding:14px 16px;background:var(--btn);color:var(--btn-text);font-size:15px;font-weight:600;cursor:pointer}
-.primary{justify-content:center}
-.primary:disabled{opacity:.6}
-.secondary{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--text);font-size:15px;font-weight:600;margin-top:8px;cursor:pointer}
-label.f{display:block;font-size:13px;color:var(--hint);margin:12px 0 5px}
-input[type=text],input[type=tel],input[type=password],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:var(--bg);color:var(--text);font-family:inherit}
-textarea{resize:none;height:64px}
-.err{color:var(--bad);font-size:13px;margin-top:5px}
-.sumrow{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}
-.sumrow.total{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;font-weight:600;font-size:16px}
-.pay{display:flex;gap:12px;align-items:flex-start}
-.pay img{width:120px;height:120px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line)}
-.acc{font-size:18px;font-weight:600;letter-spacing:.5px}
-.copy{border:1px solid var(--line);background:var(--sec);color:var(--text);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;margin-left:6px;cursor:pointer}
-.upload{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line);border-radius:12px;padding:14px;color:var(--hint);font-weight:600;cursor:pointer}
-.preview{width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin-top:8px;background:var(--sec)}
-.check{display:flex;gap:10px;align-items:center;font-weight:500}
-.check input{width:20px;height:20px}
-.order h3{margin:0;font-size:15px}
-.order .lines{margin:6px 0;font-size:14px}
-.center{text-align:center;padding:30px 16px}
-.center h2{margin:8px 0 6px;font-size:19px}
-.seg{display:flex;gap:8px}
-.seg button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:11px;font-size:15px;font-weight:600;cursor:pointer}
-.seg button.on{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.metric{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center}
-.metric b{display:block;font-size:22px;line-height:1.1}
-.metric span{font-size:11.5px;color:var(--hint)}
-.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
-.chips button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
-.chips button.on{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{flex:1;min-width:120px;border:1px solid var(--line);background:var(--sec);color:var(--text);border-radius:10px;padding:10px;font-size:14px;font-weight:600;cursor:pointer}
-.btn.go{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
-.btn.no{color:var(--bad)}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:16px 18px calc(120px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.wrap.wide{max-width:1320px;padding:22px 28px 48px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.err{color:var(--bad-ink);font-size:13.5px;font-weight:600;margin-top:6px}
+.circle{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;padding:0;flex:none;color:var(--ink)}
+.avatar{width:44px;height:44px;border-radius:50%;border:0;background:#F4DFA9;color:#6B4A00;display:grid;place-items:center;font-weight:800;font-size:14px;padding:0;flex:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.centerbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+.centerbar h1{font-size:21px;font-weight:800;text-align:center;letter-spacing:-.01em}
+.centerbar .sub{font-size:12.5px;color:var(--muted);text-align:center;font-weight:500}
+.titlerow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.titlerow h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.textlink{background:none;border:0;padding:4px 0;color:var(--muted);font-size:15px;font-weight:600}
+.pop{background:var(--card);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pop .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.seg{display:flex;background:var(--page);border-radius:22px;padding:3px}
+.seg button{border:0;background:none;border-radius:19px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--solid);color:var(--on-solid)}
+.search{height:48px;border-radius:24px;border:1.5px solid var(--line);background:var(--field);padding:0 18px;font-size:16px;width:100%;outline:none}
+.search:focus{border-color:var(--ink)}
+.chips{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:44px;border:0;border-radius:22px;padding:0 18px;font-size:15px;font-weight:600;background:var(--card);color:var(--ink);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--solid);color:var(--on-solid)}
+
+/* banner: the bold element */
+.banner{position:relative;min-height:158px;border-radius:26px;background:var(--solid);color:var(--on-solid);overflow:hidden;display:flex}
+.banner .art{position:absolute;left:-38px;top:-6px;width:190px;height:170px}
+.banner .txt{margin-left:150px;padding:22px 20px 20px 0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.banner .when{font-size:13px;color:var(--solid-muted);font-weight:600}
+.banner .big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.banner .left{font-size:13px;color:var(--solid-muted);font-weight:600;margin-top:6px}
+.banner .test{align-self:flex-start;margin-top:8px;font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:2px 8px}
+.plates{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.plates i{width:13px;height:13px;border-radius:50%;background:var(--plate-free)}
+.plates i.taken{background:var(--plate-taken)}
+.plates i.mine{background:var(--accent)}
+.stale{font-size:12px;color:var(--solid-muted)}
+
+/* dish grid */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dish{position:relative;background:var(--card);border-radius:24px;padding:12px 12px 12px 14px;min-height:238px;display:flex;flex-direction:column}
+.dish.in{box-shadow:0 0 0 2px var(--accent)}
+.dish .pic{align-self:center;margin-top:10px;width:156px;max-width:100%;height:117px;display:grid;place-items:center}
+.dish .pic img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.dish.off .pic{opacity:.45;filter:grayscale(1)}
+.dish h2{margin-top:8px;font-size:15px;font-weight:700;line-height:1.25}
+.dish.off h2,.dish.off .price{color:var(--muted)}
+.dish .bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;min-height:40px;padding-top:6px}
+.dish .price{font-size:15px;font-weight:800;white-space:nowrap}
+.plus{width:40px;height:40px;border-radius:50%;border:0;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;padding:0;flex:none}
+.plus:disabled{opacity:.3}
+.inorder{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;background:var(--solid);color:var(--on-solid);border-radius:16px;padding:2px 10px 2px 2px;font-size:13px;font-weight:700}
+.inorder button{width:28px;height:28px;border-radius:50%;border:0;background:var(--solid-2);color:var(--on-solid);font-size:18px;line-height:1;padding:0}
+[data-theme=dark] .inorder button{color:var(--on-solid)}
+.soldtag{position:absolute;top:12px;left:12px;background:var(--off-soft);color:var(--off-ink);border-radius:12px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-weight:500}
+
+/* dark bottom bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:0 14px calc(14px + env(safe-area-inset-bottom));pointer-events:none}
+.dock .in{max-width:500px;margin:0 auto;height:68px;border-radius:34px;background:var(--solid);color:var(--on-solid);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 10px 0 24px;box-shadow:0 10px 30px rgba(26,28,26,.25);pointer-events:auto}
+.dock .sum{display:flex;flex-direction:column;min-width:0}
+.dock .sum span{font-size:13px;color:var(--solid-muted);font-weight:600}
+.dock .sum b{font-size:19px;font-weight:800;white-space:nowrap}
+.cta{height:50px;border-radius:25px;border:0;background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:800;padding:0 24px;white-space:nowrap}
+.cta:disabled{opacity:.6}
+.cta.full{width:100%}
+
+/* panels and forms */
+.panel{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.panel h2{font-size:16px;font-weight:800}
+.panel.darkp{background:var(--solid);color:var(--on-solid);gap:4px}
+.panel.darkp p{margin:0;font-size:13.5px;color:var(--solid-muted);font-weight:500}
+label.f{font-size:13.5px;font-weight:700;margin-top:10px}
+label.f.first{margin-top:0}
+.input{height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);padding:0 14px;font-size:16px;outline:none;width:100%}
+.input:focus{border-color:var(--ink)}
+select.input{appearance:auto}
+.check{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.line{display:flex;align-items:center;gap:12px}
+.line .th{width:58px;height:58px;border-radius:16px;background:var(--page);display:grid;place-items:center;flex:none;overflow:hidden}
+.line .th img{width:100%;height:100%;object-fit:cover}
+.line .nm{flex:1;min-width:0}
+.line .nm b{display:block;font-size:15px;font-weight:700}
+.line .nm span{font-size:13px;color:var(--muted);font-weight:500}
+.line .amt{font-size:15px;font-weight:800;white-space:nowrap}
+.total{display:flex;justify-content:space-between;border-top:1.5px dashed var(--line);padding-top:12px;margin-top:6px;font-size:17px;font-weight:800}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--solid-2);border-radius:16px;padding:12px 12px 12px 16px;margin-top:12px}
+[data-theme=dark] .acct{color:var(--on-solid)}
+.acct .who{font-size:12.5px;color:var(--solid-muted);font-weight:600}
+.acct .no{font-size:21px;font-weight:800;letter-spacing:.03em}
+.copy{height:40px;border:0;border-radius:20px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:800;padding:0 16px;flex:none}
+.qris{display:block;width:180px;max-width:100%;margin:12px auto 0;border-radius:12px;background:#fff;padding:6px}
+.drop{min-height:76px;border:2px dashed var(--outline);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:700;color:var(--off-ink);cursor:pointer;padding:10px;text-align:center}
+.drop.done{border-style:solid;border-color:var(--accent);color:var(--ink)}
+.shot{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:14px;margin-top:10px;background:var(--page)}
+
+/* status pills, cards */
+.st{border-radius:10px;padding:4px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.st.wait{background:var(--accent-soft);color:var(--accent-soft-ink)}
+.st.ok{background:var(--ok-soft);color:var(--ok-ink)}
+.st.done{background:var(--solid);color:var(--on-solid)}
+.st.bad{background:var(--bad-soft);color:var(--bad-ink)}
+.st.off{background:var(--off-soft);color:var(--off-ink)}
+.ocard{background:var(--card);border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.ocard .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ocard .id{font-size:17px;font-weight:800}
+.ocard .id small{font-size:13px;color:var(--muted);font-weight:600;margin-left:4px}
+.ocard .meta{font-size:13px;color:var(--muted);font-weight:500}
+.ocard .items{font-size:15px;line-height:1.55;font-weight:500}
+.ocard .kv{font-size:14px;line-height:1.5}
+.ocard .kv span{color:var(--muted)}
+.ocard .il{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:500}
+.ocard .il span:last-child{color:var(--muted);white-space:nowrap}
+.ocard .tot{display:flex;justify-content:space-between;border-top:1.5px dashed var(--line);padding-top:10px;margin-top:4px;font-size:15px;font-weight:800}
+.ocard .who{font-size:13px;color:var(--muted);font-weight:500}
+.refund{background:var(--bad-soft);color:var(--bad-ink);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{flex:1;min-width:110px;height:44px;border-radius:22px;border:1.5px solid var(--outline);background:transparent;font-size:14px;font-weight:700;color:var(--ink);padding:0 14px}
+.btn.no{border-color:var(--bad-line);color:var(--bad-ink)}
+.btn.dark{flex:1 1 100%;height:46px;border:0;background:var(--solid);color:var(--on-solid);font-size:15px}
+.btn.gold{flex:1 1 100%;height:46px;border:0;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800}
 .btn:disabled{opacity:.5}
-.kv{font-size:14px;margin-top:3px}
-.boardhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}
-.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--btn);border-radius:50%;animation:s .8s linear infinite;margin:40px auto 10px}
-@keyframes s{to{transform:rotate(360deg)}}
+.sect{font-size:17px;font-weight:800;margin:4px 4px 0}
+
+/* order tracker */
+.steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}
+.steps li{display:flex;gap:12px}
+.steps .rail{display:flex;flex-direction:column;align-items:center}
+.steps .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--outline);background:var(--card);flex:none}
+.steps .dot.done{border-color:var(--solid);background:var(--solid)}
+.steps .dot.now{border:0;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.steps .bar{width:2px;flex:1;background:var(--line);min-height:24px}
+.steps .t{padding-bottom:12px}
+.steps .t b{display:block;font-size:15px;font-weight:700}
+.steps .t span{font-size:13px;color:var(--muted);font-weight:500}
+
+/* board */
+.stagebar{background:var(--solid);border-radius:24px;padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.stagebar button{border:0;border-radius:18px;padding:12px 4px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px}
+.stagebar button[aria-pressed=true]{background:var(--solid-on)}
+[data-theme=dark] .stagebar button[aria-pressed=true]{background:#C9CDC7}
+.stagebar b{font-size:26px;font-weight:800;line-height:1.1;color:var(--on-solid)}
+.stagebar b.hot,.stagebar button[aria-pressed=true] b{color:var(--accent)}
+[data-theme=dark] .stagebar b.hot,[data-theme=dark] .stagebar button[aria-pressed=true] b{color:#8A5B00}
+.stagebar span{font-size:12px;font-weight:600;color:var(--solid-muted)}
+.filters{display:flex;gap:10px}
+.boardtop{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.boardtop h1{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.navseg{display:flex;background:var(--card);border-radius:24px;padding:4px}
+.navseg button{height:40px;border-radius:20px;border:0;background:transparent;padding:0 18px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.navseg button[aria-pressed=true]{background:var(--solid);color:var(--on-solid);font-weight:700}
+.userchip{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:26px;padding:4px 14px 4px 4px}
+.userchip .avatar{width:40px;height:40px;font-size:13px}
+.userchip b{display:block;font-size:14px}
+.userchip span{font-size:12.5px;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;font-weight:700;font-size:13.5px;text-decoration:underline;color:var(--ink)}
+.stagerow{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch}
+.stagerow .stagebar{flex:999 1 560px}
+.stagerow .filters{flex:0 0 auto;align-items:center}
+.wide .stagebar button{flex-direction:row;align-items:baseline;justify-content:center;gap:10px;padding:14px 8px}
+.wide .stagebar b{font-size:32px}
+.wide .stagebar span{font-size:14px}
+.wide .filters .chip{height:52px;border-radius:26px}
+.boardgrid{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.boardgrid aside{flex:1 1 320px;display:flex;flex-direction:column;gap:14px}
+.boardgrid section{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.wide .boardgrid aside{max-width:380px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.mcard{background:var(--card);border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.mcard .head{display:flex;justify-content:space-between;gap:10px;font-size:16px;font-weight:800}
+.mcard .what{font-size:14px;color:var(--off-ink);font-weight:500;line-height:1.45}
+.mcard .amt{font-size:14px;font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--solid);color:var(--on-solid);padding:11px 18px;border-radius:16px;font-size:14.5px;font-weight:600;max-width:88%;text-align:center}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:r .8s linear infinite;margin:60px auto 10px}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important}}
+@media (max-width:360px){.grid{gap:10px}.dish{padding:10px}.banner .txt{margin-left:128px}.banner .big{font-size:26px}}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><div class="spin"></div></div>
-<div class="cartbar" id="cartbar" style="display:none"></div>
+<main class="wrap" id="app"><div class="spin"></div></main>
+<div class="dock hidden" id="dock"></div>
+<div class="toast hidden" id="toast" role="status"></div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwqKTtaLx2ii4-EDzS0sejeoFSTiMrvOzZgHQBJXn2awdINtPCekGGlY1BpCr0T0iYI/exec';
+const API_URL = 'PASTE_APPS_SCRIPT_EXEC_URL_HERE';
 
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 const inTg = !!(tg && tg.initData);
-if (inTg) { tg.ready(); tg.expand(); }
+const tgv = v => !!(inTg && tg.isVersionAtLeast && tg.isVersionAtLeast(v));
 
+/* ---------- theme ---------- */
+function applyTheme() {
+  const dark = inTg ? tg.colorScheme === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  if (tgv('6.1')) {
+    const c = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
+    try { tg.setHeaderColor(c); tg.setBackgroundColor(c); } catch (e) {}
+  }
+}
+applyTheme();
+if (inTg) { tg.ready(); tg.expand(); if (tg.onEvent) tg.onEvent('themeChanged', applyTheme); }
+
+/* ---------- drawn dish pictures ---------- */
+const PLATE = '<ellipse cx="80" cy="94" rx="64" ry="12" fill="#000" opacity=".08"/><ellipse cx="80" cy="82" rx="68" ry="28" fill="#2B2E2C"/><ellipse cx="80" cy="80" rx="56" ry="21" fill="#3A3E3B"/>';
+const BOWL = '<ellipse cx="80" cy="102" rx="54" ry="10" fill="#000" opacity=".08"/><path d="M22 62h116c0 26-24 42-58 42S22 88 22 62z" fill="#2B2E2C"/><ellipse cx="80" cy="62" rx="58" ry="14" fill="#3A3E3B"/>';
+const RICE = '<path d="M50 82c0-21 10-31 24-31s23 10 23 31z" fill="#FAF8F1"/><ellipse cx="64" cy="66" rx="2" ry="1.2" fill="#E6E0D0"/><ellipse cx="78" cy="60" rx="2" ry="1.2" fill="#E6E0D0"/><ellipse cx="84" cy="72" rx="2" ry="1.2" fill="#E6E0D0"/>';
+const EGG = '<path d="M66 50c4-8 22-9 28-2 5 6-2 12-14 11-11 0-18-3-14-9z" fill="#FFFDF6"/><circle cx="80" cy="51" r="6" fill="#F0A91E"/><circle cx="78" cy="49" r="2" fill="#F8C85A"/>';
+const ART = {
+  'babi-guling': PLATE + RICE + '<rect x="90" y="60" width="24" height="16" rx="5" fill="#B5602F" transform="rotate(-12 102 68)"/><rect x="93" y="61" width="14" height="4" rx="2" fill="#E09A5A" opacity=".7" transform="rotate(-12 100 63)"/><rect x="98" y="74" width="22" height="14" rx="5" fill="#9C4E26" transform="rotate(8 109 81)"/><path d="M86 82l14-4 4 8-14 4z" fill="#D98F3A"/><circle cx="58" cy="88" r="6" fill="#6F9C3D"/><circle cx="50" cy="84" r="5" fill="#557F2E"/><circle cx="66" cy="92" r="4.5" fill="#7FAE47"/><ellipse cx="116" cy="92" rx="8" ry="4.5" fill="#C8371F"/><ellipse cx="114" cy="90.5" rx="3" ry="1.2" fill="#E8735E"/>',
+  'babi-guling-special': PLATE + '<path d="M44 82c0-18 8-27 20-27s19 9 19 27z" fill="#FAF8F1"/><ellipse cx="58" cy="68" rx="2" ry="1.2" fill="#E6E0D0"/><path d="M84 56l36 5-4 20-35-4z" fill="#D88A33"/><path d="M84 56l36 5-1 4-36-5z" fill="#F2B565"/><path d="M81 77l35 4-1 3-35-4z" fill="#A55A22"/><path d="M92 63l18 2M90 69l20 3" stroke="#B86A28" stroke-width="1.4"/><rect x="66" y="82" width="28" height="10" rx="5" fill="#7A3A1E"/><path d="M74 82v10M84 82v10" stroke="#5A2A14" stroke-width="1.2"/><ellipse cx="108" cy="90" rx="9" ry="6" fill="#FFFDF6"/><circle cx="108" cy="90" r="3.6" fill="#F0A91E"/><circle cx="50" cy="88" r="5.5" fill="#6F9C3D"/><circle cx="43" cy="84" r="4.5" fill="#557F2E"/><ellipse cx="124" cy="86" rx="6" ry="3.6" fill="#C8371F"/>',
+  'fried-rice-pork': PLATE + '<path d="M44 84c0-26 16-38 36-38s36 12 36 38z" fill="#C98A48"/><path d="M52 70c6-12 18-18 28-18" stroke="#DDA266" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><rect x="58" y="70" width="6" height="4" rx="1.5" fill="#8A4A25"/><rect x="92" y="72" width="7" height="4" rx="1.5" fill="#8A4A25"/><rect x="74" y="78" width="6" height="4" rx="1.5" fill="#8A4A25"/><circle cx="68" cy="62" r="1.8" fill="#5E9A3A"/><circle cx="98" cy="64" r="1.8" fill="#5E9A3A"/><circle cx="86" cy="76" r="1.8" fill="#E07A2B"/>' + EGG + '<circle cx="120" cy="86" r="7" fill="#CFE3A8" stroke="#6E9A3C" stroke-width="2"/><circle cx="110" cy="92" r="6" fill="#CFE3A8" stroke="#6E9A3C" stroke-width="2"/><path d="M30 80c4-6 10-6 14 0 4-6 10-6 14 0l-2 8H32z" fill="#F3E4BE"/>',
+  'fried-rice-chicken': PLATE + '<path d="M44 84c0-26 16-38 36-38s36 12 36 38z" fill="#DDAE6A"/><path d="M52 70c6-12 18-18 28-18" stroke="#EAC48E" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><rect x="56" y="70" width="9" height="6" rx="2.5" fill="#F1D2A0"/><rect x="90" y="70" width="10" height="6" rx="2.5" fill="#F1D2A0"/><rect x="72" y="78" width="9" height="6" rx="2.5" fill="#F1D2A0"/><circle cx="68" cy="62" r="1.8" fill="#5E9A3A"/><circle cx="100" cy="62" r="1.8" fill="#5E9A3A"/><circle cx="86" cy="80" r="1.8" fill="#E07A2B"/>' + EGG + '<circle cx="120" cy="86" r="7" fill="#CFE3A8" stroke="#6E9A3C" stroke-width="2"/><path d="M30 86a10 10 0 0 1 20 0z" fill="#D6402B"/><path d="M34 86a6 6 0 0 1 12 0" fill="#F08A74"/>',
+  'chicken-sambal': PLATE + '<path d="M36 78c0-14 7-21 17-21s16 7 16 21z" fill="#FAF8F1"/><path d="M66 62c8-10 26-8 30 2 6 2 8 10 2 16-8 8-26 8-32 0-4-6-4-12 0-18z" fill="#B9692C"/><circle cx="74" cy="64" r="3" fill="#CF8A44"/><circle cx="86" cy="62" r="3" fill="#CF8A44"/><circle cx="92" cy="72" r="3" fill="#CF8A44"/><circle cx="78" cy="76" r="3" fill="#CF8A44"/><path d="M90 80c6-6 22-6 26 2s-8 12-18 10-12-6-8-12z" fill="#D23A22"/><circle cx="102" cy="84" r="1.2" fill="#F6D2A0"/><circle cx="108" cy="82" r="1.2" fill="#F6D2A0"/><path d="M118 70a9 9 0 0 1 10 12l-10-5z" fill="#A6C94F"/><path d="M48 90l14-2M52 94l12-3" stroke="#4F8A2E" stroke-width="4" stroke-linecap="round"/>',
+  'fried-noodles': BOWL + '<ellipse cx="80" cy="62" rx="52" ry="11" fill="#7E4E28"/><path d="M36 62c6-8 12 2 18-6s12 2 18-6 12 2 18-6 12 2 18-4" fill="none" stroke="#C98B4F" stroke-width="6" stroke-linecap="round"/><path d="M40 68c8-6 14 2 22-4s14 2 22-4 14 2 22-4" fill="none" stroke="#B57A42" stroke-width="5" stroke-linecap="round"/><path d="M56 54q8-8 14 0q-8 4-14 0z" fill="#5E9A3A"/><path d="M96 56q8-8 14 0q-8 4-14 0z" fill="#4E8A30"/><path d="M64 66l10-4M90 66l9-5M78 58l6-6" stroke="#F4EFE2" stroke-width="2" stroke-linecap="round"/><path d="M108 20l26 40M118 16l22 42" stroke="#C8A26A" stroke-width="3.4" stroke-linecap="round"/>',
+  'pepper-chicken': PLATE + '<ellipse cx="80" cy="76" rx="44" ry="15" fill="#4A2A18"/><path d="M50 70c4-8 14-8 16 0 2 7-14 9-16 0z" fill="#5B341E"/><path d="M70 64c5-8 16-7 17 1 1 7-15 8-17-1z" fill="#6A3D22"/><path d="M92 68c4-8 16-7 16 1s-14 8-16-1z" fill="#5B341E"/><path d="M64 80c4-7 15-6 15 1s-13 7-15-1z" fill="#6A3D22"/><path d="M86 82c4-7 15-6 15 1s-13 7-15-1z" fill="#5B341E"/><path d="M54 66l5-2M74 60l6-2M96 64l6-2M68 76l5-2" stroke="#9A6036" stroke-width="2" stroke-linecap="round"/><path d="M58 84l12-6M100 76l12 4" stroke="#D2412A" stroke-width="4" stroke-linecap="round"/><path d="M80 74l10-8M108 70l-6 10" stroke="#4E8F35" stroke-width="4" stroke-linecap="round"/><path d="M44 76q6-6 12 0M112 82q6-6 12 0" fill="none" stroke="#F1EDE3" stroke-width="2.4" stroke-linecap="round"/><circle cx="76" cy="70" r="1" fill="#111"/><circle cx="96" cy="74" r="1" fill="#111"/><circle cx="88" cy="66" r="1" fill="#111"/>',
+  'soup': BOWL + '<ellipse cx="80" cy="62" rx="52" ry="11" fill="#E9C46A"/><ellipse cx="80" cy="60" rx="40" ry="6" fill="#F2D48A" opacity=".7"/><circle cx="62" cy="62" r="6" fill="#F4EEDD"/><circle cx="98" cy="64" r="5" fill="#F4EEDD"/><path d="M70 58q6-6 12 0q-6 3-12 0zM88 56q6-6 12 0q-6 3-12 0z" fill="#5E9A3A"/><circle cx="80" cy="66" r="3" fill="#E07A2B"/><circle cx="110" cy="60" r="2.5" fill="#E07A2B"/><path d="M112 14c8 6 8 30-2 44" stroke="#C9CDC7" stroke-width="7" stroke-linecap="round" fill="none"/>',
+  'satay': PLATE + '<path d="M30 60l92 22M34 70l92 18M38 80l86 14" stroke="#C8A26A" stroke-width="2.2" stroke-linecap="round"/><g fill="#9C4E26"><rect x="52" y="60" width="12" height="9" rx="3" transform="rotate(14 58 64)"/><rect x="68" y="64" width="12" height="9" rx="3" transform="rotate(14 74 68)"/><rect x="84" y="68" width="12" height="9" rx="3" transform="rotate(14 90 72)"/><rect x="56" y="71" width="12" height="9" rx="3" transform="rotate(10 62 75)"/><rect x="72" y="74" width="12" height="9" rx="3" transform="rotate(10 78 78)"/><rect x="88" y="77" width="12" height="9" rx="3" transform="rotate(10 94 81)"/></g><ellipse cx="112" cy="90" rx="13" ry="6" fill="#B9762E"/><ellipse cx="110" cy="88.5" rx="5" ry="1.6" fill="#D9A15A"/><path d="M40 90q4-4 8 0M46 94q4-4 8 0" stroke="#F1EDE3" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+  'rice-bowl': BOWL + '<ellipse cx="80" cy="60" rx="52" ry="12" fill="#FAF8F1"/><path d="M40 58c8-8 24-12 40-12s32 4 40 12" fill="#FAF8F1"/><path d="M60 50c6-6 18-6 22 0s-6 10-14 9-12-4-8-9z" fill="#B5602F"/><path d="M84 48c6-5 16-4 18 2s-8 8-14 7-8-4-4-9z" fill="#C97A3A"/><circle cx="70" cy="62" r="3" fill="#5E9A3A"/><circle cx="96" cy="60" r="3" fill="#5E9A3A"/><circle cx="54" cy="58" r="4" fill="#E07A2B"/><path d="M104 58l12-2" stroke="#D23A22" stroke-width="3" stroke-linecap="round"/>',
+  'noodle-soup': BOWL + '<ellipse cx="80" cy="62" rx="52" ry="11" fill="#C9884A"/><path d="M38 64c8-4 14 2 22-2s14 2 22-2 14 2 22-2 12 2 18 0" fill="none" stroke="#F1D9A0" stroke-width="4" stroke-linecap="round"/><path d="M42 58c8-4 14 2 22-2s14 2 22-2 14 2 22-2" fill="none" stroke="#EBCB8A" stroke-width="4" stroke-linecap="round"/><ellipse cx="96" cy="58" rx="8" ry="5" fill="#FFFDF6"/><circle cx="96" cy="58" r="3" fill="#F0A91E"/><path d="M60 54q6-6 12 0q-6 3-12 0z" fill="#5E9A3A"/><circle cx="78" cy="60" r="3" fill="#E9A0A0"/><path d="M110 18l24 40M120 14l20 42" stroke="#C8A26A" stroke-width="3.4" stroke-linecap="round"/>',
+  'drink': '<ellipse cx="80" cy="106" rx="30" ry="6" fill="#000" opacity=".08"/><path d="M56 28h48l-6 74c-1 4-4 6-8 6H70c-4 0-7-2-8-6z" fill="#E8EEF0" opacity=".9"/><path d="M58 46h44l-4 54c-1 4-3 5-6 5H68c-3 0-5-1-6-5z" fill="#C9772E"/><rect x="66" y="50" width="12" height="11" rx="2" fill="#F4F8FA" opacity=".8"/><rect x="82" y="56" width="12" height="11" rx="2" fill="#F4F8FA" opacity=".8"/><path d="M92 10l-8 50" stroke="#2B2E2C" stroke-width="3.4" stroke-linecap="round"/><path d="M106 40a8 8 0 0 1-12 6" fill="#A6C94F"/>',
+  'plate': PLATE + RICE + '<path d="M90 62c6-8 22-6 24 2s-10 12-18 10-10-6-6-12z" fill="#B9692C"/><circle cx="98" cy="66" r="2.5" fill="#CF8A44"/><circle cx="106" cy="64" r="2.5" fill="#CF8A44"/><circle cx="58" cy="88" r="6" fill="#6F9C3D"/><circle cx="50" cy="84" r="5" fill="#557F2E"/><ellipse cx="114" cy="90" rx="7" ry="4" fill="#C8371F"/>'
+};
+function guessPic(name) {
+  const n = String(name || '').toLowerCase();
+  if (/babi guling/.test(n)) return /spesial|special/.test(n) ? 'babi-guling-special' : 'babi-guling';
+  if (/fried rice|nasi goreng/.test(n)) return /ayam|chicken/.test(n) ? 'fried-rice-chicken' : 'fried-rice-pork';
+  if (/kwetiau|mie goreng|bihun|fried noodle|bakmi/.test(n)) return 'fried-noodles';
+  if (/soto|bakso|noodle soup|mie kuah|ramen|pho/.test(n)) return 'noodle-soup';
+  if (/sate|satay/.test(n)) return 'satay';
+  if (/soup|sup |sop /.test(n)) return 'soup';
+  if (/pepper|lada/.test(n)) return 'pepper-chicken';
+  if (/ayam|chicken|tempong|betutu/.test(n)) return 'chicken-sambal';
+  if (/bowl|nasi campur|rice bowl|nasi/.test(n)) return 'rice-bowl';
+  if (/es |ice|tea|teh|coffee|kopi|juice|jus|drink|minum/.test(n)) return 'drink';
+  return 'plate';
+}
+function picHtml(item, w, h) {
+  if (item.photo) return '<img src="' + esc(item.photo) + '" alt="" loading="lazy">';
+  const key = ART[item.pic] ? item.pic : guessPic(item.nameEN + ' ' + item.nameID);
+  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 160 120" aria-hidden="true">' + ART[key] + '</svg>';
+}
+const ICON = {
+  search: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>',
+  back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+  refresh: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+  plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  photo: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>'
+};
+
+/* ---------- words ---------- */
 const I18N = {
   en: {
-    title: 'Lunch pre-order', boardApp: 'Lunch board', tabMenu: 'Menu', tabOrders: 'My orders', tabBoard: 'Board', tabWa: 'WhatsApp order',
-    openUntil: 'Open now until {close}', opensAt: 'Opens today at {open}', closedToday: 'Closed for today. Opens tomorrow at {open}',
-    left: '{left} of {max} portions left today', full: 'All portions for today are taken',
-    delivery: 'Delivery around {eta}', test: 'Test mode: ordering is open all day',
-    closed: 'Closed', soldOut: 'Sold out', items: '{n} item(s)', checkout: 'Checkout', back: 'Back',
-    name: 'Your name', location: 'Delivery location', locationPh: 'Example: P3 staff parking, admin room',
-    note: 'Note (optional)', notePh: 'Example: no chili', yourOrder: 'Your order', total: 'Total',
-    pay: 'Payment', payInfo: 'Transfer the exact total or scan the QRIS, then upload the screenshot.',
-    bank: 'Bank', account: 'Account number', holder: 'Account name', copy: 'Copy', copied: 'Copied',
-    proof: 'Transfer proof', proofOptional: 'Transfer proof (optional)', upload: 'Upload screenshot', change: 'Change photo',
-    place: 'Place order', placing: 'Sending…',
-    manual: 'Manual order for a WhatsApp customer', custName: 'Customer name', custPhone: 'Customer WhatsApp number',
-    manualNote: 'Manual orders are saved as paid right away.',
-    errName: 'Enter a name', errLocation: 'Enter the delivery location', errProof: 'Upload the transfer screenshot', errPhone: 'Enter the WhatsApp number',
-    doneTitle: 'Order sent', doneText: 'Order {id} is waiting for the call center to check your payment. You will get a message in the bot once it is confirmed.',
-    doneManual: 'Order {id} is saved as paid.', seeOrders: 'See my orders', closeApp: 'Close', orderMore: 'Back to menu', toBoard: 'Back to board', newOrder: 'New order',
-    noOrders: 'No orders yet', cancel: 'Cancel order', cancelAsk: 'Cancel order {id}?',
-    refund: 'Need a refund or help? Contact the call center: {c}',
-    st_Pending: 'Waiting payment check', st_Paid: 'Paid', 'st_Picked Up': 'On the way', st_Delivered: 'Delivered', st_Rejected: 'Rejected', st_Cancelled: 'Cancelled',
-    e_closed: 'Pre-order is closed.', e_quota: 'Only {left} portions are left today.', e_soldout: '{item} is sold out. Please change your order.',
-    e_busy: 'The server is busy. Try again.', e_network: 'Could not connect. Check your internet and try again.',
-    e_generic: 'Something went wrong: {e}', e_empty: 'Your cart is empty.',
-    notReg: 'You are not registered yet', notRegText: 'Open the bot chat, press Start and complete the registration. The call center will approve it.',
-    pendingTitle: 'Waiting for approval', pendingText: 'Your registration is waiting for call center approval.',
-    retry: 'Try again', loading: 'Loading…',
-    loginTitle: 'Lunch board sign in', loginSub: 'For call center and Last Mile drivers.', roleCC: 'Call center', roleDriver: 'Driver',
-    password: 'Password', next: 'Next', yourName: 'Your name', chooseName: 'Choose your name', otherName: 'My name is not in the list',
-    typeName: 'Type your name', signIn: 'Sign in', signOut: 'Sign out', wrongPass: 'Wrong password.', locked: 'Too many wrong tries. Wait 10 minutes and try again.',
-    signedAgain: 'Please sign in again.', errRole: 'Choose call center or driver', errPass: 'Enter the password', errName2: 'Choose or type your name',
-    boardTitle: 'Today\'s lunch orders', refresh: 'Refresh', updated: 'Updated {t}',
-    m_confirm: 'To confirm', m_pickup: 'To pick up', m_way: 'On the way', m_done: 'Delivered',
-    portionsUsed: '{used} of {max} portions ordered', merchants: 'Merchants', noMerchants: 'No paid orders yet',
-    portions: '{n} portions', merchantPaid: 'Merchant paid', merchantUnpaid: 'Merchant not paid yet', markPaid: 'Mark merchant paid',
-    pickedBy: 'Picked up by {n} at {t}', notPicked: 'Not picked up yet', pickUp: 'Picked up', pickAsk: 'Mark {m} as picked up?',
-    paidAsk: 'Mark {m} as paid?',
-    f_all: 'All', f_confirm: 'To confirm', f_deliver: 'To deliver', f_done: 'Delivered', f_cancel: 'Cancelled',
-    noBoard: 'No orders here', phone: 'Phone', deliverTo: 'Deliver to', noteL: 'Note',
-    confirmedBy: 'Confirmed by {n} at {t}', deliveredBy: 'Delivered by {n} at {t}', driverL: 'Driver: {n}',
-    viewProof: 'View transfer', viewPod: 'View delivery photo', hide: 'Hide photo',
-    payOk: 'Payment received', payNo: 'Reject', payOkAsk: 'Confirm payment for {id}?', payNoAsk: 'Reject {id}? The staff will be told to contact the call center.',
-    markDelivered: 'Mark delivered', podPhoto: 'Delivery photo', takePhoto: 'Take or upload photo', confirmDelivered: 'Confirm delivered', cancelBtn: 'Cancel',
-    errPod: 'Add a delivery photo first', e_status: 'This order is already {s}.', e_already: 'Already done by someone else.',
-    regTitle: 'Register', regSub: 'Fill in your details once. The call center will check that you are Nuanu staff.',
-    fullName: 'Full name', department: 'Department', departmentPh: 'Example: Finance', phoneNo: 'Phone number',
-    register: 'Register', registering: 'Sending…', errDept: 'Enter your department', errPhoneNo: 'Enter a valid phone number',
-    regDoneTitle: 'Registration sent', regDoneText: 'The call center will check your details. You will get a message in the bot once you are approved.',
-    rejectedTitle: 'Registration not approved', rejectedText: 'Please contact the call center: {c}'
+    title: 'Lunch today', boardApp: 'Lunch board', myOrders: 'My orders', board: 'Board', waOrder: 'WhatsApp order', all: 'All',
+    search: 'Search dishes', searchPh: 'Search dishes', noMatch: 'No dishes match.', language: 'Language', you: 'You',
+    closesIn: 'Order before {close}', minLeft: '{m} min left', hLeft: '{h} h {m} min left', opensAt: 'Opens at {open}', startsIn: 'in {t}',
+    closedToday: 'Closed for today', closedSub: 'Opens tomorrow at {open}', portionsLeft: '{left} of {max} portions left', full: 'No portions left today',
+    test: 'Test mode', updating: 'Updating…', soldOut: 'Sold out', inOrder: '{n} in order', add: 'Add {d}', less: 'Remove one {d}',
+    itemsN: '1 item', itemsNs: '{n} items', checkout: 'Checkout', back: 'Back',
+    name: 'Your name', location: 'Deliver to', locationPh: 'P3 staff parking, admin room', note: 'Note for the kitchen (optional)', notePh: 'No chili',
+    yourOrder: 'Your order', total: 'Total', payTitle: 'Pay {total}', payInfo: 'Transfer the exact amount, then add the screenshot below.', payQris: 'Or scan this QRIS',
+    copy: 'Copy', copied: 'Copied', proof: 'Transfer screenshot', proofOptional: 'Transfer screenshot (optional)', upload: 'Add screenshot', change: 'Screenshot added, tap to change',
+    place: 'Place order', placing: 'Sending…', manual: 'Order for a WhatsApp customer', custName: 'Customer name', custPhone: 'Customer WhatsApp number', manualNote: 'This order is saved as paid.',
+    errName: 'Enter a name', errLocation: 'Enter where to deliver', errProof: 'Add the transfer screenshot', errPhone: 'Enter the WhatsApp number',
+    sent: 'Order {id} sent', sentManual: 'Order {id} saved as paid',
+    stepCheck: 'Call center checks your transfer', stepCheckSub: 'You get a message in the bot', stepPick: 'Last Mile picks up your food', stepPickSub: 'Around {pickup}',
+    stepDeliver: 'Delivered to {loc}', stepDeliverSub: 'Around {eta}', earlier: 'Earlier', today: 'Today',
+    noOrders: 'No orders yet. Today\'s menu is on the menu screen.', cancel: 'Cancel order',
+    cancelAsk: 'Cancel order {id}? You already transferred, so you will need to contact the call center for your refund.',
+    cancelDone: 'Order cancelled. Contact the call center for your refund: {c}', refundNote: 'For your refund, contact the call center: {c}',
+    st_Pending: 'Checking payment', st_Paid: 'Paid', 'st_Picked Up': 'On the way', st_Delivered: 'Delivered', st_Rejected: 'Rejected', st_Cancelled: 'Cancelled',
+    e_closed: 'Ordering is closed for today.', e_quota: 'Only {left} portions are left today.', e_soldout: '{item} just sold out. Change your order.',
+    e_busy: 'The server is busy. Try again.', e_network: 'Can\'t connect. Check your internet and try again.', e_generic: 'Something went wrong: {e}', e_empty: 'Your order is empty.',
+    pendingTitle: 'Waiting for approval', pendingText: 'The call center is checking your registration. You get a message in the bot when it\'s done.',
+    notReg: 'Open this from the bot', notRegText: 'Open @nuanu_lastmile_bot in Telegram and tap Order.', retry: 'Try again', closeApp: 'Close',
+    loginTitle: 'Sign in', loginSub: 'For the call center and Last Mile drivers.', roleCC: 'Call center', roleDriver: 'Driver',
+    password: 'Password', next: 'Next', yourName: 'Your name', chooseName: 'Choose your name', otherName: 'My name isn\'t in the list', typeName: 'Type your name',
+    signIn: 'Sign in', signOut: 'Sign out', wrongPass: 'Wrong password.', locked: 'Too many wrong tries. Wait 10 minutes.', signedAgain: 'Sign in again.',
+    errRole: 'Choose call center or driver', errPass: 'Enter the password', errName2: 'Choose or type your name',
+    boardTitle: 'Today\'s orders', boardSub: '{used} of {max} portions, updated {t}', refresh: 'Refresh',
+    f_confirm: 'To confirm', f_pickup: 'To pick up', f_way: 'On the way', f_done: 'Delivered', f_all: 'All orders ({n})', f_cancel: 'Cancelled ({n})',
+    l_all: 'All orders', l_cancel: 'Cancelled', merchants: 'Merchants', noMerchants: 'No paid orders yet.', noBoard: 'No orders here.',
+    portions: '{n} portions', portion1: '1 portion', payMerchant: 'Pay merchant {a}', merchantPaid: 'Merchant paid', merchantUnpaid: 'Not paid yet',
+    pickedBy: 'Picked up {t}', notPicked: 'Not picked up', markPaid: 'Mark paid', pickUp: 'Picked up', pickAsk: 'Mark {m} as picked up?', paidAsk: 'Mark {m} as paid?',
+    deliverTo: 'Deliver to', phone: 'Phone', noteL: 'Note', confirmedBy: 'Confirmed by {n}, {t}', deliveredBy: 'Delivered by {n}, {t}', driverL: 'Driver {n}', refundNeeded: 'Refund needed',
+    viewProof: 'View transfer', viewPod: 'View delivery photo', hide: 'Hide photo', payOk: 'Payment received', payNo: 'Reject',
+    payOkAsk: 'Confirm payment for {id}?', payNoAsk: 'Reject {id}? The staff will be told to contact the call center.',
+    markDelivered: 'Mark delivered', podPhoto: 'Delivery photo', takePhoto: 'Take or add a photo', confirmDelivered: 'Confirm delivered', cancelBtn: 'Cancel',
+    errPod: 'Add a delivery photo first', e_status: 'This order is already {s}.', e_already: 'Someone already did this.',
+    regTitle: 'Register', regSub: 'Once only. The call center checks that you are Nuanu staff, then you can order every day.',
+    fullName: 'Full name', department: 'Department', departmentPh: 'Finance', phoneNo: 'Phone number', register: 'Register', registering: 'Sending…',
+    errDept: 'Enter your department', errPhoneNo: 'Enter a valid phone number',
+    regDoneTitle: 'Registration sent', regDoneText: 'You get a message in the bot when the call center approves you.',
+    rejectedTitle: 'Registration not approved', rejectedText: 'Contact the call center: {c}'
   },
   id: {
-    title: 'Pre-order makan siang', boardApp: 'Board makan siang', tabMenu: 'Menu', tabOrders: 'Pesanan saya', tabBoard: 'Board', tabWa: 'Pesanan WhatsApp',
-    openUntil: 'Buka sampai pukul {close}', opensAt: 'Buka hari ini pukul {open}', closedToday: 'Sudah tutup hari ini. Buka besok pukul {open}',
-    left: 'Sisa {left} dari {max} porsi hari ini', full: 'Porsi hari ini sudah habis',
-    delivery: 'Diantar sekitar pukul {eta}', test: 'Mode uji: pemesanan dibuka sepanjang hari',
-    closed: 'Tutup', soldOut: 'Habis', items: '{n} item', checkout: 'Lanjut bayar', back: 'Kembali',
-    name: 'Nama Anda', location: 'Lokasi pengantaran', locationPh: 'Contoh: parkir staf P3, ruang admin',
-    note: 'Catatan (opsional)', notePh: 'Contoh: tanpa sambal', yourOrder: 'Pesanan Anda', total: 'Total',
-    pay: 'Pembayaran', payInfo: 'Transfer sesuai total atau scan QRIS, lalu unggah tangkapan layarnya.',
-    bank: 'Bank', account: 'Nomor rekening', holder: 'Atas nama', copy: 'Salin', copied: 'Tersalin',
-    proof: 'Bukti transfer', proofOptional: 'Bukti transfer (opsional)', upload: 'Unggah tangkapan layar', change: 'Ganti foto',
-    place: 'Kirim pesanan', placing: 'Mengirim…',
-    manual: 'Pesanan manual untuk pelanggan WhatsApp', custName: 'Nama pelanggan', custPhone: 'Nomor WhatsApp pelanggan',
-    manualNote: 'Pesanan manual langsung disimpan sebagai sudah dibayar.',
-    errName: 'Isi nama', errLocation: 'Isi lokasi pengantaran', errProof: 'Unggah tangkapan layar transfer', errPhone: 'Isi nomor WhatsApp',
-    doneTitle: 'Pesanan terkirim', doneText: 'Pesanan {id} menunggu call center mengecek pembayaran Anda. Anda akan dapat pesan di bot setelah dikonfirmasi.',
-    doneManual: 'Pesanan {id} disimpan sebagai sudah dibayar.', seeOrders: 'Lihat pesanan saya', closeApp: 'Tutup', orderMore: 'Kembali ke menu', toBoard: 'Kembali ke board', newOrder: 'Pesanan baru',
-    noOrders: 'Belum ada pesanan', cancel: 'Batalkan pesanan', cancelAsk: 'Batalkan pesanan {id}?',
-    refund: 'Perlu refund atau bantuan? Hubungi call center: {c}',
-    st_Pending: 'Menunggu cek bayar', st_Paid: 'Sudah dibayar', 'st_Picked Up': 'Dalam perjalanan', st_Delivered: 'Sudah diantar', st_Rejected: 'Ditolak', st_Cancelled: 'Dibatalkan',
-    e_closed: 'Pre-order sudah tutup.', e_quota: 'Sisa porsi hari ini tinggal {left}.', e_soldout: '{item} sudah habis. Silakan ubah pesanan.',
-    e_busy: 'Server sedang sibuk. Coba lagi.', e_network: 'Tidak bisa terhubung. Cek internet lalu coba lagi.',
-    e_generic: 'Terjadi kesalahan: {e}', e_empty: 'Keranjang masih kosong.',
-    notReg: 'Anda belum terdaftar', notRegText: 'Buka chat bot, tekan Start dan selesaikan pendaftaran. Call center akan menyetujuinya.',
-    pendingTitle: 'Menunggu persetujuan', pendingText: 'Pendaftaran Anda menunggu persetujuan call center.',
-    retry: 'Coba lagi', loading: 'Memuat…',
-    loginTitle: 'Masuk board makan siang', loginSub: 'Untuk call center dan driver Last Mile.', roleCC: 'Call center', roleDriver: 'Driver',
-    password: 'Kata sandi', next: 'Lanjut', yourName: 'Nama Anda', chooseName: 'Pilih nama Anda', otherName: 'Nama saya tidak ada di daftar',
-    typeName: 'Ketik nama Anda', signIn: 'Masuk', signOut: 'Keluar', wrongPass: 'Kata sandi salah.', locked: 'Terlalu banyak salah. Tunggu 10 menit lalu coba lagi.',
-    signedAgain: 'Silakan masuk lagi.', errRole: 'Pilih call center atau driver', errPass: 'Isi kata sandi', errName2: 'Pilih atau ketik nama Anda',
-    boardTitle: 'Pesanan makan siang hari ini', refresh: 'Muat ulang', updated: 'Diperbarui {t}',
-    m_confirm: 'Perlu dicek', m_pickup: 'Perlu diambil', m_way: 'Diantar', m_done: 'Terkirim',
-    portionsUsed: '{used} dari {max} porsi dipesan', merchants: 'Merchant', noMerchants: 'Belum ada pesanan yang dibayar',
-    portions: '{n} porsi', merchantPaid: 'Merchant sudah dibayar', merchantUnpaid: 'Merchant belum dibayar', markPaid: 'Tandai merchant dibayar',
-    pickedBy: 'Diambil oleh {n} pukul {t}', notPicked: 'Belum diambil', pickUp: 'Sudah diambil', pickAsk: 'Tandai {m} sudah diambil?',
-    paidAsk: 'Tandai {m} sudah dibayar?',
-    f_all: 'Semua', f_confirm: 'Perlu dicek', f_deliver: 'Perlu diantar', f_done: 'Terkirim', f_cancel: 'Batal',
-    noBoard: 'Tidak ada pesanan', phone: 'HP', deliverTo: 'Antar ke', noteL: 'Catatan',
-    confirmedBy: 'Dikonfirmasi {n} pukul {t}', deliveredBy: 'Diantar {n} pukul {t}', driverL: 'Driver: {n}',
-    viewProof: 'Lihat bukti transfer', viewPod: 'Lihat foto antar', hide: 'Tutup foto',
-    payOk: 'Pembayaran diterima', payNo: 'Tolak', payOkAsk: 'Konfirmasi pembayaran {id}?', payNoAsk: 'Tolak {id}? Staf akan diminta menghubungi call center.',
-    markDelivered: 'Tandai terkirim', podPhoto: 'Foto pengantaran', takePhoto: 'Ambil atau unggah foto', confirmDelivered: 'Konfirmasi terkirim', cancelBtn: 'Batal',
-    errPod: 'Tambahkan foto pengantaran dulu', e_status: 'Pesanan ini sudah {s}.', e_already: 'Sudah dilakukan oleh orang lain.',
-    regTitle: 'Daftar', regSub: 'Isi data Anda sekali saja. Call center akan mengecek bahwa Anda staf Nuanu.',
-    fullName: 'Nama lengkap', department: 'Departemen', departmentPh: 'Contoh: Finance', phoneNo: 'Nomor HP',
-    register: 'Daftar', registering: 'Mengirim…', errDept: 'Isi departemen Anda', errPhoneNo: 'Isi nomor HP yang benar',
-    regDoneTitle: 'Pendaftaran terkirim', regDoneText: 'Call center akan mengecek data Anda. Anda akan dapat pesan di bot setelah disetujui.',
-    rejectedTitle: 'Pendaftaran tidak disetujui', rejectedText: 'Silakan hubungi call center: {c}'
+    title: 'Makan siang hari ini', boardApp: 'Board makan siang', myOrders: 'Pesanan saya', board: 'Board', waOrder: 'Pesanan WhatsApp', all: 'Semua',
+    search: 'Cari menu', searchPh: 'Cari menu', noMatch: 'Tidak ada menu yang cocok.', language: 'Bahasa', you: 'Anda',
+    closesIn: 'Pesan sebelum {close}', minLeft: '{m} menit lagi', hLeft: '{h} j {m} menit lagi', opensAt: 'Buka pukul {open}', startsIn: '{t} lagi',
+    closedToday: 'Tutup hari ini', closedSub: 'Buka besok pukul {open}', portionsLeft: 'Sisa {left} dari {max} porsi', full: 'Porsi hari ini habis',
+    test: 'Mode uji', updating: 'Memperbarui…', soldOut: 'Habis', inOrder: '{n} dipesan', add: 'Tambah {d}', less: 'Kurangi satu {d}',
+    itemsN: '1 item', itemsNs: '{n} item', checkout: 'Lanjut bayar', back: 'Kembali',
+    name: 'Nama Anda', location: 'Antar ke', locationPh: 'Parkir staf P3, ruang admin', note: 'Catatan untuk dapur (opsional)', notePh: 'Tanpa sambal',
+    yourOrder: 'Pesanan Anda', total: 'Total', payTitle: 'Bayar {total}', payInfo: 'Transfer sesuai jumlah, lalu tambahkan tangkapan layarnya di bawah.', payQris: 'Atau scan QRIS ini',
+    copy: 'Salin', copied: 'Tersalin', proof: 'Bukti transfer', proofOptional: 'Bukti transfer (opsional)', upload: 'Tambah tangkapan layar', change: 'Sudah ditambah, ketuk untuk ganti',
+    place: 'Kirim pesanan', placing: 'Mengirim…', manual: 'Pesanan untuk pelanggan WhatsApp', custName: 'Nama pelanggan', custPhone: 'Nomor WhatsApp pelanggan', manualNote: 'Pesanan ini disimpan sebagai sudah dibayar.',
+    errName: 'Isi nama', errLocation: 'Isi lokasi pengantaran', errProof: 'Tambahkan bukti transfer', errPhone: 'Isi nomor WhatsApp',
+    sent: 'Pesanan {id} terkirim', sentManual: 'Pesanan {id} disimpan sebagai sudah dibayar',
+    stepCheck: 'Call center mengecek transfer Anda', stepCheckSub: 'Anda dapat pesan di bot', stepPick: 'Last Mile mengambil makanan Anda', stepPickSub: 'Sekitar {pickup}',
+    stepDeliver: 'Diantar ke {loc}', stepDeliverSub: 'Sekitar {eta}', earlier: 'Sebelumnya', today: 'Hari ini',
+    noOrders: 'Belum ada pesanan. Menu hari ini ada di halaman menu.', cancel: 'Batalkan pesanan',
+    cancelAsk: 'Batalkan pesanan {id}? Anda sudah transfer, jadi perlu menghubungi call center untuk refund.',
+    cancelDone: 'Pesanan dibatalkan. Hubungi call center untuk refund: {c}', refundNote: 'Untuk refund, hubungi call center: {c}',
+    st_Pending: 'Cek pembayaran', st_Paid: 'Sudah dibayar', 'st_Picked Up': 'Diantar', st_Delivered: 'Sampai', st_Rejected: 'Ditolak', st_Cancelled: 'Dibatalkan',
+    e_closed: 'Pemesanan hari ini sudah tutup.', e_quota: 'Sisa porsi hari ini tinggal {left}.', e_soldout: '{item} baru saja habis. Ubah pesanan Anda.',
+    e_busy: 'Server sedang sibuk. Coba lagi.', e_network: 'Tidak bisa terhubung. Cek internet lalu coba lagi.', e_generic: 'Terjadi kesalahan: {e}', e_empty: 'Pesanan masih kosong.',
+    pendingTitle: 'Menunggu persetujuan', pendingText: 'Call center sedang mengecek pendaftaran Anda. Anda dapat pesan di bot setelah selesai.',
+    notReg: 'Buka dari bot', notRegText: 'Buka @nuanu_lastmile_bot di Telegram lalu tekan Order.', retry: 'Coba lagi', closeApp: 'Tutup',
+    loginTitle: 'Masuk', loginSub: 'Untuk call center dan driver Last Mile.', roleCC: 'Call center', roleDriver: 'Driver',
+    password: 'Kata sandi', next: 'Lanjut', yourName: 'Nama Anda', chooseName: 'Pilih nama Anda', otherName: 'Nama saya tidak ada di daftar', typeName: 'Ketik nama Anda',
+    signIn: 'Masuk', signOut: 'Keluar', wrongPass: 'Kata sandi salah.', locked: 'Terlalu banyak salah. Tunggu 10 menit.', signedAgain: 'Silakan masuk lagi.',
+    errRole: 'Pilih call center atau driver', errPass: 'Isi kata sandi', errName2: 'Pilih atau ketik nama Anda',
+    boardTitle: 'Pesanan hari ini', boardSub: '{used} dari {max} porsi, diperbarui {t}', refresh: 'Muat ulang',
+    f_confirm: 'Perlu dicek', f_pickup: 'Perlu diambil', f_way: 'Diantar', f_done: 'Sampai', f_all: 'Semua pesanan ({n})', f_cancel: 'Dibatalkan ({n})',
+    l_all: 'Semua pesanan', l_cancel: 'Dibatalkan', merchants: 'Merchant', noMerchants: 'Belum ada pesanan yang dibayar.', noBoard: 'Tidak ada pesanan.',
+    portions: '{n} porsi', portion1: '1 porsi', payMerchant: 'Bayar merchant {a}', merchantPaid: 'Merchant dibayar', merchantUnpaid: 'Belum dibayar',
+    pickedBy: 'Diambil {t}', notPicked: 'Belum diambil', markPaid: 'Tandai dibayar', pickUp: 'Sudah diambil', pickAsk: 'Tandai {m} sudah diambil?', paidAsk: 'Tandai {m} sudah dibayar?',
+    deliverTo: 'Antar ke', phone: 'HP', noteL: 'Catatan', confirmedBy: 'Dikonfirmasi {n}, {t}', deliveredBy: 'Diantar {n}, {t}', driverL: 'Driver {n}', refundNeeded: 'Perlu refund',
+    viewProof: 'Lihat bukti transfer', viewPod: 'Lihat foto antar', hide: 'Tutup foto', payOk: 'Pembayaran diterima', payNo: 'Tolak',
+    payOkAsk: 'Konfirmasi pembayaran {id}?', payNoAsk: 'Tolak {id}? Staf akan diminta menghubungi call center.',
+    markDelivered: 'Tandai sampai', podPhoto: 'Foto pengantaran', takePhoto: 'Ambil atau tambah foto', confirmDelivered: 'Konfirmasi sampai', cancelBtn: 'Batal',
+    errPod: 'Tambahkan foto pengantaran dulu', e_status: 'Pesanan ini sudah {s}.', e_already: 'Sudah dilakukan orang lain.',
+    regTitle: 'Daftar', regSub: 'Sekali saja. Call center mengecek bahwa Anda staf Nuanu, lalu Anda bisa pesan setiap hari.',
+    fullName: 'Nama lengkap', department: 'Departemen', departmentPh: 'Finance', phoneNo: 'Nomor HP', register: 'Daftar', registering: 'Mengirim…',
+    errDept: 'Isi departemen Anda', errPhoneNo: 'Isi nomor HP yang benar',
+    regDoneTitle: 'Pendaftaran terkirim', regDoneText: 'Anda dapat pesan di bot setelah call center menyetujui.',
+    rejectedTitle: 'Pendaftaran tidak disetujui', rejectedText: 'Hubungi call center: {c}'
   }
 };
 
-/* ===================== STATE ===================== */
-
+/* ---------- state ---------- */
 let lang = '';
 try { lang = localStorage.getItem('lunch_lang') || ''; } catch (e) {}
 if (!lang && inTg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code === 'id') lang = 'id';
-
 let AUTH = null;
 if (!inTg) { try { AUTH = JSON.parse(localStorage.getItem('lunch_web_auth') || 'null'); } catch (e) { AUTH = null; } }
 
-let DATA = null;
-let view = 'menu';
-let cart = {};
-let proofB64 = '';
-let proofPreview = '';
-let manual = !inTg;
-let busy = false;
-let lastOrderId = '';
-let lastManual = false;
-let firstLoad = true;
+let DATA = null, stale = false, view = 'menu', firstLoad = true;
+let cart = {}, proofB64 = '', proofPreview = '', manual = !inTg, busy = false;
+let merchantFilter = 'all', searchOpen = false, searchQ = '', meOpen = false;
 const orderForm = { name: '', location: '', note: '', custName: '', custPhone: '' };
 const errors = {};
-
-let BOARD = null;
-let boardFilter = 'all';
-let boardBusy = false;
-let boardUpdated = '';
-let openDeliver = '';
-let podB64 = '';
-let podPreview = '';
-let podErr = '';
+let BOARD = null, boardFilter = 'all', boardBusy = false, boardUpdated = '';
+let openDeliver = '', podB64 = '', podPreview = '', podErr = '';
 const images = {};
-
 const reg = { name: '', department: '', phone: '', err: {}, busy: false, contact: '' };
 const login = { step: 1, role: '', pass: '', names: [], name: '', other: false, otherName: '', err: '', busy: false };
 
-/* ===================== HELPERS ===================== */
-
+/* ---------- helpers ---------- */
 function T(k, v) {
   let s = (I18N[lang] || I18N.en)[k];
   if (s === undefined) s = I18N.en[k] !== undefined ? I18N.en[k] : k;
@@ -257,21 +404,21 @@ function rp(n) { return 'Rp ' + String(Math.round(Number(n) || 0)).replace(/\B(?
 function $(id) { return document.getElementById(id); }
 function isTeam() { return DATA && (DATA.profile.role === 'CallCenter' || DATA.profile.role === 'Driver'); }
 function isCC() { return DATA && DATA.profile.role === 'CallCenter'; }
-
-function note(text) { if (inTg && tg.showAlert) tg.showAlert(text); else alert(text); }
-function ask(text, fn) {
-  if (inTg && tg.showConfirm) tg.showConfirm(text, ok => { if (ok) fn(); });
-  else if (confirm(text)) fn();
+function toMin(hm) { const p = String(hm || '0:0').split(':'); return (+p[0]) * 60 + (+p[1]); }
+function pn(n) { return n === 1 ? T('portion1') : T('portions', { n: n }); }
+function initials(name) { const p = String(name || '').trim().split(/\s+/).filter(Boolean); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); }
+function when(stamp) {
+  const d = String(stamp || ''), t = d.slice(11, 16);
+  if (DATA && d.slice(0, 10) === DATA.today) return t;
+  return d.slice(8, 10) + '/' + d.slice(5, 7) + ' ' + t;
 }
-function haptic(kind) {
-  if (!inTg || !tg.HapticFeedback) return;
-  if (kind === 'select') tg.HapticFeedback.selectionChanged(); else tg.HapticFeedback.notificationOccurred(kind);
-}
-function backButton(show) {
-  if (!inTg || !tg.BackButton) return;
-  if (show) tg.BackButton.show(); else tg.BackButton.hide();
-}
-
+let toastTimer = null;
+function toast(text) { const t = $('toast'); t.textContent = text; t.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 3400); }
+function note(text) { if (tgv('6.2') && tg.showAlert) tg.showAlert(text); else toast(text); }
+function ask(text, fn) { if (tgv('6.2') && tg.showConfirm) tg.showConfirm(text, ok => { if (ok) fn(); }); else if (confirm(text)) fn(); }
+function haptic(kind) { if (!tgv('6.1') || !tg.HapticFeedback) return; if (kind === 'select') tg.HapticFeedback.selectionChanged(); else tg.HapticFeedback.notificationOccurred(kind); }
+function backButton(show) { if (!tgv('6.1') || !tg.BackButton) return; if (show) tg.BackButton.show(); else tg.BackButton.hide(); }
+function dock(html) { const d = $('dock'); if (!html) { d.classList.add('hidden'); d.innerHTML = ''; return; } d.innerHTML = '<div class="in">' + html + '</div>'; d.classList.remove('hidden'); }
 async function api(action, extra) {
   const body = Object.assign({ action: action }, extra || {});
   if (inTg) body.initData = tg.initData;
@@ -280,14 +427,67 @@ async function api(action, extra) {
   return r.json();
 }
 
-/* ===================== LOAD ===================== */
+/* ---------- instant open from the copy saved on the phone ---------- */
+function cacheKey() {
+  if (inTg) { const u = tg.initDataUnsafe && tg.initDataUnsafe.user; return u ? 'lunch_init_' + u.id : ''; }
+  return AUTH ? 'lunch_init_web_' + AUTH.role + '_' + AUTH.name : '';
+}
+function saveCache(r) { try { const k = cacheKey(); if (k) localStorage.setItem(k, JSON.stringify(r)); } catch (e) {} }
+function readCache() {
+  try {
+    const k = cacheKey(); if (!k) return null;
+    const r = JSON.parse(localStorage.getItem(k) || 'null');
+    if (!r || !r._recvAt || Date.now() - r._recvAt > 6 * 3600 * 1000) return null;
+    return r;
+  } catch (e) { return null; }
+}
 
+/* ---------- clock (server time) ---------- */
+function nowMin() { return DATA ? toMin(DATA.window.now) + (Date.now() - DATA._recvAt) / 60000 : 0; }
+function windowState() {
+  const w = DATA.window;
+  if (w.test) return 'open';
+  const n = nowMin();
+  if (n < toMin(w.open)) return 'before';
+  if (n >= toMin(w.close)) return 'closed';
+  return 'open';
+}
+function clockText() {
+  const w = DATA.window, st = windowState();
+  if (st === 'open') {
+    if (w.test) return { when: T('closesIn', w), big: esc(w.close) };
+    const left = Math.max(0, Math.ceil(toMin(w.close) - nowMin()));
+    return { when: T('closesIn', w), big: left >= 60 ? T('hLeft', { h: Math.floor(left / 60), m: left % 60 }) : T('minLeft', { m: left }) };
+  }
+  if (st === 'before') {
+    const left = Math.max(0, Math.ceil(toMin(w.open) - nowMin()));
+    const t = left >= 60 ? Math.floor(left / 60) + ' h ' + (left % 60) + ' min' : left + ' min';
+    return { when: T('startsIn', { t: t }), big: T('opensAt', w) };
+  }
+  return { when: T('closedSub', w), big: T('closedToday') };
+}
+let lastState = '';
+setInterval(() => {
+  if (!DATA || view !== 'menu') return;
+  const st = windowState();
+  if (lastState && st !== lastState) { lastState = st; renderMenu(); return; }
+  lastState = st;
+  const c = clockText(), b = $('bigclock'), w = $('whenclock');
+  if (b) b.textContent = c.big.replace(/&[^;]+;/g, '');
+  if (w) w.textContent = c.when;
+}, 15000);
+
+/* ---------- load ---------- */
 async function load(keepView) {
   if (!inTg && !AUTH) { renderLogin(); return; }
-  if (!keepView) $('app').innerHTML = '<div class="spin"></div><p class="muted" style="text-align:center">' + T('loading') + '</p>';
+  if (!keepView && !DATA) {
+    const c = readCache();
+    if (c) { DATA = c; stale = true; firstLoad = false; if (!inTg || c.profile.role === 'Driver') view = 'board'; if (!lang) lang = c.profile.lang || 'en'; render(); }
+  }
   try {
     const r = await api('init');
     if (!r.ok) {
+      stale = false; DATA = null;
       if (!inTg && (r.error === 'auth' || r.error === 'locked')) { signOut(r.error === 'locked' ? T('locked') : T('signedAgain')); return; }
       if (r.error === 'not_registered' && r.status === 'Pending') { renderMessage(T('pendingTitle'), T('pendingText')); return; }
       if (r.error === 'not_registered' && r.status === 'Rejected') { renderMessage(T('rejectedTitle'), T('rejectedText', { c: r.contact || '-' })); return; }
@@ -304,46 +504,95 @@ async function load(keepView) {
       renderMessage(T('e_generic', { e: r.error }), '', true);
       return;
     }
-    DATA = r;
+    r._recvAt = Date.now();
+    DATA = r; stale = false; saveCache(r);
     if (!lang) lang = r.profile.lang || 'en';
     if (!orderForm.name) orderForm.name = r.profile.name || '';
     Object.keys(cart).forEach(id => { if (!findItem(id)) delete cart[id]; });
     if (firstLoad) {
       firstLoad = false;
-      if (!inTg || r.profile.role === 'Driver') { view = 'board'; renderBoard(); loadBoard(); return; }
+      if (!inTg || r.profile.role === 'Driver') { view = 'board'; render(); loadBoard(); return; }
     }
+    if (view === 'checkout') return;
     render();
   } catch (e) {
+    if (DATA && stale) { stale = false; render(); toast(T('e_network')); return; }
     renderMessage(T('e_network'), '', true);
   }
 }
-
 function setLang(l) {
   lang = l;
   try { localStorage.setItem('lunch_lang', l); } catch (e) {}
-  if (!inTg && !AUTH) renderLogin(); else if (!DATA && $('r_name')) renderRegister(); else render();
+  if (!inTg && !AUTH) renderLogin();
+  else if (!DATA && $('r_name')) renderRegister();
+  else render();
 }
 
-/* ===================== REGISTRATION (TELEGRAM) ===================== */
-
-function renderRegister() {
-  $('cartbar').style.display = 'none';
+/* ---------- shared ---------- */
+function langSeg() {
+  return '<div class="seg" role="group" aria-label="' + T('language') + '"><button aria-pressed="' + (lang !== 'id') + '" onclick="setLang(\'en\')">EN</button><button aria-pressed="' + (lang === 'id') + '" onclick="setLang(\'id\')">ID</button></div>';
+}
+function centerBar(title, sub, right) {
+  return '<header class="centerbar"><button class="circle" onclick="go(\'menu\')" aria-label="' + T('back') + '">' + ICON.back + '</button>' +
+    '<div><h1>' + title + '</h1>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>' + (right || '<span aria-hidden="true"></span>') + '</header>';
+}
+function render() {
+  if (!DATA) return;
+  $('app').className = 'wrap' + (view === 'board' && !inTg ? ' wide' : '');
+  backButton(view === 'checkout' || view === 'orders' || (view === 'board' && inTg));
+  if (view === 'checkout') return renderCheckout();
+  if (view === 'orders') return renderOrders();
+  if (view === 'board') return renderBoard();
+  return renderMenu();
+}
+function go(v) {
+  view = v; meOpen = false; window.scrollTo(0, 0);
+  if (v === 'board') { render(); loadBoard(); return; }
+  render();
+  if (v === 'menu' || v === 'orders') load(true);
+}
+function statusTag(s) {
+  const cls = { Pending: 'wait', Paid: 'ok', 'Picked Up': 'ok', Delivered: 'done', Rejected: 'bad', Cancelled: 'off' }[s] || 'off';
+  return '<span class="st ' + cls + '">' + esc(T('st_' + s)) + '</span>';
+}
+function renderMessage(title, text, retry) {
+  dock(''); backButton(false);
   $('app').className = 'wrap';
-  backButton(false);
-  const fld = (id, label, type, ph) => '<label class="f" for="r_' + id + '">' + label + '</label>' +
-    '<input type="' + type + '" id="r_' + id + '" placeholder="' + esc(ph) + '" value="' + esc(reg[id]) + '" ' +
-    (type === 'tel' ? 'inputmode="tel" ' : '') + 'oninput="reg.' + id + '=this.value;reg.err.' + id + '=\'\';var e=document.getElementById(\'re_' + id + '\');if(e)e.textContent=\'\'">' +
-    '<div class="err" id="re_' + id + '">' + (reg.err[id] || '') + '</div>';
-  $('app').innerHTML = '<div class="top"><h1>' + T('title') + '</h1>' + langToggle() + '</div>' +
-    '<div class="card"><div style="font-weight:600;font-size:17px">' + T('regTitle') + '</div>' +
-    '<p class="muted" style="margin:4px 0 4px">' + T('regSub') + '</p>' +
-    fld('name', T('fullName'), 'text', '') +
-    fld('department', T('department'), 'text', T('departmentPh')) +
-    fld('phone', T('phoneNo'), 'tel', '0812…') +
-    (reg.err.general ? '<div class="err" style="margin-top:8px">' + esc(reg.err.general) + '</div>' : '') +
-    '<button class="primary" style="margin-top:16px" onclick="submitRegister()" ' + (reg.busy ? 'disabled' : '') + '>' + (reg.busy ? T('registering') : T('register')) + '</button></div>';
+  $('app').innerHTML = '<div class="topbar"><span></span>' + langSeg() + '</div><div class="panel" style="gap:8px"><h2 style="font-size:19px">' + esc(title) + '</h2>' +
+    (text ? '<p class="muted" style="margin:0">' + esc(text) + '</p>' : '') +
+    (retry ? '<button class="cta full" style="margin-top:10px" onclick="load()">' + T('retry') + '</button>' : '') +
+    (inTg ? '<button class="btn" style="margin-top:6px" onclick="tg.close()">' + T('closeApp') + '</button>' : '') + '</div>';
+}
+function compressImage(file, cb) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1280;
+      let w = img.width, h = img.height;
+      if (w > max || h > max) { const s = max / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
 }
 
+/* ---------- register (Telegram) ---------- */
+function renderRegister() {
+  dock(''); backButton(false); $('app').className = 'wrap';
+  const fld = (id, label, type, ph, first) => '<label class="f' + (first ? ' first' : '') + '" for="r_' + id + '">' + label + '</label>' +
+    '<input class="input" type="' + type + '" id="r_' + id + '" placeholder="' + esc(ph) + '" value="' + esc(reg[id]) + '" ' + (type === 'tel' ? 'inputmode="tel" autocomplete="tel" ' : 'autocomplete="off" ') +
+    'oninput="reg.' + id + '=this.value;reg.err.' + id + '=\'\';var e=document.getElementById(\'re_' + id + '\');if(e)e.textContent=\'\'">' +
+    '<div class="err" id="re_' + id + '">' + (reg.err[id] || '') + '</div>';
+  $('app').innerHTML = '<div class="topbar"><span></span>' + langSeg() + '</div><div class="titlerow"><h1>' + T('regTitle') + '</h1></div>' +
+    '<p class="muted" style="margin:-6px 2px 0">' + T('regSub') + '</p><div class="panel">' +
+    fld('name', T('fullName'), 'text', '', true) + fld('department', T('department'), 'text', T('departmentPh')) + fld('phone', T('phoneNo'), 'tel', '0812 3456 7890') +
+    (reg.err.general ? '<div class="err">' + esc(reg.err.general) + '</div>' : '') + '</div>';
+  dock('<div class="sum"><span>Nuanu Last Mile</span><b>' + T('regTitle') + '</b></div><button class="cta" onclick="submitRegister()" ' + (reg.busy ? 'disabled' : '') + '>' + (reg.busy ? T('registering') : T('register')) + '</button>');
+}
 async function submitRegister() {
   if (reg.busy) return;
   reg.err = {};
@@ -356,54 +605,41 @@ async function submitRegister() {
   try {
     const r = await api('register', { name: reg.name.trim(), department: reg.department.trim(), phone: phone, lang: lang || 'en' });
     reg.busy = false;
-    if (r.ok) {
-      haptic('success');
-      if (r.status === 'Approved') { load(); return; }
-      renderMessage(T('regDoneTitle'), T('regDoneText'));
-      return;
-    }
+    if (r.ok) { haptic('success'); if (r.status === 'Approved') { load(); return; } renderMessage(T('regDoneTitle'), T('regDoneText')); return; }
     if (r.error === 'rejected') { renderMessage(T('rejectedTitle'), T('rejectedText', { c: r.contact || reg.contact || '-' })); return; }
     const map = { name: ['name', 'errName'], department: ['department', 'errDept'], phone: ['phone', 'errPhoneNo'] };
-    if (map[r.error]) reg.err[map[r.error][0]] = T(map[r.error][1]);
-    else reg.err.general = T('e_generic', { e: r.error });
+    if (map[r.error]) reg.err[map[r.error][0]] = T(map[r.error][1]); else reg.err.general = T('e_generic', { e: r.error });
     renderRegister();
-  } catch (e) {
-    reg.busy = false; reg.err.general = T('e_network'); renderRegister();
-  }
+  } catch (e) { reg.busy = false; reg.err.general = T('e_network'); renderRegister(); }
 }
 
-/* ===================== BROWSER LOGIN ===================== */
-
+/* ---------- browser sign in ---------- */
 function renderLogin() {
-  $('cartbar').style.display = 'none';
-  $('app').className = 'wrap';
-  let h = '<div class="top"><h1>' + T('boardApp') + '</h1>' + langToggle() + '</div><div class="card">' +
-    '<div style="font-weight:600;font-size:17px">' + T('loginTitle') + '</div><p class="muted" style="margin:4px 0 6px">' + T('loginSub') + '</p>';
+  dock(''); $('app').className = 'wrap';
+  let h = '<div class="topbar"><span></span>' + langSeg() + '</div><div class="titlerow"><h1>' + T('boardApp') + '</h1></div><div class="panel" style="gap:8px">' +
+    '<h2 style="font-size:18px">' + T('loginTitle') + '</h2><p class="muted small" style="margin:0 0 6px">' + T('loginSub') + '</p>';
   if (login.step === 1) {
-    h += '<div class="seg" style="margin-top:10px">' +
-      '<button class="' + (login.role === 'CallCenter' ? 'on' : '') + '" onclick="login.role=\'CallCenter\';login.err=\'\';renderLogin()">' + T('roleCC') + '</button>' +
-      '<button class="' + (login.role === 'Driver' ? 'on' : '') + '" onclick="login.role=\'Driver\';login.err=\'\';renderLogin()">' + T('roleDriver') + '</button></div>' +
+    h += '<div class="seg" role="group" style="align-self:flex-start">' +
+      '<button aria-pressed="' + (login.role === 'CallCenter') + '" onclick="login.role=\'CallCenter\';login.err=\'\';renderLogin()">' + T('roleCC') + '</button>' +
+      '<button aria-pressed="' + (login.role === 'Driver') + '" onclick="login.role=\'Driver\';login.err=\'\';renderLogin()">' + T('roleDriver') + '</button></div>' +
       '<label class="f" for="pw">' + T('password') + '</label>' +
-      '<input type="password" id="pw" inputmode="numeric" autocomplete="current-password" value="' + esc(login.pass) + '" oninput="login.pass=this.value" onkeydown="if(event.key===\'Enter\')loginNext()">' +
+      '<input class="input" type="password" id="pw" inputmode="numeric" autocomplete="current-password" value="' + esc(login.pass) + '" oninput="login.pass=this.value" onkeydown="if(event.key===\'Enter\')loginNext()">' +
       (login.err ? '<div class="err">' + esc(login.err) + '</div>' : '') +
-      '<button class="primary" style="margin-top:14px" onclick="loginNext()" ' + (login.busy ? 'disabled' : '') + '>' + (login.busy ? '…' : T('next')) + '</button>';
+      '<button class="cta full" style="margin-top:12px" onclick="loginNext()" ' + (login.busy ? 'disabled' : '') + '>' + (login.busy ? '…' : T('next')) + '</button>';
   } else {
-    h += '<label class="f" for="nm">' + T('yourName') + '</label>';
+    h += '<label class="f first" for="nm">' + T('yourName') + '</label>';
     if (login.names.length) {
-      h += '<select id="nm" onchange="login.name=this.value;login.err=\'\'"><option value="">' + T('chooseName') + '</option>' +
+      h += '<select class="input" id="nm" onchange="login.name=this.value;login.err=\'\'"><option value="">' + T('chooseName') + '</option>' +
         login.names.map(n => '<option ' + (login.name === n ? 'selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>' +
-        '<label class="check" style="margin-top:10px;font-size:14px"><input type="checkbox" ' + (login.other ? 'checked' : '') + ' onchange="login.other=this.checked;renderLogin()"> ' + T('otherName') + '</label>';
+        '<label class="check" style="margin-top:8px;font-weight:600;font-size:14.5px"><input type="checkbox" ' + (login.other ? 'checked' : '') + ' onchange="login.other=this.checked;renderLogin()"> ' + T('otherName') + '</label>';
     }
-    if (login.other || !login.names.length) {
-      h += '<input type="text" id="nm2" style="margin-top:8px" placeholder="' + esc(T('typeName')) + '" value="' + esc(login.otherName) + '" oninput="login.otherName=this.value;login.err=\'\'">';
-    }
+    if (login.other || !login.names.length) h += '<input class="input" type="text" id="nm2" style="margin-top:8px" placeholder="' + esc(T('typeName')) + '" value="' + esc(login.otherName) + '" oninput="login.otherName=this.value;login.err=\'\'">';
     h += (login.err ? '<div class="err">' + esc(login.err) + '</div>' : '') +
-      '<button class="primary" style="margin-top:14px" onclick="loginFinish()">' + T('signIn') + '</button>' +
-      '<button class="secondary" onclick="login.step=1;login.err=\'\';renderLogin()">' + T('back') + '</button>';
+      '<button class="cta full" style="margin-top:12px" onclick="loginFinish()">' + T('signIn') + '</button>' +
+      '<button class="btn" style="margin-top:4px" onclick="login.step=1;login.err=\'\';renderLogin()">' + T('cancelBtn') + '</button>';
   }
   $('app').innerHTML = h + '</div>';
 }
-
 async function loginNext() {
   if (login.busy) return;
   if (!login.role) { login.err = T('errRole'); renderLogin(); return; }
@@ -413,23 +649,18 @@ async function loginNext() {
     const r = await api('webLogin', { auth: { role: login.role, pass: login.pass.trim() } });
     login.busy = false;
     if (!r.ok) { login.err = r.error === 'locked' ? T('locked') : T('wrongPass'); renderLogin(); return; }
-    login.names = r.names || [];
-    login.step = 2;
-    renderLogin();
-  } catch (e) {
-    login.busy = false; login.err = T('e_network'); renderLogin();
-  }
+    login.names = r.names || []; login.step = 2; renderLogin();
+  } catch (e) { login.busy = false; login.err = T('e_network'); renderLogin(); }
 }
-
 function loginFinish() {
   const name = (login.other || !login.names.length ? login.otherName : login.name).trim();
   if (!name) { login.err = T('errName2'); renderLogin(); return; }
   AUTH = { role: login.role, pass: login.pass.trim(), name: name };
   try { localStorage.setItem('lunch_web_auth', JSON.stringify(AUTH)); } catch (e) {}
   firstLoad = true; DATA = null; BOARD = null;
+  $('app').innerHTML = '<div class="spin"></div>';
   load();
 }
-
 function signOut(msg) {
   try { localStorage.removeItem('lunch_web_auth'); } catch (e) {}
   AUTH = null; DATA = null; BOARD = null; cart = {}; openDeliver = ''; view = 'menu'; firstLoad = true;
@@ -437,8 +668,7 @@ function signOut(msg) {
   renderLogin();
 }
 
-/* ===================== COMMON UI ===================== */
-
+/* ---------- menu ---------- */
 function findItem(id) {
   if (!DATA) return null;
   for (const m of DATA.merchants) for (const i of m.items) if (i.id === id) return { item: i, merchant: m };
@@ -447,195 +677,127 @@ function findItem(id) {
 function itemName(i) { return lang === 'id' ? i.nameID : i.nameEN; }
 function cartCount() { return Object.values(cart).reduce((a, b) => a + b, 0); }
 function cartTotal() { return Object.keys(cart).reduce((s, id) => { const f = findItem(id); return s + (f ? f.item.price * cart[id] : 0); }, 0); }
-function canOrder() { return DATA && DATA.window.state === 'open'; }
+function canOrder() { return DATA && windowState() === 'open' && !stale; }
+function leftNow() { return DATA.quota.left - cartCount(); }
 
-function langToggle() {
-  return '<div class="lang"><button class="' + (lang !== 'id' ? 'on' : '') + '" onclick="setLang(\'en\')">EN</button>' +
-    '<button class="' + (lang === 'id' ? 'on' : '') + '" onclick="setLang(\'id\')">ID</button></div>';
+function bannerHtml() {
+  const q = DATA.quota, c = clockText(), n = cartCount();
+  let plates = '';
+  if (q.max <= 30) for (let i = 0; i < q.max; i++) plates += '<i class="' + (i < q.used ? 'taken' : (i < q.used + n ? 'mine' : '')) + '"></i>';
+  const left = q.left - n;
+  return '<section class="banner" aria-label="' + esc(c.when) + '"><svg class="art" viewBox="0 0 160 120" aria-hidden="true">' + ART['babi-guling-special'] + '</svg>' +
+    '<div class="txt"><span class="when" id="whenclock">' + esc(c.when) + (stale ? ' <span class="stale">' + T('updating') + '</span>' : '') + '</span>' +
+    '<span class="big" id="bigclock">' + c.big + '</span>' +
+    (plates ? '<div class="plates" aria-hidden="true">' + plates + '</div>' : '') +
+    '<span class="left">' + (left > 0 ? T('portionsLeft', { left: left, max: q.max }) : T('full')) + '</span>' +
+    (DATA.window.test ? '<span class="test">' + T('test') + '</span>' : '') + '</div></section>';
 }
-
-function topBar() {
-  const who = !inTg && AUTH ? '<div class="who">' + esc(AUTH.name) + ' · ' + (AUTH.role === 'CallCenter' ? T('roleCC') : T('roleDriver')) +
-    '<button onclick="signOut()">' + T('signOut') + '</button></div>' : '';
-  return '<div class="top"><div><h1>' + (inTg ? T('title') : T('boardApp')) + '</h1>' + who + '</div>' + langToggle() + '</div>';
-}
-
-function tabs() {
-  const list = [];
-  if (inTg) {
-    list.push(['menu', T('tabMenu')], ['orders', T('tabOrders')]);
-    if (isTeam()) list.push(['board', T('tabBoard')]);
-  } else {
-    list.push(['board', T('tabBoard')]);
-    if (isCC()) list.push(['menu', T('tabWa')]);
-  }
-  if (list.length < 2) return '';
-  return '<div class="tabs">' + list.map(x => '<button class="' + (view === x[0] ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
-}
-
-function render() {
-  if (!DATA) return;
-  $('app').className = 'wrap' + (view === 'board' && !inTg ? ' wide' : '');
-  backButton(view === 'checkout');
-  if (view === 'checkout') return renderCheckout();
-  if (view === 'done') return renderDone();
-  if (view === 'orders') return renderOrders();
-  if (view === 'board') return renderBoard();
-  return renderMenu();
-}
-
-function go(v) {
-  view = v; window.scrollTo(0, 0);
-  if (v === 'board') { render(); loadBoard(); return; }
-  if (v === 'menu' || v === 'orders') load(true);
-  render();
-}
-
-function statusTag(s) {
-  const cls = { Pending: 'warn', Paid: 'ok', 'Picked Up': 'ok', Delivered: 'ok', Rejected: 'bad', Cancelled: 'gray' }[s] || 'gray';
-  return '<span class="tag ' + cls + '">' + esc(T('st_' + s)) + '</span>';
-}
-
-function renderMessage(title, text, retry) {
-  $('cartbar').style.display = 'none';
-  $('app').innerHTML = '<div class="card center"><h2>' + esc(title) + '</h2>' + (text ? '<p class="muted">' + esc(text) + '</p>' : '') +
-    (retry ? '<button class="primary" onclick="load()">' + T('retry') + '</button>' : '') +
-    (inTg ? '<button class="secondary" onclick="tg.close()">' + T('closeApp') + '</button>' : '') + '</div>';
-}
-
-function compressImage(file, cb) {
-  const reader = new FileReader();
-  reader.onload = () => {
-    const img = new Image();
-    img.onload = () => {
-      const max = 1280;
-      let w = img.width, h = img.height;
-      if (w > max || h > max) { const s = max / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h);
-      cb(c.toDataURL('image/jpeg', 0.75));
-    };
-    img.src = reader.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-/* ===================== MENU AND CHECKOUT ===================== */
-
 function renderMenu() {
-  const w = DATA.window, q = DATA.quota;
-  const stateTxt = w.state === 'open' ? T('openUntil', w) : (w.state === 'before' ? T('opensAt', w) : T('closedToday', w));
-  let h = topBar() + tabs() + '<div class="card banner"><span class="state ' + w.state + '">' + stateTxt + '</span>' +
-    '<span class="muted">' + (q.left > 0 ? T('left', q) : T('full')) + ' · ' + T('delivery', w) + '</span>' +
-    (w.test ? '<span class="tag warn" style="align-self:flex-start;margin-top:4px">' + T('test') + '</span>' : '') + '</div>';
-
-  const left = q.left - cartCount();
-  DATA.merchants.forEach(m => {
-    if (!m.items.length) return;
-    h += '<div class="card"><div class="mhead"><h2>' + esc(m.name) + '</h2>' + (m.open ? '' : '<span class="tag bad">' + T('closed') + '</span>') + '</div>';
-    m.items.forEach(i => {
-      const qty = cart[i.id] || 0;
-      const blocked = !m.open || !i.available;
-      h += '<div class="row"><div><div class="iname">' + esc(itemName(i)) + '</div><div class="price">' + rp(i.price) + '</div></div>';
-      if (blocked) h += '<span class="tag gray">' + T('soldOut') + '</span>';
-      else if (canOrder()) h += '<div class="step">' + (qty > 0 ? '<button onclick="chg(\'' + i.id + '\',-1)" aria-label="minus">−</button><span>' + qty + '</span>' : '') +
-        '<button class="add" onclick="chg(\'' + i.id + '\',1)" ' + (left <= 0 ? 'disabled' : '') + ' aria-label="plus">+</button></div>';
-      h += '</div>';
-    });
-    h += '</div>';
-  });
-  if (DATA.contact && inTg) h += '<p class="muted" style="text-align:center">' + esc(T('refund', { c: DATA.contact })) + '</p>';
+  lastState = windowState();
+  const name = DATA.profile.name || (AUTH && AUTH.name) || '';
+  let h = '<header class="topbar"><button class="circle" onclick="toggleSearch()" aria-label="' + T('search') + '" aria-expanded="' + searchOpen + '">' + ICON.search + '</button>' +
+    '<button class="avatar" onclick="meOpen=!meOpen;renderMenu()" aria-label="' + esc(name) + '" aria-expanded="' + meOpen + '">' + esc(initials(name)) + '</button></header>';
+  if (meOpen) h += '<div class="pop"><div class="row"><div><b>' + esc(name) + '</b><div class="muted small">' + esc(DATA.profile.department || '') + '</div></div></div>' +
+    '<div class="row"><span class="small" style="font-weight:700">' + T('language') + '</span>' + langSeg() + '</div></div>';
+  if (searchOpen) h += '<input class="search" id="q" type="search" placeholder="' + esc(T('searchPh')) + '" value="' + esc(searchQ) + '" oninput="searchQ=this.value;renderGrid()" aria-label="' + T('search') + '">';
+  h += '<div class="titlerow"><h1>' + T('title') + '</h1><div style="display:flex;gap:14px">' +
+    (inTg && isTeam() ? '<button class="textlink" onclick="go(\'board\')">' + T('board') + '</button>' : '') +
+    (inTg ? '<button class="textlink" onclick="go(\'orders\')">' + T('myOrders') + '</button>' : '<button class="textlink" onclick="go(\'board\')">' + T('board') + '</button>') + '</div></div>';
+  const ms = DATA.merchants.filter(m => m.items.length);
+  if (ms.length > 1) {
+    h += '<div class="chips" role="group"><button class="chip" aria-pressed="' + (merchantFilter === 'all') + '" onclick="setMerchant(\'all\')">' + T('all') + '</button>' +
+      ms.map(m => '<button class="chip" aria-pressed="' + (merchantFilter === m.id) + '" onclick="setMerchant(\'' + esc(m.id) + '\')">' + esc(m.name) + '</button>').join('') + '</div>';
+  }
+  h += bannerHtml() + '<div class="grid" id="grid"></div>';
   $('app').innerHTML = h;
-  renderCartBar();
+  renderGrid();
+  if (searchOpen && $('q') && document.activeElement !== $('q')) { const q = $('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
-
-function renderCartBar() {
-  const bar = $('cartbar');
+function toggleSearch() { searchOpen = !searchOpen; if (!searchOpen) searchQ = ''; renderMenu(); }
+function setMerchant(id) { merchantFilter = id; haptic('select'); renderMenu(); }
+function renderGrid() {
+  const open = canOrder(), left = leftNow(), q = searchQ.trim().toLowerCase();
+  let h = '', shown = 0;
+  DATA.merchants.forEach(m => {
+    if (merchantFilter !== 'all' && m.id !== merchantFilter) return;
+    m.items.forEach(i => {
+      if (q && (i.nameEN + ' ' + i.nameID + ' ' + m.name).toLowerCase().indexOf(q) < 0) return;
+      shown++;
+      const qty = cart[i.id] || 0, off = !m.open || !i.available, nm = itemName(i);
+      h += '<article class="dish' + (qty ? ' in' : '') + (off ? ' off' : '') + '">' +
+        (off ? '<span class="soldtag">' + T('soldOut') + '</span>' : '') +
+        (qty && !off ? '<div class="inorder"><button onclick="chg(\'' + i.id + '\',-1)" aria-label="' + esc(T('less', { d: nm })) + '">−</button>' + T('inOrder', { n: qty }) + '</div>' : '') +
+        '<div class="pic">' + picHtml(i, 156, 117) + '</div><h2>' + esc(nm) + '</h2>' +
+        '<div class="bottom"><span class="price">' + rp(i.price) + '</span>' +
+        (!off && open ? '<button class="plus" onclick="chg(\'' + i.id + '\',1)" ' + (left <= 0 ? 'disabled' : '') + ' aria-label="' + esc(T('add', { d: nm })) + '">' + ICON.plus + '</button>' : '') +
+        '</div></article>';
+    });
+  });
+  $('grid').innerHTML = shown ? h : '<div class="empty" style="grid-column:1/-1">' + T('noMatch') + '</div>';
   const n = cartCount();
-  if (view !== 'menu' || n === 0 || !canOrder()) { bar.style.display = 'none'; return; }
-  bar.style.display = 'block';
-  bar.innerHTML = '<button onclick="go(\'checkout\')"><span>' + T('items', { n: n }) + ' · ' + rp(cartTotal()) + '</span><span>' + T('checkout') + ' →</span></button>';
+  if (n && open) dock('<div class="sum"><span>' + T(n === 1 ? 'itemsN' : 'itemsNs', { n: n }) + '</span><b>' + rp(cartTotal()) + '</b></div><button class="cta" onclick="go(\'checkout\')">' + T('checkout') + '</button>');
+  else dock('');
 }
-
 function chg(id, d) {
-  const left = DATA.quota.left - cartCount();
-  if (d > 0 && left <= 0) return;
+  if (d > 0 && leftNow() <= 0) return;
   cart[id] = Math.max(0, (cart[id] || 0) + d);
   if (!cart[id]) delete cart[id];
   haptic('select');
-  renderMenu();
+  const y = window.scrollY; renderMenu(); window.scrollTo(0, y);
 }
 
+/* ---------- checkout ---------- */
 function renderCheckout() {
-  $('cartbar').style.display = 'none';
   if (!cartCount()) { view = 'menu'; return renderMenu(); }
   const p = DATA.payment;
   if (!inTg) manual = true;
-  let h = topBar() + '<button class="secondary" style="margin:0 0 12px;width:auto;padding:8px 14px" onclick="go(\'menu\')">← ' + T('back') + '</button>';
-
-  h += '<div class="card">';
-  if (inTg && isCC()) h += '<label class="check"><input type="checkbox" ' + (manual ? 'checked' : '') + ' onchange="toggleManual(this.checked)"> ' + T('manual') + '</label>';
-  if (manual) h += '<p class="muted" style="margin:6px 0 0">' + T('manualNote') + '</p>' +
-    field('custName', T('custName'), 'text', '', orderForm.custName) + field('custPhone', T('custPhone'), 'tel', '0812…', orderForm.custPhone);
-  else h += field('name', T('name'), 'text', '', orderForm.name);
+  let h = centerBar(T('checkout'));
+  h += '<section class="panel">';
+  if (inTg && isCC()) h += '<label class="check" style="margin-bottom:6px"><input type="checkbox" ' + (manual ? 'checked' : '') + ' onchange="toggleManual(this.checked)"> ' + T('manual') + '</label>';
+  if (manual) h += '<p class="muted small" style="margin:0 0 4px">' + T('manualNote') + '</p>' + field('custName', T('custName'), 'text', '', orderForm.custName, true) + field('custPhone', T('custPhone'), 'tel', '0812 3456 7890', orderForm.custPhone);
+  else h += field('name', T('name'), 'text', '', orderForm.name, true);
   h += field('location', T('location'), 'text', T('locationPh'), orderForm.location);
-  h += '<label class="f" for="note">' + T('note') + '</label><textarea id="note" placeholder="' + esc(T('notePh')) + '" oninput="orderForm.note=this.value">' + esc(orderForm.note) + '</textarea>';
-  h += '</div>';
+  h += '<label class="f" for="note">' + T('note') + '</label><input class="input" type="text" id="note" placeholder="' + esc(T('notePh')) + '" value="' + esc(orderForm.note) + '" oninput="orderForm.note=this.value"></section>';
 
-  h += '<div class="card"><div style="font-weight:600;margin-bottom:6px">' + T('yourOrder') + '</div>';
-  DATA.merchants.forEach(m => {
-    const lines = m.items.filter(i => cart[i.id]);
-    if (!lines.length) return;
-    h += '<div class="muted" style="margin-top:6px">' + esc(m.name) + '</div>';
-    lines.forEach(i => { h += '<div class="sumrow"><span>' + cart[i.id] + '× ' + esc(itemName(i)) + '</span><span>' + rp(i.price * cart[i.id]) + '</span></div>'; });
-  });
-  h += '<div class="sumrow total"><span>' + T('total') + '</span><span>' + rp(cartTotal()) + '</span></div></div>';
+  h += '<section class="panel" style="gap:12px"><h2>' + T('yourOrder') + '</h2>';
+  DATA.merchants.forEach(m => m.items.filter(i => cart[i.id]).forEach(i => {
+    h += '<div class="line"><div class="th">' + picHtml(i, 54, 41) + '</div><div class="nm"><b>' + cart[i.id] + ' × ' + esc(itemName(i)) + '</b><span>' + esc(m.name) + '</span></div><span class="amt">' + rp(i.price * cart[i.id]) + '</span></div>';
+  }));
+  h += '<div class="total"><span>' + T('total') + '</span><span>' + rp(cartTotal()) + '</span></div></section>';
 
-  h += '<div class="card"><div style="font-weight:600;margin-bottom:4px">' + T('pay') + '</div>';
   if (!manual) {
-    h += '<p class="muted" style="margin:0 0 10px">' + T('payInfo') + '</p><div class="pay">';
-    if (p.qris) h += '<img src="' + esc(p.qris) + '" alt="QRIS">';
-    h += '<div><div class="muted">' + T('bank') + '</div><div style="font-weight:600">' + esc(p.bank || '-') + '</div>' +
-      '<div class="muted" style="margin-top:6px">' + T('account') + '</div><div><span class="acc">' + esc(p.account || '-') + '</span>' +
+    h += '<section class="panel darkp"><h2 style="font-size:20px">' + T('payTitle', { total: rp(cartTotal()) }) + '</h2><p>' + T('payInfo') + '</p>' +
+      '<div class="acct"><div style="min-width:0"><div class="who">' + esc((p.bank || '') + (p.holder ? ', ' + p.holder : '')) + '</div><div class="no">' + esc(p.account || '-') + '</div></div>' +
       (p.account ? '<button class="copy" id="copyBtn" onclick="copyAcc()">' + T('copy') + '</button>' : '') + '</div>' +
-      '<div class="muted" style="margin-top:6px">' + T('holder') + '</div><div style="font-weight:600">' + esc(p.holder || '-') + '</div></div></div>';
+      (p.qris ? '<p style="margin-top:12px">' + T('payQris') + '</p><img class="qris" src="' + esc(p.qris) + '" alt="QRIS" loading="lazy">' : '') + '</section>';
   }
-  h += '<label class="f">' + (manual ? T('proofOptional') : T('proof')) + '</label>' +
-    '<label class="upload" for="proofFile">' + (proofB64 ? T('change') : T('upload')) + '</label>' +
-    '<input type="file" id="proofFile" accept="image/*" style="display:none" onchange="pickProof(this)">' +
-    (proofPreview ? '<img class="preview" src="' + proofPreview + '" alt="">' : '') +
-    (errors.proof ? '<div class="err">' + errors.proof + '</div>' : '') + '</div>';
-
-  h += (errors.general ? '<div class="card err" style="margin-bottom:10px">' + esc(errors.general) + '</div>' : '') +
-    '<button class="primary" onclick="placeOrder()" ' + (busy ? 'disabled' : '') + '>' + (busy ? T('placing') : T('place') + ' · ' + rp(cartTotal())) + '</button>';
+  h += '<section class="panel" style="gap:10px"><h2>' + (manual ? T('proofOptional') : T('proof')) + '</h2>' +
+    '<label class="drop' + (proofB64 ? ' done' : '') + '" for="proofFile">' + ICON.photo + (proofB64 ? T('change') : T('upload')) + '</label>' +
+    '<input type="file" id="proofFile" accept="image/*" class="hidden" onchange="pickProof(this)">' +
+    (proofPreview ? '<img class="shot" src="' + proofPreview + '" alt="">' : '') + (errors.proof ? '<div class="err">' + errors.proof + '</div>' : '') + '</section>';
+  if (errors.general) h += '<div class="refund">' + esc(errors.general) + '</div>';
   $('app').innerHTML = h;
+  const n = cartCount();
+  dock('<div class="sum"><span>' + T(n === 1 ? 'itemsN' : 'itemsNs', { n: n }) + '</span><b>' + rp(cartTotal()) + '</b></div><button class="cta" onclick="placeOrder()" ' + (busy ? 'disabled' : '') + '>' + (busy ? T('placing') : T('place')) + '</button>');
 }
-
-function field(id, label, type, ph, val) {
-  return '<label class="f" for="' + id + '">' + label + '</label><input type="' + type + '" id="' + id + '" placeholder="' + esc(ph) + '" value="' + esc(val) + '" ' +
-    'oninput="orderForm.' + id + '=this.value;clearErr(\'' + id + '\')">' + '<div class="err" id="err_' + id + '">' + (errors[id] || '') + '</div>';
+function field(id, label, type, ph, val, first) {
+  return '<label class="f' + (first ? ' first' : '') + '" for="' + id + '">' + label + '</label><input class="input" type="' + type + '" id="' + id + '" placeholder="' + esc(ph) + '" value="' + esc(val) + '" ' +
+    (type === 'tel' ? 'inputmode="tel" ' : '') + 'oninput="orderForm.' + id + '=this.value;clearErr(\'' + id + '\')"><div class="err" id="err_' + id + '">' + (errors[id] || '') + '</div>';
 }
 function clearErr(id) { errors[id] = ''; const el = $('err_' + id); if (el) el.textContent = ''; }
 function toggleManual(v) { manual = v; Object.keys(errors).forEach(k => { errors[k] = ''; }); renderCheckout(); }
-
 function copyAcc() {
-  const v = DATA.payment.account;
-  const done = () => { const b = $('copyBtn'); if (b) b.textContent = T('copied'); };
+  const v = DATA.payment.account.replace(/\s/g, '');
+  const done = () => { const b = $('copyBtn'); if (b) b.textContent = T('copied'); haptic('success'); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done).catch(() => fallbackCopy(v, done));
   else fallbackCopy(v, done);
 }
-function fallbackCopy(v, cb) {
-  const ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); cb(); } catch (e) {}
-  document.body.removeChild(ta);
-}
-
+function fallbackCopy(v, cb) { const ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); cb(); } catch (e) {} document.body.removeChild(ta); }
 function pickProof(input) {
   const f = input.files && input.files[0];
   if (!f) return;
   compressImage(f, data => { proofPreview = data; proofB64 = data.split(',')[1]; errors.proof = ''; renderCheckout(); });
 }
-
 async function placeOrder() {
   if (busy) return;
   errors.general = '';
@@ -648,15 +810,13 @@ async function placeOrder() {
     if (!proofB64) { errors.proof = T('errProof'); bad = true; }
   }
   if (!orderForm.location.trim()) { errors.location = T('errLocation'); bad = true; }
-  if (bad) { renderCheckout(); return; }
-
+  if (bad) { haptic('error'); renderCheckout(); return; }
   busy = true; renderCheckout();
   try {
     const r = await api('placeOrder', {
       items: Object.keys(cart).map(id => ({ id: id, qty: cart[id] })),
       name: orderForm.name.trim(), location: orderForm.location.trim(), note: orderForm.note.trim(),
-      manual: manual, customerName: orderForm.custName.trim(), customerPhone: orderForm.custPhone.trim(),
-      proof: proofB64
+      manual: manual, customerName: orderForm.custName.trim(), customerPhone: orderForm.custPhone.trim(), proof: proofB64
     });
     busy = false;
     if (!r.ok) {
@@ -664,251 +824,202 @@ async function placeOrder() {
       const map = { closed: 'e_closed', quota: 'e_quota', soldout: 'e_soldout', busy: 'e_busy', empty: 'e_empty', name: 'errName', location: 'errLocation', proof: 'errProof', phone: 'errPhone' };
       errors.general = map[r.error] ? T(map[r.error], { left: r.left, item: r.item }) : T('e_generic', { e: r.error });
       haptic('error');
-      if (r.error === 'quota' || r.error === 'soldout' || r.error === 'closed') { await load(true); view = 'checkout'; }
-      renderCheckout();
+      if (r.error === 'quota' || r.error === 'soldout' || r.error === 'closed') await load(true);
+      view = 'checkout'; renderCheckout();
       return;
     }
     haptic('success');
-    lastOrderId = r.orderId; lastManual = manual;
+    const wasManual = manual;
     cart = {}; proofB64 = ''; proofPreview = ''; orderForm.note = ''; orderForm.custName = ''; orderForm.custPhone = '';
-    if (manual) orderForm.location = '';
-    view = 'done';
-    await load(true);
-  } catch (e) {
-    busy = false;
-    errors.general = T('e_network');
-    renderCheckout();
-  }
+    if (wasManual) orderForm.location = '';
+    toast(T(wasManual ? 'sentManual' : 'sent', { id: r.orderId }));
+    if (inTg) { view = 'orders'; render(); load(true); } else { view = 'board'; render(); load(true); loadBoard(); }
+  } catch (e) { busy = false; errors.general = T('e_network'); renderCheckout(); }
 }
 
-function renderDone() {
-  $('cartbar').style.display = 'none';
-  let btns;
-  if (inTg) {
-    btns = '<button class="primary" onclick="go(\'orders\')">' + T('seeOrders') + '</button>' +
-      '<button class="secondary" onclick="go(\'menu\')">' + T('orderMore') + '</button>' +
-      '<button class="secondary" onclick="tg.close()">' + T('closeApp') + '</button>';
-  } else {
-    btns = '<button class="primary" onclick="go(\'board\')">' + T('toBoard') + '</button>' +
-      '<button class="secondary" onclick="go(\'menu\')">' + T('newOrder') + '</button>';
-  }
-  $('app').innerHTML = topBar() + '<div class="card center"><h2>' + T('doneTitle') + '</h2><p>' +
-    esc(lastManual ? T('doneManual', { id: lastOrderId }) : T('doneText', { id: lastOrderId })) + '</p>' + btns + '</div>';
+/* ---------- my orders ---------- */
+function trackerHtml(o) {
+  const step = { Pending: 0, Paid: 1, 'Picked Up': 2 }[o.status];
+  const w = DATA.window;
+  const rows = [[T('stepCheck'), T('stepCheckSub')], [T('stepPick'), T('stepPickSub', { pickup: esc(w.pickup || '') })], [T('stepDeliver', { loc: esc(o.location) }), T('stepDeliverSub', w)]];
+  return '<ol class="steps">' + rows.map((r, i) => '<li><div class="rail"><span class="dot ' + (i < step ? 'done' : i === step ? 'now' : '') + '"></span>' + (i < 2 ? '<span class="bar"></span>' : '') + '</div>' +
+    '<div class="t"><b>' + r[0] + '</b><span>' + r[1] + '</span></div></li>').join('') + '</ol>';
 }
-
+function orderCard(o) {
+  const live = o.status === 'Pending' || o.status === 'Paid' || o.status === 'Picked Up';
+  const items = o.items.map(i => { const f = findItem(i.itemId); return i.qty + ' × ' + esc(f ? itemName(f.item) : i.name); });
+  let h = '<article class="ocard"><div class="head"><div><div class="id">' + esc(o.id) + '</div><div class="meta">' + esc(when(o.createdAt)) + ', ' + esc(o.location) + '</div></div>' + statusTag(o.status) + '</div>';
+  if (live) h += '<div class="items">' + items.join('<br>') + '</div><div class="tot"><span>' + T('total') + '</span><span>' + rp(o.total) + '</span></div>' + trackerHtml(o);
+  else h += '<div class="il" style="align-items:flex-start"><span>' + items.join('<br>') + '</span><span style="font-weight:800;color:var(--ink)">' + rp(o.total) + '</span></div>';
+  if ((o.status === 'Cancelled' || o.status === 'Rejected') && o.channel === 'Telegram') h += '<div class="refund">' + esc(T('refundNote', { c: DATA.contact || '-' })) + '</div>';
+  if (o.canCancel) h += '<button class="btn no" style="margin-top:6px;flex:none" onclick="cancelOrder(\'' + esc(o.id) + '\')">' + T('cancel') + '</button>';
+  return h + '</article>';
+}
 function renderOrders() {
-  $('cartbar').style.display = 'none';
-  let h = topBar() + tabs();
-  if (!DATA.orders.length) h += '<div class="card center"><p class="muted">' + T('noOrders') + '</p></div>';
-  DATA.orders.forEach(o => {
-    h += '<div class="card order"><div class="mhead"><h3>' + esc(o.id) + (o.channel === 'WhatsApp' ? ' · WhatsApp' : '') + '</h3>' + statusTag(o.status) + '</div>' +
-      '<div class="muted">' + esc(o.createdAt.slice(0, 16)) + (o.channel === 'WhatsApp' ? ' · ' + esc(o.name) : '') + '</div><div class="lines">' +
-      o.items.map(i => { const f = findItem(i.itemId); return i.qty + '× ' + esc(f ? itemName(f.item) : i.name); }).join('<br>') + '</div>' +
-      '<div class="sumrow"><span class="muted">' + esc(o.location) + '</span><span style="font-weight:600">' + rp(o.total) + '</span></div>' +
-      (o.canCancel ? '<button class="secondary" onclick="cancelOrder(\'' + esc(o.id) + '\')">' + T('cancel') + '</button>' : '') + '</div>';
-  });
-  if (DATA.contact) h += '<p class="muted" style="text-align:center">' + esc(T('refund', { c: DATA.contact })) + '</p>';
+  dock('');
+  let h = centerBar(T('myOrders'));
+  if (!DATA.orders.length) { $('app').innerHTML = h + '<div class="panel empty">' + T('noOrders') + '</div>'; return; }
+  const live = DATA.orders.filter(o => o.status === 'Pending' || o.status === 'Paid' || o.status === 'Picked Up');
+  const rest = DATA.orders.filter(o => live.indexOf(o) < 0);
+  h += live.map(orderCard).join('');
+  if (rest.length) h += (live.length ? '<h2 class="sect">' + T('earlier') + '</h2>' : '') + rest.map(orderCard).join('');
   $('app').innerHTML = h;
 }
-
 function cancelOrder(id) {
   ask(T('cancelAsk', { id: id }), async () => {
     try {
       const r = await api('cancelOrder', { orderId: id });
       if (!r.ok) note(T('e_generic', { e: r.error }));
+      else note(T('cancelDone', { c: r.contact || DATA.contact || '-' }));
       await load(true);
     } catch (e) { note(T('e_network')); }
   });
 }
 
-/* ===================== BOARD ===================== */
-
+/* ---------- board ---------- */
 async function loadBoard() {
   if (boardBusy) return;
   boardBusy = true;
   try {
     const r = await api('board');
-    if (r.ok) {
-      BOARD = r;
-      const d = new Date();
-      boardUpdated = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-    } else if (!inTg && (r.error === 'auth' || r.error === 'locked')) {
-      boardBusy = false; signOut(r.error === 'locked' ? T('locked') : T('signedAgain')); return;
-    } else note(T('e_generic', { e: r.error }));
-  } catch (e) {
-    note(T('e_network'));
-  }
+    if (r.ok) { BOARD = r; const d = new Date(); boardUpdated = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+    else if (!inTg && (r.error === 'auth' || r.error === 'locked')) { boardBusy = false; signOut(r.error === 'locked' ? T('locked') : T('signedAgain')); return; }
+    else note(T('e_generic', { e: r.error }));
+  } catch (e) { note(T('e_network')); }
   boardBusy = false;
   if (view === 'board') renderBoard();
 }
-
+const STAGES = [['confirm', 'Pending', 'f_confirm'], ['pickup', 'Paid', 'f_pickup'], ['way', 'Picked Up', 'f_way'], ['done', 'Delivered', 'f_done']];
 function boardMatch(o) {
-  if (boardFilter === 'confirm') return o.status === 'Pending';
-  if (boardFilter === 'deliver') return o.status === 'Paid' || o.status === 'Picked Up';
-  if (boardFilter === 'done') return o.status === 'Delivered';
+  if (boardFilter === 'all') return true;
   if (boardFilter === 'cancel') return o.status === 'Cancelled' || o.status === 'Rejected';
-  return true;
+  const s = STAGES.filter(x => x[0] === boardFilter)[0];
+  return s ? o.status === s[1] : true;
 }
-
-function setFilter(f) { boardFilter = f; renderBoard(); }
-
+function setFilter(f) { boardFilter = boardFilter === f ? 'all' : f; renderBoard(); }
+function boardHeader() {
+  const sub = BOARD ? T('boardSub', { used: BOARD.quota.used, max: BOARD.quota.max, t: boardUpdated || '-' }) : '';
+  const refresh = '<button class="circle" onclick="loadBoard()" aria-label="' + T('refresh') + '" ' + (boardBusy ? 'disabled' : '') + '>' + ICON.refresh + '</button>';
+  if (inTg) return centerBar(T('boardTitle'), sub, refresh);
+  const name = AUTH ? AUTH.name : '';
+  return '<header class="boardtop"><div><h1>' + T('boardApp') + '</h1><div class="muted small" style="font-weight:500">' + T('boardTitle') + ', ' + sub + '</div></div>' +
+    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+    (isCC() ? '<nav class="navseg" aria-label="Sections"><button aria-pressed="true">' + T('board') + '</button><button aria-pressed="false" onclick="go(\'menu\')">' + T('waOrder') + '</button></nav>' : '') +
+    refresh + langSeg() +
+    '<div class="userchip"><span class="avatar">' + esc(initials(name)) + '</span><div><b>' + esc(name) + '</b><span>' + (AUTH && AUTH.role === 'CallCenter' ? T('roleCC') : T('roleDriver')) + '</span></div>' +
+    '<button class="linkbtn" style="margin-left:8px" onclick="signOut()">' + T('signOut') + '</button></div></div></header>';
+}
 function renderBoard() {
-  $('cartbar').style.display = 'none';
-  let h = topBar() + tabs();
+  dock('');
+  let h = boardHeader();
   if (!BOARD) { $('app').innerHTML = h + '<div class="spin"></div>'; return; }
   const os = BOARD.orders;
-  const count = s => os.filter(o => s.indexOf(o.status) >= 0).length;
+  const nc = os.filter(o => o.status === 'Cancelled' || o.status === 'Rejected').length;
+  h += '<div class="stagerow"><div class="stagebar" role="group">' + STAGES.map(s => {
+    const n = os.filter(o => o.status === s[1]).length;
+    return '<button aria-pressed="' + (boardFilter === s[0]) + '" onclick="setFilter(\'' + s[0] + '\')"><b class="' + (s[0] === 'confirm' && n ? 'hot' : '') + '">' + n + '</b><span>' + T(s[2]) + '</span></button>';
+  }).join('') + '</div><div class="filters"><button class="chip" aria-pressed="' + (boardFilter === 'all') + '" onclick="boardFilter=\'all\';renderBoard()">' + T('f_all', { n: os.length }) + '</button>' +
+    '<button class="chip" aria-pressed="' + (boardFilter === 'cancel') + '" onclick="setFilter(\'cancel\')">' + T('f_cancel', { n: nc }) + '</button></div></div>';
 
-  h += '<div class="boardhead"><div><div style="font-weight:600">' + T('boardTitle') + '</div><div class="muted small">' +
-    T('portionsUsed', BOARD.quota) + (boardUpdated ? ' · ' + T('updated', { t: boardUpdated }) : '') + '</div></div>' +
-    '<button class="copy" onclick="loadBoard()" ' + (boardBusy ? 'disabled' : '') + '>' + (boardBusy ? '…' : T('refresh')) + '</button></div>';
-
-  h += '<div class="metrics">' +
-    '<div class="metric"><b>' + count(['Pending']) + '</b><span>' + T('m_confirm') + '</span></div>' +
-    '<div class="metric"><b>' + count(['Paid']) + '</b><span>' + T('m_pickup') + '</span></div>' +
-    '<div class="metric"><b>' + count(['Picked Up']) + '</b><span>' + T('m_way') + '</span></div>' +
-    '<div class="metric"><b>' + count(['Delivered']) + '</b><span>' + T('m_done') + '</span></div></div>';
-
-  h += '<div class="card"><div style="font-weight:600;margin-bottom:4px">' + T('merchants') + '</div>';
-  if (!BOARD.merchants.length) h += '<div class="muted">' + T('noMerchants') + '</div>';
-  BOARD.merchants.forEach((m, idx) => {
-    h += '<div class="row" style="display:block">' +
-      '<div class="mhead"><span class="iname">' + esc(m.name) + '</span><span class="muted">' + T('portions', { n: m.portions }) +
-      (m.amount !== null ? ' · ' + rp(m.amount) : '') + '</span></div>' +
-      '<div class="small" style="margin:2px 0 6px">' + Object.keys(m.totals).map(k => esc(k) + ' ×' + m.totals[k]).join(' · ') + '</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-      (isCC() ? '<span class="tag ' + (m.paymentStatus === 'Paid' ? 'ok' : 'warn') + '">' + (m.paymentStatus === 'Paid' ? T('merchantPaid') : T('merchantUnpaid')) + '</span>' : '') +
-      '<span class="tag ' + (m.pickedUpBy ? 'ok' : 'gray') + '">' + (m.pickedUpBy ? esc(T('pickedBy', { n: m.pickedUpBy, t: m.pickedUpAt })) : T('notPicked')) + '</span></div>';
-    const btns = [];
-    if (isCC() && m.paymentStatus !== 'Paid') btns.push('<button class="btn" onclick="merchAct(\'merchantPaid\',' + idx + ')">' + T('markPaid') + '</button>');
-    if (!m.pickedUpBy) btns.push('<button class="btn go" onclick="merchAct(\'pick\',' + idx + ')">' + T('pickUp') + '</button>');
-    if (btns.length) h += '<div class="btnrow">' + btns.join('') + '</div>';
-    h += '</div>';
+  let m = '<aside><h2 class="sect">' + T('merchants') + '</h2>';
+  if (!BOARD.merchants.length) m += '<div class="panel empty">' + T('noMerchants') + '</div>';
+  BOARD.merchants.forEach((x, idx) => {
+    m += '<article class="mcard"><div class="head"><span>' + esc(x.name) + '</span><span style="white-space:nowrap">' + pn(x.portions) + '</span></div>' +
+      '<div class="what">' + Object.keys(x.totals).map(k => esc(k) + ' × ' + x.totals[k]).join(', ') + '</div>' +
+      (x.amount !== null ? '<div class="amt">' + T('payMerchant', { a: rp(x.amount) }) + '</div>' : '') +
+      '<div class="tags">' + (isCC() ? '<span class="st ' + (x.paymentStatus === 'Paid' ? 'ok' : 'wait') + '">' + (x.paymentStatus === 'Paid' ? T('merchantPaid') : T('merchantUnpaid')) + '</span>' : '') +
+      '<span class="st ' + (x.pickedUpBy ? 'ok' : 'off') + '">' + (x.pickedUpBy ? esc(T('pickedBy', { t: x.pickedUpAt })) : T('notPicked')) + '</span></div>';
+    const b = [];
+    if (isCC() && x.paymentStatus !== 'Paid') b.push('<button class="btn" onclick="merchAct(\'merchantPaid\',' + idx + ')">' + T('markPaid') + '</button>');
+    if (!x.pickedUpBy) b.push('<button class="btn" style="background:var(--solid);color:var(--on-solid);border:0" onclick="merchAct(\'pick\',' + idx + ')">' + T('pickUp') + '</button>');
+    if (b.length) m += '<div class="acts">' + b.join('') + '</div>';
+    m += '</article>';
   });
-  h += '</div>';
-
-  const filters = [['all', 'f_all'], ['confirm', 'f_confirm'], ['deliver', 'f_deliver'], ['done', 'f_done'], ['cancel', 'f_cancel']];
-  h += '<div class="chips">' + filters.map(f => '<button class="' + (boardFilter === f[0] ? 'on' : '') + '" onclick="setFilter(\'' + f[0] + '\')">' + T(f[1]) + '</button>').join('') + '</div>';
+  m += '</aside>';
 
   const list = os.filter(boardMatch);
-  if (!list.length) h += '<div class="card center"><p class="muted">' + T('noBoard') + '</p></div>';
-  list.forEach(o => { h += boardCard(o); });
-  $('app').innerHTML = h;
+  const title = boardFilter === 'all' ? T('l_all') : boardFilter === 'cancel' ? T('l_cancel') : T((STAGES.filter(s => s[0] === boardFilter)[0] || [])[2]);
+  let o = '<section><h2 class="sect">' + title + '</h2><div class="ogrid">';
+  if (!list.length) o += '<div class="panel empty">' + T('noBoard') + '</div>';
+  list.forEach(x => { o += boardCard(x); });
+  o += '</div></section>';
+  $('app').innerHTML = h + '<div class="boardgrid">' + m + o + '</div>';
 }
-
 function boardCard(o) {
-  const groups = {};
-  o.items.forEach(i => { (groups[i.merchant] = groups[i.merchant] || []).push(i); });
-  let h = '<div class="card order"><div class="mhead"><h3>' + esc(o.id) + (o.channel === 'WhatsApp' ? ' · WhatsApp' : '') + '</h3>' + statusTag(o.status) + '</div>' +
-    '<div class="muted small">' + esc(o.time) + ' · ' + T('portions', { n: o.portions }) + (o.total !== null ? ' · ' + rp(o.total) : '') + '</div>' +
-    '<div class="kv" style="font-weight:600;margin-top:6px">' + esc(o.name) + '</div>' +
-    '<div class="kv"><span class="muted">' + T('deliverTo') + ': </span>' + esc(o.location) + '</div>' +
-    (o.phone ? '<div class="kv"><span class="muted">' + T('phone') + ': </span>' + esc(o.phone) + '</div>' : '') +
-    (o.note ? '<div class="kv"><span class="muted">' + T('noteL') + ': </span>' + esc(o.note) + '</div>' : '') +
-    '<div class="lines">' + Object.keys(groups).map(m => '<span class="muted small">' + esc(m) + '</span><br>' +
-      groups[m].map(i => { const f = findItem(i.itemId); return i.qty + '× ' + esc(f ? itemName(f.item) : i.name); }).join('<br>')).join('<br>') + '</div>';
-
-  if ((o.status === 'Paid' || o.status === 'Picked Up') && o.confirmedBy) h += '<div class="muted small">' + esc(T('confirmedBy', { n: o.confirmedBy, t: o.confirmedAt })) + '</div>';
-  if (o.status === 'Picked Up' && o.driver) h += '<div class="muted small">' + esc(T('driverL', { n: o.driver })) + '</div>';
-  if (o.status === 'Delivered') h += '<div class="muted small">' + esc(T('deliveredBy', { n: o.driver, t: o.deliveredAt })) + '</div>';
-  if (o.status === 'Cancelled' || o.status === 'Rejected') h += '<div class="muted small">' + esc(o.confirmedBy) + '</div>';
-
-  const btns = [];
-  if (o.hasProof) btns.push(imgBtn(o.id, 'proof', T('viewProof')));
-  if (o.hasPod) btns.push(imgBtn(o.id, 'pod', T('viewPod')));
+  let h = '<article class="ocard"><div class="head"><div class="id">' + esc(o.id) + '<small>' + esc(o.time) + '</small></div>' + statusTag(o.status) + '</div>' +
+    '<div style="font-size:16px;font-weight:700;margin-top:2px">' + esc(o.name) + (o.channel === 'WhatsApp' ? ' <span class="muted small">(WhatsApp)</span>' : '') + '</div>' +
+    '<div class="kv"><span>' + T('deliverTo') + ' </span>' + esc(o.location) + '</div>' +
+    (o.phone ? '<div class="kv"><span>' + T('phone') + ' </span>' + esc(o.phone) + '</div>' : '') +
+    (o.note ? '<div class="kv"><span>' + T('noteL') + ' </span>' + esc(o.note) + '</div>' : '') +
+    '<div style="display:flex;flex-direction:column;gap:2px;margin-top:4px">' + o.items.map(i => { const f = findItem(i.itemId); return '<div class="il"><span>' + i.qty + ' × ' + esc(f ? itemName(f.item) : i.name) + '</span><span>' + esc(i.merchant) + '</span></div>'; }).join('') + '</div>' +
+    (o.total !== null ? '<div class="tot"><span>' + T('total') + '</span><span>' + rp(o.total) + '</span></div>' : '');
+  let who = '';
+  if ((o.status === 'Paid' || o.status === 'Picked Up') && o.confirmedBy) who = T('confirmedBy', { n: o.confirmedBy, t: o.confirmedAt });
+  if (o.status === 'Picked Up' && o.driver) who += (who ? '. ' : '') + T('driverL', { n: o.driver });
+  if (o.status === 'Delivered') who = T('deliveredBy', { n: o.driver, t: o.deliveredAt });
+  if (o.status === 'Cancelled' || o.status === 'Rejected') who = o.confirmedBy;
+  if (who) h += '<div class="who">' + esc(who) + '</div>';
+  if (isCC() && o.status === 'Cancelled' && o.confirmedBy === 'Cancelled by staff') h += '<div class="refund" style="font-weight:700">' + T('refundNeeded') + '</div>';
+  const b = [];
+  if (o.hasProof) b.push('<button class="btn" onclick="toggleImg(\'' + esc(o.id) + '\',\'proof\')">' + (images[o.id + 'proof'] ? T('hide') : T('viewProof')) + '</button>');
+  if (o.hasPod) b.push('<button class="btn" onclick="toggleImg(\'' + esc(o.id) + '\',\'pod\')">' + (images[o.id + 'pod'] ? T('hide') : T('viewPod')) + '</button>');
   if (isCC() && o.status === 'Pending') {
-    btns.push('<button class="btn no" onclick="payAct(\'' + esc(o.id) + '\',\'no\')">' + T('payNo') + '</button>');
-    btns.push('<button class="btn go" onclick="payAct(\'' + esc(o.id) + '\',\'ok\')">' + T('payOk') + '</button>');
+    b.push('<button class="btn no" onclick="payAct(\'' + esc(o.id) + '\',\'no\')">' + T('payNo') + '</button>');
+    b.push('<button class="btn dark" onclick="payAct(\'' + esc(o.id) + '\',\'ok\')">' + T('payOk') + '</button>');
   }
-  if ((o.status === 'Paid' || o.status === 'Picked Up') && openDeliver !== o.id) {
-    btns.push('<button class="btn go" onclick="startDeliver(\'' + esc(o.id) + '\')">' + T('markDelivered') + '</button>');
-  }
-  if (btns.length) h += '<div class="btnrow">' + btns.join('') + '</div>';
-
-  ['proof', 'pod'].forEach(k => { if (images[o.id + k]) h += '<img class="preview" src="' + images[o.id + k] + '" alt="">'; });
-
+  if ((o.status === 'Paid' || o.status === 'Picked Up') && openDeliver !== o.id) b.push('<button class="btn gold" onclick="startDeliver(\'' + esc(o.id) + '\')">' + T('markDelivered') + '</button>');
+  if (b.length) h += '<div class="acts">' + b.join('') + '</div>';
+  ['proof', 'pod'].forEach(k => { if (images[o.id + k]) h += '<img class="shot" src="' + images[o.id + k] + '" alt="">'; });
   if (openDeliver === o.id) {
-    h += '<label class="f">' + T('podPhoto') + '</label>' +
-      '<label class="upload" for="podFile">' + (podB64 ? T('change') : T('takePhoto')) + '</label>' +
-      '<input type="file" id="podFile" accept="image/*" capture="environment" style="display:none" onchange="pickPod(this)">' +
-      (podPreview ? '<img class="preview" src="' + podPreview + '" alt="">' : '') +
-      (podErr ? '<div class="err">' + esc(podErr) + '</div>' : '') +
-      '<div class="btnrow"><button class="btn" onclick="stopDeliver()">' + T('cancelBtn') + '</button>' +
-      '<button class="btn go" onclick="confirmDeliver(\'' + esc(o.id) + '\')" ' + (boardBusy ? 'disabled' : '') + '>' + T('confirmDelivered') + '</button></div>';
+    h += '<label class="f" for="podFile">' + T('podPhoto') + '</label>' +
+      '<label class="drop' + (podB64 ? ' done' : '') + '" for="podFile">' + ICON.photo + (podB64 ? T('change') : T('takePhoto')) + '</label>' +
+      '<input type="file" id="podFile" accept="image/*" capture="environment" class="hidden" onchange="pickPod(this)">' +
+      (podPreview ? '<img class="shot" src="' + podPreview + '" alt="">' : '') + (podErr ? '<div class="err">' + esc(podErr) + '</div>' : '') +
+      '<div class="acts"><button class="btn" onclick="stopDeliver()">' + T('cancelBtn') + '</button><button class="btn gold" style="flex:1" onclick="confirmDeliver(\'' + esc(o.id) + '\')" ' + (boardBusy ? 'disabled' : '') + '>' + T('confirmDelivered') + '</button></div>';
   }
-  return h + '</div>';
+  return h + '</article>';
 }
-
-function imgBtn(id, kind, label) {
-  const shown = !!images[id + kind];
-  return '<button class="btn" onclick="toggleImg(\'' + esc(id) + '\',\'' + kind + '\')">' + (shown ? T('hide') : label) + '</button>';
-}
-
 async function toggleImg(id, kind) {
   if (images[id + kind]) { delete images[id + kind]; renderBoard(); return; }
   try {
     const r = await api('image', { orderId: id, kind: kind });
-    if (r.ok) { images[id + kind] = r.data; renderBoard(); }
-    else note(T('e_generic', { e: r.error }));
+    if (r.ok) { images[id + kind] = r.data; renderBoard(); } else note(T('e_generic', { e: r.error }));
   } catch (e) { note(T('e_network')); }
 }
-
 function boardError(r) {
   if (r.error === 'status') return T('e_status', { s: T('st_' + r.status) });
   if (r.error === 'already') return T('e_already');
   if (r.error === 'busy') return T('e_busy');
   return T('e_generic', { e: r.error });
 }
-
 async function boardCall(action, extra) {
   boardBusy = true; renderBoard();
   try {
     const r = await api(action, extra);
     boardBusy = false;
-    if (!r.ok) {
-      if (!inTg && r.error === 'auth') { signOut(T('signedAgain')); return r; }
-      note(boardError(r));
-    } else haptic('success');
+    if (!r.ok) { if (!inTg && r.error === 'auth') { signOut(T('signedAgain')); return r; } note(boardError(r)); }
+    else haptic('success');
     return r;
-  } catch (e) {
-    boardBusy = false;
-    note(T('e_network'));
-    return { ok: false };
-  }
+  } catch (e) { boardBusy = false; note(T('e_network')); return { ok: false }; }
 }
-
-function payAct(id, act) {
-  ask(T(act === 'ok' ? 'payOkAsk' : 'payNoAsk', { id: id }), async () => {
-    const r = await boardCall('pay', { orderId: id, act: act });
-    if (AUTH || inTg) loadBoard();
-    return r;
-  });
-}
-
+function payAct(id, act) { ask(T(act === 'ok' ? 'payOkAsk' : 'payNoAsk', { id: id }), async () => { await boardCall('pay', { orderId: id, act: act }); loadBoard(); }); }
 function merchAct(action, idx) {
   const m = BOARD.merchants[idx];
-  ask(T(action === 'pick' ? 'pickAsk' : 'paidAsk', { m: m.name }), async () => {
-    await boardCall(action, { merchantId: m.id });
-    if (AUTH || inTg) loadBoard();
-  });
+  ask(T(action === 'pick' ? 'pickAsk' : 'paidAsk', { m: m.name }), async () => { await boardCall(action, { merchantId: m.id }); loadBoard(); });
 }
-
 function startDeliver(id) { openDeliver = id; podB64 = ''; podPreview = ''; podErr = ''; renderBoard(); }
 function stopDeliver() { openDeliver = ''; podB64 = ''; podPreview = ''; podErr = ''; renderBoard(); }
-
 function pickPod(input) {
   const f = input.files && input.files[0];
   if (!f) return;
   compressImage(f, data => { podPreview = data; podB64 = data.split(',')[1]; podErr = ''; renderBoard(); });
 }
-
 async function confirmDeliver(id) {
   if (!podB64) { podErr = T('errPod'); renderBoard(); return; }
   const r = await boardCall('deliver', { orderId: id, photo: podB64 });
   if (r.ok) { openDeliver = ''; podB64 = ''; podPreview = ''; }
-  if (AUTH || inTg) loadBoard();
+  loadBoard();
 }
-
 setInterval(() => {
   if (view === 'board' && DATA && !openDeliver && !boardBusy && document.visibilityState !== 'hidden') loadBoard();
 }, 30000);
